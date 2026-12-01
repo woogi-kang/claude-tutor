@@ -9,7 +9,7 @@ INPUT="$(cat | tr -d '\r')"   # stdin 전체(JSON). jq 없이 글자만 검사�
 UNTIL="$(cat "$TUTOR_DIR/focus_until" 2>/dev/null)"
 NOW="$(date +%s)"
 if [ -n "$UNTIL" ] && [ "$NOW" -lt "$UNTIL" ] 2>/dev/null; then
-  echo "집중 시간이에요. $(( (UNTIL - NOW + 59) / 60 ))분 남았어요. 직접 풀어 보세요." >&2
+  echo "지금은 집중 시간이에요. $(( (UNTIL - NOW + 59) / 60 ))분 뒤에 다시 질문할 수 있어요." >&2
   exit 2
 fi
 
@@ -36,11 +36,11 @@ else
 fi
 
 if printf '%s' "$PROMPT" | grep -q -E "$PAT" || printf '%s' "$PROMPT" | grep -q -i -E "$EN"; then
-  echo "이 요청은 바로 만들어 드리지 않아요. 아래 세 줄을 채워 다시 보내 주세요." >&2
+  echo "직접 만들어 볼 수 있게 도와드릴게요. 아래 세 줄을 채워서 보내 주세요." >&2
   echo "1) 내가 해 본 것: (코드나 명령을 붙여 넣기)" >&2
   echo "2) 기대한 결과:" >&2
   echo "3) 실제로 나온 결과나 오류:" >&2
-  echo "막혔다면 /hint 로 힌트부터 받아 보세요." >&2
+  echo "어디서부터 시작할지 모르겠다면 /hint 로 힌트를 받아 보세요." >&2
   exit 2
 fi
 exit 0
