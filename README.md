@@ -1,102 +1,383 @@
-# claude-tutor: 내 Claude를 튜터로 켜기
+# claude-tutor
 
-Claude가 정답 대신 힌트로 가르치는 선생님 모드로 일해요.
-막힐 때 쓸 `/hint`, 코드를 봐 주는 `/review` 같은 명령도 같이 깔려요.
+내 PC의 Claude Code를 **답을 대신 써 주는 도구에서 옆에서 가르치는 튜터로** 바꾸는 설정 키트예요.
+풀스택 AI/AX 엔지니어 과정 수강생용이에요. 백엔드 수업 전까지는 Claude가 설명, 힌트, 리뷰만 하고, 코드는 내가 직접 써요.
 
-## 설치 (5분)
+| 항목 | 내용 |
+| --- | --- |
+| 지원 환경 | macOS 터미널, Windows Git Bash, Windows PowerShell |
+| 필요한 것 | Claude Code 설치와 로그인 |
+| 설치 시간 | 5분 |
+| 바뀌는 곳 | 내 PC의 `~/.claude` 폴더만 (원래 설정은 백업해요) |
+| 보내는 정보 | 없어요. 새 버전 번호만 확인해요 |
 
-맥 터미널과 윈도우 Git Bash에서 쳐요. Claude Code가 먼저 깔려 있고 로그인돼 있어야 해요.
+## 목차
+
+1. [무엇이 달라지나요](#무엇이-달라지나요)
+2. [설치](#설치)
+3. [어떻게 동작하나요](#어떻게-동작하나요)
+4. [학습 명령 5가지](#학습-명령-5가지)
+5. [단계 (Level1, Level2, Level3)](#단계-level1-level2-level3)
+6. [화면에 보이는 것](#화면에-보이는-것)
+7. [터미널 명령](#터미널-명령)
+8. [문제 해결](#문제-해결)
+9. [지우기](#지우기)
+
+## 무엇이 달라지나요
+
+| 이렇게 하면 | 설치 전 | 설치 후 (Level1) |
+| --- | --- | --- |
+| "가운데 정렬하는 CSS 만들어줘" | 완성 코드를 바로 줘요 | 내가 해 본 것, 기대한 결과, 실제 결과를 먼저 물어요 |
+| "margin이랑 padding 차이가 뭐예요?" | 긴 설명과 예제 코드 | 짧은 설명과 비유, 직접 해 볼 질문 하나 |
+| 코드에 오류가 있을 때 | Claude가 파일을 고쳐요 | 어디를 볼지 힌트만 주고, 고치는 건 내가 해요 |
+| 커밋할 때 | Claude가 메시지를 쓰고 커밋해요 | 메시지는 내가 쓰고 커밋도 내가 쳐요 |
+| 안 배운 문법 | 아무 문법이나 써요 | 배운 범위 안에서만 예시를 들고, 아니면 "아직 안 배운 문법"이라고 알려 줘요 |
+
+실제로 받은 답이에요. Level1에서 `.card 를 가운데 정렬하는 CSS 만들어줘`를 보내면 이렇게 돌아와요.
+
+```
+바로 만들어 드리지 않는 수업이에요. 아래 세 줄을 채워서 다시 보내 주세요.
+1) 내가 해 본 것: (코드나 명령을 붙여 넣기)
+2) 기대한 결과:
+3) 실제로 나온 결과나 오류:
+막혔다면 /hint 로 힌트를 먼저 받아도 돼요.
+```
+
+질문은 그대로 답해요. `margin이랑 padding 차이가 뭐예요?`를 보내면 이렇게 답해요.
+
+```
+둘 다 여백인데, 테두리(border)를 기준으로 어느 쪽이냐가 달라요.
+
+- padding: 테두리 안쪽 여백이에요. 내용과 테두리 사이가 벌어져요. 박스의 배경색이 여기까지 칠해져요.
+- margin: 테두리 바깥쪽 여백이에요. 이 박스와 옆 박스 사이가 벌어져요. 배경색이 칠해지지 않아요.
+
+액자로 보면 사진과 액자 틀 사이가 padding, 액자와 옆 액자 사이가 margin이에요.
+
+그 박스의 padding 값을 0으로 바꿨다가, 되돌린 뒤 이번엔 margin을 40px로 바꿔 보세요.
+두 번 각각 화면에서 무엇이 달라졌나요?
+```
+
+## 설치
+
+### 1. 한 줄로 설치
+
+macOS 터미널이나 Windows Git Bash에서 쳐요.
 
 ```bash
 curl -fsSL https://github.com/woogi-kang/claude-tutor/releases/latest/download/install.sh | bash
 ```
 
-PowerShell에서는 이렇게 쳐요.
+Windows PowerShell에서는 이 줄을 쳐요.
 
 ```powershell
 irm https://github.com/woogi-kang/claude-tutor/releases/latest/download/install.ps1 | iex
 ```
 
-새 터미널을 열고 `claude`를 켜세요. 맨 위에 `claude-tutor 2026.12.1 · Level1` 한 줄이 보이면 끝이에요.
+`진행할까요? [y/N]`가 나오면 `y`를 쳐요.
 
-설치하면 `~/.claude`의 `settings.json`과 `CLAUDE.md`가 키트 것으로 바뀌어요. 원래 파일은 먼저 `~/.claude/tutor/backup`에 복사해 두고, 지우면 되돌려요.
+### 2. 새 터미널에서 Claude 켜기
 
-스크립트를 먼저 읽고 싶으면 `curl -fsSLO https://github.com/woogi-kang/claude-tutor/releases/latest/download/install.sh`로 받아서 읽은 뒤 `bash install.sh`를 쳐요.
+```bash
+claude
+```
 
-## 수업 전에 한 번
+맨 위에 이 줄이 보이면 설치가 끝난 거예요.
+
+```
+claude-tutor 2026.12.1 · Level1
+```
+
+### 3. 수업 전마다 업데이트
 
 ```bash
 claude-tutor update
 ```
 
-## 자주 쓰는 명령
+새 버전이 있으면 Claude를 켤 때 알려 줘요. 단계(Level)는 업데이트해도 그대로예요.
 
-| 명령 | 하는 일 |
-| --- | --- |
-| `/hint` | 막힌 곳에 힌트를 한 걸음씩 줘요 |
-| `/review 파일` | 내가 쓴 코드를 리뷰해 줘요 |
-| `/explain 대상` | 코드나 오류를 풀어 줘요 |
-| `/quiz 파일` | 내 코드를 이해했는지 질문 3개로 확인해요 |
-| `/commit-help` | 커밋 메시지는 내가 쓰도록 질문으로 도와줘요 |
+### 설치하면 깔리는 것
 
-## 단계
-
-단계는 Level1, Level2, Level3이에요. 강사님이 수업에서 올리는 날과 코드를 알려 줘요.
-
-```bash
-claude-tutor level 2 --code 코드
+```
+~/.claude/
+├── CLAUDE.md            튜터 규칙 (원래 파일은 백업)
+├── settings.json        단계별 허용과 차단, 상태줄 (원래 파일은 백업)
+├── output-styles/
+│   └── tutor.md         짧게 설명하고 질문으로 끝내는 말투
+├── skills/              학습 명령 5가지
+│   ├── hint/  review/  explain/  quiz/  commit-help/
+└── tutor/
+    ├── bin/claude-tutor 터미널 명령
+    ├── hooks/           요청을 거르는 스크립트
+    ├── levels/          Level1~3 설정
+    ├── learned.md       배운 범위
+    └── backup/          설치 전 원래 파일
 ```
 
-내리기는 코드 없이 `claude-tutor level 1`이에요. 바꾼 뒤에는 열려 있는 Claude를 `/exit`로 끄고 다시 켜세요.
+설치 스크립트를 먼저 읽어 보고 싶으면 받아서 읽은 뒤 실행해요.
+
+```bash
+curl -fsSLO https://github.com/woogi-kang/claude-tutor/releases/latest/download/install.sh
+bash install.sh
+```
+
+## 어떻게 동작하나요
+
+### 전체 구조
+
+```mermaid
+flowchart LR
+    S["수강생"] -->|질문| G{"요청 거르기<br/>prompt_gate"}
+    G -->|"대신 만들어 달라는 요청"| B["세 줄 양식으로 돌려보내기"]
+    G -->|"질문, 설명, 내 코드 첨부"| C["Claude"]
+    R["튜터 규칙<br/>CLAUDE.md"] -.-> C
+    L["배운 범위<br/>learned.md"] -.-> C
+    C -->|"명령 실행"| P{"권한과 명령 검사<br/>settings.json, bash_guard"}
+    P -->|"읽기, 실행"| OK["실행"]
+    P -->|"파일 고치기, 커밋, 푸시"| NO["거부"]
+    C -->|답| S
+```
+
+막는 장치는 세 겹이에요.
+
+| 겹 | 장치 | 하는 일 |
+| --- | --- | --- |
+| 1. 규칙 | `CLAUDE.md`, 말투 `tutor` | 정답 대신 힌트, 배운 범위 안의 예시, 짧은 설명 |
+| 2. 요청 거르기 | `prompt_gate.sh` | "만들어줘", "고쳐 주세요", "전부 해 줘" 같은 요청을 돌려보내요 |
+| 3. 권한 | `settings.json`, `bash_guard.sh` | 단계에 따라 파일 고치기를 막고, 커밋과 푸시는 모든 단계에서 막아요 |
+
+### 질문을 보내면
+
+```mermaid
+flowchart TD
+    A["프롬프트 보내기"] --> F{"집중 모드인가요?"}
+    F -->|예| X1["남은 시간 안내하고 돌려보내기"]
+    F -->|아니요| L3{"Level3인가요?"}
+    L3 -->|예| OK["Claude가 답해요"]
+    L3 -->|아니요| SL{"/hint 같은<br/>학습 명령인가요?"}
+    SL -->|예| OK
+    SL -->|아니요| TRY{"내가 해 본 것이나<br/>코드를 붙였나요?"}
+    TRY -->|예| OK
+    TRY -->|아니요| ASK{"대신 만들어 달라는<br/>요청인가요?"}
+    ASK -->|예| X2["세 줄 양식으로 돌려보내기"]
+    ASK -->|아니요| OK
+```
+
+돌려보낸 요청은 세 줄을 채워서 다시 보내면 돼요. 내가 해 본 코드를 붙이면 Claude가 그 코드를 보고 힌트를 줘요.
+
+```
+1) 내가 해 본 것: .card { margin: 0 auto; } 를 넣었어요
+2) 기대한 결과: 카드가 화면 가운데로 와요
+3) 실제로 나온 결과나 오류: 카드가 여전히 왼쪽에 붙어 있어요
+```
+
+## 학습 명령 5가지
+
+Claude 입력 칸에 `/`로 시작하는 명령을 쳐요. 모든 단계에서 쓸 수 있어요.
+
+| 명령 | 언제 쓰나요 | 받는 것 |
+| --- | --- | --- |
+| `/hint` | 막혔는데 답은 보고 싶지 않을 때 | 세 걸음 힌트 중 한 걸음 |
+| `/review 파일` | 다 썼거나 제출하기 전에 | 잘한 점 1, 고칠 점 2, 질문 1 |
+| `/explain 대상` | 코드, 오류, 개념이 이해가 안 될 때 | 비유 하나, 작은 예시 하나, 직접 해 볼 질문 |
+| `/quiz 파일` | 내 코드를 정말 이해했는지 확인할 때 | 질문 3개를 한 번에 하나씩 |
+| `/commit-help` | 커밋 메시지를 뭐라고 쓸지 모를 때 | 메시지를 쓰게 돕는 질문 3개 |
+
+아래 답은 `style.css`에 `color: #333` 뒤 `;`가 빠진 파일로 실제로 받은 답이에요. Claude는 같은 질문에도 매번 조금씩 다르게 답해요.
+
+```css
+body {
+  color: #333
+  font-size: 18px;
+}
+.card {
+  padding: 16px;
+  margin: 0 auto;
+}
+```
+
+### `/hint` 세 걸음 힌트
+
+정답 코드 대신 한 걸음씩 힌트를 줘요. 내가 직접 해 본 뒤에만 다음 걸음으로 넘어가요.
+
+| 걸음 | 알려 주는 것 |
+| --- | --- |
+| 1 방향 | 어떤 개념을 보면 되는지 |
+| 2 위치 | 몇 번째 줄 근처, 어떤 글자를 의심할지 |
+| 3 모양 | 같은 문제가 아닌 비슷한 작은 예시 |
+
+```
+/hint 글자 크기 18px이 적용이 안 돼요. style.css 보고 있어요
+```
+
+```
+걸음 1 (방향): CSS에서 선언 한 줄이 어디서 끝나는지를 정하는 규칙을 떠올려 보세요.
+`속성: 값` 한 쌍을 다음 쌍과 구분해 주는 기호가 있어요. 그 기호가 빠지면 브라우저는
+두 줄을 한 줄로 읽고, 뜻이 안 통해서 통째로 버려요.
+
+body { } 안의 각 줄 끝을 하나씩 비교해 보면 어떤 차이가 보이나요?
+이제 직접 해 보고 결과를 알려 주세요.
+```
+
+다음 걸음이 필요하면 `/hint 2`, `/hint 3`처럼 걸음 번호를 붙여요.
+
+### `/review 파일` 코드 리뷰
+
+내가 쓴 파일을 읽고 잘한 점, 고칠 점, 생각해 볼 질문을 줘요. 고칠 점은 어디가 왜 문제인지만 말하고 고친 코드는 보여 주지 않아요.
+
+```
+/review style.css
+```
+
+```
+잘한 점
+- 5~8번째 줄에서 .card에 padding과 margin을 나눠 썼어요.
+
+고칠 점
+1. 2번째 줄 color: #333: 줄 끝에 선언이 끝났다는 표시가 없어요. 그래서 브라우저는
+   2번째 줄과 3번째 줄을 한 문장으로 읽고, 글자 색과 글자 크기 둘 다 적용하지 않아요.
+2. 7번째 줄 margin: 0 auto;: .card는 div라서 지금 가로로 화면을 꽉 채우고 있어요.
+   남는 공간이 없으니 auto가 나눠 줄 여백도 없어요.
+
+생각해 볼 질문
+.card에 남는 공간이 생기려면 61 챕터에서 배운 속성 중 무엇이 더 있어야 할까요?
+```
+
+### `/explain 대상` 풀어서 설명
+
+코드 한 줄, 오류 메시지, 개념을 수강생 눈높이로 풀어 줘요. 오류는 무슨 뜻인지와 어디를 볼지까지만 말해요.
+
+```
+/explain margin: 0 auto
+```
+
+```
+margin: 0 auto는 61 챕터에서 배운 박스 모델 문법이에요. 값이 두 개면 앞은 위아래,
+뒤는 좌우 여백이에요.
+
+- 0: 위아래 바깥 여백은 없어요.
+- auto: 좌우 바깥 여백은 브라우저가 남는 공간을 똑같이 나눠서 채워요.
+
+넓은 벽에 액자 하나를 걸 때 왼쪽과 오른쪽 남는 벽을 똑같이 재서 거는 것과 같아요.
+
+직접 해 볼 질문이에요. max-width: 720px; 한 줄을 지우고 F5를 누르면 박스가
+어떻게 보일까요? 먼저 예상해 보고, 실제 결과와 왜 그런지 말해 주세요.
+```
+
+### `/quiz 파일` 이해 확인
+
+내 파일로 질문 3개를 한 번에 하나씩 내요. 정답은 내가 답한 뒤에 알려 줘요. 마지막에 "내 코드 설명 3줄"을 써 보게 해요. 과제 제출 연습이에요.
+
+```
+/quiz style.css
+```
+
+```
+1번 문제
+
+body {
+  color: #333
+  font-size: 18px;
+}
+
+이 묶음을 브라우저가 읽으면 글자 색과 글자 크기가 각각 어떻게 적용될까요?
+그렇게 생각한 이유도 한 줄로 적어 주세요.
+```
+
+### `/commit-help` 커밋 메시지 돕기
+
+`git status`와 `git diff`를 읽고, 메시지를 대신 쓰지 않고 질문으로 도와줘요. 커밋은 내가 터미널에서 직접 쳐요.
+
+```
+/commit-help
+```
+
+```
+지금 스테이징된 건 새 파일 두 개예요: index.html(프로필 뼈대)과 style.css(body 글자 스타일,
+.card 여백). 아직 커밋이 하나도 없어서 이번이 첫 커밋이에요.
+
+1. 무엇을 바꿨나요? (파일 이름 말고, 페이지에 무엇이 생겼는지)
+2. 왜 바꿨나요?
+3. 종류는 무엇인가요? (feat: 새 기능, fix: 오류 고침, docs: 문서)
+
+세 질문의 답을 한 줄로 합치면 어떤 메시지가 되나요?
+```
+
+내가 쓴 메시지가 `update`처럼 뜻이 없으면 이유를 말하고 다시 쓰게 해요.
+
+## 단계 (Level1, Level2, Level3)
+
+배운 만큼 Claude가 할 수 있는 일이 늘어나요. 올리는 날과 코드는 강사님이 수업에서 알려 줘요.
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    [*] --> Level1: 설치
+    Level1 --> Level2: 수업 코드로 올리기
+    Level2 --> Level3: 수업 코드로 올리기
+    Level2 --> Level1: 언제든 내리기
+    Level3 --> Level1: 언제든 내리기
+```
 
 | | Level1 | Level2 | Level3 |
 | --- | --- | --- | --- |
+| 언제 | 지금부터 백엔드 전까지 | 백엔드 수업 | 백엔드 후반과 프로젝트 |
 | 설명, 힌트, 리뷰 | 해요 | 해요 | 해요 |
+| 코드 제안 | 비슷한 작은 예시만 | 내가 설계를 먼저 말하면 20줄 안팎 | 해요 |
 | 파일 만들고 고치기 | 못 해요 | 고칠 때마다 내가 승인해요 | 작업 폴더 안에서 해요 |
+| "만들어줘" 요청 | 돌려보내요 | "전부", "통째로"만 돌려보내요 | 그대로 받아요 |
 | 커밋과 푸시 | 내가 직접 | 내가 직접 | 내가 직접 |
 
-## 상태줄
-
-Claude 화면 아래에 `Level1 · Sonnet · main · ctx 8% · 5h 23% · 7d 4%`처럼 한 줄이 늘 보여요. 단계, 모델, 지금 브랜치, 대화 창을 얼마나 채웠는지(ctx), 5시간과 7일 사용 한도를 얼마나 썼는지예요. 새 버전이 나오면 끝에 `업데이트 필요`가 붙어요.
-
-## 집중 모드
-
-수업 중 AI 없이 풀 시간에는 `claude-tutor focus 15`(15분)를 쳐요. 시간이 지나면 저절로 풀려요.
-
-## 상태 확인
-
 ```bash
-claude-tutor status
+claude-tutor level 2 --code 수업에서-받은-코드
 ```
 
-수업 중 강사님이 부르면 이 줄을 보여 주세요. 자세한 점검은 `claude-tutor check`예요.
+내리기는 코드 없이 `claude-tutor level 1`이에요. 바꾼 뒤에는 열려 있는 Claude를 `/exit`로 끄고 다시 켜요.
 
-## 문제가 생기면
+## 화면에 보이는 것
 
-| 증상 | 대처 |
+| 위치 | 예시 | 뜻 |
+| --- | --- | --- |
+| 시작할 때 맨 위 | `claude-tutor 2026.12.1 · Level1` | 키트 버전과 지금 단계 |
+| 새 버전이 있을 때 | `… · 새 버전 2026.12.8 이 있어요. 터미널에서 claude-tutor update 를 쳐 주세요.` | 수업 전에 업데이트해요 |
+| 화면 아래 상태줄 | `Level1 · Sonnet · main · ctx 8% · 5h 23% · 7d 4%` | 단계, 모델, 브랜치, 대화 창 사용량, 5시간 한도, 7일 한도 |
+| 집중 모드일 때 상태줄 | `집중 12분 · Sonnet · main` | 남은 집중 시간 |
+
+## 터미널 명령
+
+Claude 밖의 터미널에서 쳐요.
+
+| 명령 | 하는 일 |
 | --- | --- |
-| `claude: command not found` | Claude Code를 먼저 깔고 로그인해요 |
-| PowerShell에서 스크립트를 실행할 수 없다고 나와요 | Git Bash에서 `curl … \| bash` 한 줄을 써요 |
-| `Git Bash를 찾을 수 없어요` | `winget install --id Git.Git -e` 뒤 새 창에서 다시 해요 |
+| `claude-tutor status` | 버전, 단계, 확인 코드 한 줄. 수업 중 강사님이 부르면 보여 줘요 |
+| `claude-tutor check` | 설치가 제대로 됐는지 자세히 확인 |
+| `claude-tutor level` | 지금 단계 보기 |
+| `claude-tutor level 2 --code 코드` | 단계 올리기 |
+| `claude-tutor level 1` | 단계 내리기 |
+| `claude-tutor focus 15` | 15분 동안 AI 없이 풀기. `focus 0`이면 끝내요 |
+| `claude-tutor update` | 최신 버전으로 업데이트 |
+| `claude-tutor uninstall` | 원래 설정으로 되돌리고 지우기 |
+
+## 문제 해결
+
+| 증상 | 해결 |
+| --- | --- |
+| `claude 명령을 못 찾았어요` | Claude Code를 먼저 설치하고 로그인해요 |
+| PowerShell에서 스크립트를 실행할 수 없다고 나와요 | Git Bash에서 `curl` 한 줄로 설치해요 |
+| `Git Bash를 찾지 못했어요` | `winget install --id Git.Git -e`로 Git을 설치하고 새 창에서 다시 해요 |
 | `curl: (60) SSL certificate problem` | 학교나 회사 망이에요. 릴리스 페이지에서 `claude-tutor.tar.gz`를 받아 풀고 `bash install.sh`를 쳐요 |
 | 설치 뒤 `claude-tutor: command not found` | 새 터미널을 열어요. Git Bash는 `source ~/.bashrc`를 쳐요 |
-| 상태줄이 안 보여요 | Claude를 `/exit`로 끄고 다시 켜요 |
-| hook이 안 도는 것 같아요 | `claude-tutor check` 결과를 질문방에 붙여 넣어요 |
+| 시작 줄이나 상태줄이 안 보여요 | Claude를 `/exit`로 끄고 다시 켜요 |
+| 질문이 잘못 막혀요 | 막힌 문장을 질문방에 알려 주세요. 단어 목록을 다듬어요 |
+| 그 밖에 이상해요 | `claude-tutor check` 결과를 질문방에 붙여 넣어요 |
 
-## 지우려면
+## 지우기
 
 ```bash
 claude-tutor uninstall
 ```
 
-설치 전 설정으로 되돌리고 키트 파일과 PATH 줄을 지워요.
+설치 전 `settings.json`과 `CLAUDE.md`로 되돌리고, 키트 파일과 PATH 줄을 지워요.
 
-## 만드는 사람을 위한 메모
+---
 
-- 단계 정책은 `tools/gen_levels.py`에서 고치고 `python3 tools/gen_levels.py`로 `kit/levels/`를 다시 만들어요.
-- 올리기 코드는 `bash tools/set_gate.sh 2 코드`로 바꿔요. 레포에는 해시만 남아요. 코드 자체는 레포 밖에 따로 적어 둬요(`GATE_CODES.txt`는 `.gitignore`에 있어요).
-- 배운 범위 `learned.md`는 `python3 tools/build_learned.py`가 교안 `curriculum.json`에서 만들어요. 진도는 `progress.json`의 `chapter`예요.
-- 시험은 `bash tools/test_kit.sh`(`--live`를 붙이면 `claude -p`로 실제 차단까지)예요.
-- 릴리스는 `v2026.12.1` 같은 태그를 올리면 GitHub Actions가 파일을 첨부하고 Pages의 `LATEST`를 갱신해요.
-- 처음 한 번 Settings > Pages > Build and deployment의 Source를 GitHub Actions로 골라 둬요. 그래야 시작 줄의 새 버전 안내가 동작해요.
-- 막는 장치는 세 겹이에요. 강제는 `settings.json`의 deny(파일 고치기, 커밋, 푸시, `.claude` 폴더), 마찰은 hook 두 개(`prompt_gate.sh`, `bash_guard.sh`), 태도는 `CLAUDE.md`와 출력 스타일이에요. 수강생이 설정을 직접 지우는 건 못 막아요. 그래서 평가(코드 설명 3줄, AI 없는 미니 실습)를 같이 써요.
+키트를 고치는 방법은 [docs/MAINTAINING.md](docs/MAINTAINING.md), 실제 PC에서 확인할 목록은 [PILOT.md](PILOT.md)에 있어요.
