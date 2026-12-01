@@ -1,0 +1,67 @@
+name: sync
+
+# 매일 아침 교안 curriculum.json을 보고 진도와 learned.md를 맞춰요.
+# 새 챕터가 있으면 main에 커밋하고, progress.json의 auto_release가 true면 릴리스까지 해요.
+on:
+  schedule:
+    - cron: "0 21 * * *" # 한국 시간 오전 6시
+  workflow_dispatch:
+    inputs:
+      chapter:
+        description: "진도를 이 챕터로 맞추기 (비우면 교안 최신)"
+        required: false
+        type: string
+      release:
+        description: "진도가 그대로여도 릴리스하기"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.tag.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: 진도 맞추기
+        id: sync
+        env:
+          CHAPTER: ${{ inputs.chapter }}
+        run: python3 tools/sync_progress.py ${CHAPTER:+--chapter "$CHAPTER"}
+      - name: main에 커밋
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add progress.json learned.md
+          git commit -m "chore: 진도를 ${{ steps.sync.outputs.chapter }} 챕터로 올리기"
+          git push origin HEAD:main
+      - name: 태그 올리기
+        id: tag
+        if: (steps.sync.outputs.changed == 'true' && steps.sync.outputs.auto_release == 'true') || inputs.release
+        run: |
+          VER="$(bash tools/next_version.sh)"
+          git tag "v$VER"
+          git push origin "v$VER"
+          echo "version=$VER" >> "$GITHUB_OUTPUT"
+
+  release:
+    needs: sync
+    if: needs.sync.outputs.version != ''
+    uses: ./.github/workflows/release.yml
+    with:
+      version: ${{ needs.sync.outputs.version }}
+    secrets: inherit

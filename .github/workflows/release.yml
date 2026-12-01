@@ -1,9 +1,16 @@
 name: release
 
-# 태그(v2026.12.1)를 올리면 릴리스 파일을 만들어 첨부하고, Pages의 LATEST 파일을 갱신해요.
+# 릴리스 파일을 만들어 첨부하고, Pages의 LATEST 파일을 갱신해요.
+# 태그(v2026.12.1)를 직접 올리거나, sync.yml이 version을 넘겨 불러요.
 on:
   push:
     tags: ["v*"]
+  workflow_call:
+    inputs:
+      version:
+        description: "버전 (v 없이, 예: 2026.12.2)"
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -15,15 +22,18 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
+    env:
+      TAG: ${{ inputs.version && format('v{0}', inputs.version) || github.ref_name }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.version && format('refs/tags/v{0}', inputs.version) || github.ref }}
       - name: 릴리스 파일 만들기
-        run: |
-          VER="${GITHUB_REF_NAME#v}"
-          bash tools/release.sh "$VER"
+        run: bash tools/release.sh "${TAG#v}"
       - name: 릴리스에 첨부
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ env.TAG }}
           files: |
             dist/claude-tutor.tar.gz
             dist/SHA256SUMS

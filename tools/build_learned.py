@@ -30,7 +30,7 @@ def main():
     a = ap.parse_args()
 
     upto = a.upto or json.loads((ROOT / "progress.json").read_text(encoding="utf-8"))["chapter"]
-    chapters = load(a.curriculum)["chapters"][:upto]
+    chapters = [c for c in load(a.curriculum)["chapters"] if c["dir"].split("-")[0].isdigit() and int(c["dir"].split("-")[0]) <= upto]
     not_yet = json.loads((ROOT / "not_yet.json").read_text(encoding="utf-8"))
 
     lines = [f"# 배운 범위 (진도 {upto} 챕터, {date.today().isoformat()} 기준)", "", "## 배운 것"]

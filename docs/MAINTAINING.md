@@ -10,7 +10,9 @@
 | `kit/skills/` | 학습 명령 5가지 |
 | `kit/bin/` | `claude-tutor` 명령, 상태줄 |
 | `learned.md` | 배운 범위. `tools/build_learned.py`가 만들어요 |
-| `progress.json`, `not_yet.json` | 진도 챕터, 아직 안 배운 것 목록 |
+| `progress.json` | `chapter`(진도), `seen`(교안에서 마지막으로 본 챕터), `auto_release`(새 챕터가 오면 릴리스까지 할지) |
+| `not_yet.json` | 아직 안 배운 것 목록 |
+| `tools/sync_progress.py` | 교안 `curriculum.json`을 보고 진도와 `learned.md`를 맞춰요. `sync.yml`이 매일 불러요 |
 | `tools/test_kit.sh` | 가짜 HOME에 설치해서 시험해요 |
 
 ## 자주 하는 일
@@ -19,15 +21,30 @@
 | --- | --- |
 | 단계 정책 바꾸기 | `tools/gen_levels.py`를 고치고 `python3 tools/gen_levels.py` |
 | 올리기 코드 바꾸기 | `bash tools/set_gate.sh 2 코드`. 레포에는 해시만 남아요. 코드는 레포 밖에 적어 둬요(`GATE_CODES.txt`는 `.gitignore`에 있어요) |
-| 진도 올리기 | `progress.json`의 `chapter`를 고치고 `python3 tools/build_learned.py` |
+| 진도 맞추기 | 저절로 돼요(아래 "진도와 릴리스 자동화"). 손으로 맞출 때는 Actions > sync > Run workflow에 챕터 번호를 적어요 |
 | 막는 단어 다듬기 | `kit/hooks/prompt_gate.sh`의 `PAT`, `EN`을 고치고 `tools/test_kit.sh`에 문장을 더해요 |
 | 시험 | `bash tools/test_kit.sh` (`--live`를 붙이면 `claude -p`로 실제 차단까지) |
 
-## 릴리스
+## 진도와 릴리스 자동화
 
-1. 처음 한 번 Settings > Pages > Build and deployment의 Source를 GitHub Actions로 골라요. 시작 줄의 새 버전 안내가 Pages의 `LATEST`를 읽어요.
-2. main에서 `v2026.12.1` 같은 태그를 올려요.
-3. GitHub Actions가 `tools/release.sh`로 압축 파일, 체크섬, 설치 스크립트를 만들어 릴리스에 붙이고 `LATEST`를 갱신해요.
+`.github/workflows/sync.yml`이 매일 한국 시간 오전 6시에 돌아요.
+
+1. 교안 main의 `curriculum.json`에서 가장 큰 챕터 번호를 읽어요.
+2. 그 번호가 `progress.json`의 `seen`보다 크면 `chapter`와 `seen`을 올리고 `learned.md`를 다시 만들어 main에 커밋해요.
+3. `auto_release`가 `true`면 오늘 날짜로 태그(`v2026.12.2`, 같은 날 두 번째는 `v2026.12.2.2`)를 올리고 `release.yml`을 불러요.
+4. `release.yml`이 압축 파일, 체크섬, 설치 스크립트를 릴리스에 붙이고 Pages의 `LATEST`를 바꿔요. 수강생은 다음에 Claude를 켤 때 새 버전 안내를 보고 `claude-tutor update`를 쳐요.
+
+| 상황 | 하는 법 |
+| --- | --- |
+| 수업보다 먼저 올라온 챕터를 빼 두기 | Actions > sync > Run workflow의 chapter에 지금 진도(예: 61)를 적어요. `seen`은 그대로라서 다음 새 챕터가 올라오기 전까지 다시 올리지 않아요 |
+| 진도는 그대로 두고 키트만 새로 내기 | Run workflow에서 release를 켜요 |
+| 새 챕터가 오면 바로 릴리스하기 | `progress.json`의 `auto_release`를 `true`로 바꿔요. 파일럿 전까지는 `false`예요 |
+
+처음 한 번 할 일과 알아 둘 것
+
+- Settings > Pages > Build and deployment의 Source를 GitHub Actions로 골라요. 시작 줄의 새 버전 안내가 Pages의 `LATEST`를 읽어요.
+- 태그를 손으로 올려도 `release.yml`이 돌아요. 이때 Pages 배포가 막히면 Settings > Environments > github-pages의 배포 규칙에 태그 `v*`를 더해요. sync로 내면 main에서 도니까 필요 없어요.
+- GitHub은 60일 동안 레포에 활동이 없으면 예약 실행을 멈춰요. 멈추면 Actions > sync에서 Enable workflow를 눌러요.
 
 ## 막는 장치와 한계
 
