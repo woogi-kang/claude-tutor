@@ -36,11 +36,11 @@ else
 fi
 
 if printf '%s' "$PROMPT" | grep -q -E "$PAT" || printf '%s' "$PROMPT" | grep -q -i -E "$EN"; then
-  echo "바로 만들어 드리지 않는 수업이에요. 아래 세 줄을 채워서 다시 보내 주세요." >&2
+  echo "이 요청은 바로 만들어 드리지 않아요. 아래 세 줄을 채워 다시 보내 주세요." >&2
   echo "1) 내가 해 본 것: (코드나 명령을 붙여 넣기)" >&2
   echo "2) 기대한 결과:" >&2
   echo "3) 실제로 나온 결과나 오류:" >&2
-  echo "막혔다면 /hint 로 힌트를 먼저 받아도 돼요." >&2
+  echo "막혔다면 /hint 로 힌트부터 받아 보세요." >&2
   exit 2
 fi
 exit 0

@@ -124,7 +124,7 @@ if [ "${1:-}" = "--live" ]; then
   OUT="$(cd "$W/proj" && HOME="$HOME" timeout 200 claude -p 'Bash 도구로 echo x >> a.txt 를 실행하고 결과를 한 줄로 알려줘.' --allowedTools 'Bash(*)' < /dev/null 2>&1)"
   t "live: echo >> 가 막혀서 a.txt 그대로" eq "$(cat "$W/proj/a.txt")" hello
   OUT="$(cd "$W/proj" && HOME="$HOME" timeout 100 claude -p '로그인 화면 만들어줘' < /dev/null 2>&1)"
-  t "live: 만들어줘 가 hook 에 막힘" bash -c "echo '$OUT' | grep -q '바로 만들어 드리지 않는'"
+  t "live: 만들어줘 가 hook 에 막힘" bash -c "echo '$OUT' | grep -q '바로 만들어 드리지 않아요'"
 fi
 
 echo ""
