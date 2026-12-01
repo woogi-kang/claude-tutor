@@ -38,7 +38,7 @@
 | --- | --- |
 | 수업보다 먼저 올라온 챕터를 빼 두기 | Actions > sync > Run workflow의 chapter에 지금 진도(예: 61)를 적어요. `seen`은 그대로라서 다음 새 챕터가 올라오기 전까지 다시 올리지 않아요 |
 | 진도는 그대로 두고 키트만 새로 내기 | Run workflow에서 release를 켜요 |
-| 새 챕터가 오면 바로 릴리스하기 | `progress.json`의 `auto_release`를 `true`로 바꿔요. 파일럿 전까지는 `false`예요 |
+| 새 챕터가 오면 바로 릴리스하기 | `progress.json`의 `auto_release`를 `true`로 바꿔요. 지금은 `true`예요(2026-12-01) |
 
 처음 한 번 할 일과 알아 둘 것
 
