@@ -10,7 +10,7 @@ LATEST="$(curl -fsS --max-time 2 "$URL" 2>/dev/null | head -1 | tr -cd '0-9.')"
 [ -n "$LATEST" ] && echo "$LATEST" > "$TUTOR_DIR/LATEST"
 MSG="claude-tutor $VER · Level$LEVEL"
 if [ -n "$LATEST" ] && [ "$LATEST" != "$VER" ]; then
-  MSG="$MSG · 새 버전 $LATEST 이 있어요. 터미널에서 claude-tutor update 를 쳐 주세요."
+  MSG="$MSG · 새 버전 $LATEST 이 나왔어요. 터미널에서 claude-tutor update 를 입력해 주세요."
 fi
 CTX="지금 튜터 단계는 Level$LEVEL 이에요. 전역 CLAUDE.md의 Level$LEVEL 규칙을 따라요."
 printf '{"systemMessage":"%s","hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"%s"}}\n' "$MSG" "$CTX"

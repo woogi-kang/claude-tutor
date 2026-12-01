@@ -14,7 +14,7 @@ if (-not $bash) {
 Write-Host "claude-tutor를 설치해요. 원래 설정은 $env:USERPROFILE\.claude\tutor\backup 에 먼저 복사해 둬요."
 # PowerShell에서 띄운 Git Bash는 질문에 답을 못 받아서, 여기서 묻고 --yes 로 넘겨요.
 $ans = Read-Host "진행할까요? [y/N]"
-if ($ans -notmatch '^[yY]$') { Write-Host "그만뒀어요."; return }
+if ($ans -notmatch '^[yY]$') { Write-Host "설치를 취소했어요."; return }
 $base = "https://github.com/woogi-kang/claude-tutor/releases/latest/download"
 $tmp = Join-Path $env:TEMP "claude-tutor-install.sh"
 Invoke-WebRequest -UseBasicParsing "$base/install.sh" -OutFile $tmp

@@ -32,7 +32,7 @@ cmd_status() {
 cmd_check() {
   local L v latest ok=1 tmp
   L="$(cur_level)"; v="$(cur_ver)"; latest="$(cat "$TUTOR_DIR/LATEST" 2>/dev/null)"
-  if [ -n "$latest" ] && [ "$latest" != "$v" ]; then echo "키트 버전   $v (최신 $latest, claude-tutor update 를 쳐 주세요)"; else echo "키트 버전   $v"; fi
+  if [ -n "$latest" ] && [ "$latest" != "$v" ]; then echo "키트 버전   $v (최신 $latest, claude-tutor update 를 입력해 주세요)"; else echo "키트 버전   $v"; fi
   echo "현재 단계   Level$L"
   if cmp -s "$CLAUDE_HOME/settings.json" "$TUTOR_DIR/levels/level-$L.json"; then
     echo "settings    키트 원본과 같아요"
@@ -71,11 +71,11 @@ cmd_level() {
   local cur; cur="$(cur_level)"
   if [ "$n" -gt "$cur" ]; then
     local want; want="$(grep -E "^$n " "$TUTOR_DIR/gates.txt" 2>/dev/null | cut -d' ' -f2)"
-    if [ -z "$code" ]; then echo "Level$n 로 올리려면 수업에서 알려 주는 코드가 필요해요. claude-tutor level $n --code 코드"; return 1; fi
+    if [ -z "$code" ]; then echo "Level$n 단계로 올리려면 수업에서 받은 코드가 필요해요. claude-tutor level $n --code 코드"; return 1; fi
     if [ -n "$want" ] && [ "$(hash_code "$n" "$code")" != "$want" ]; then echo "코드가 맞지 않아요. 수업에서 알려 준 코드를 다시 확인해 주세요."; return 1; fi
   fi
   apply_level "$n" || { echo "설정을 바꾸지 못했어요."; return 1; }
-  echo "Level$n 로 바꿨어요. 열려 있는 Claude는 /exit 로 끄고 다시 켜 주세요."
+  echo "Level$n 단계로 바꿨어요. 열려 있는 Claude는 /exit 로 종료하고 다시 실행해 주세요."
 }
 
 cmd_focus() {
@@ -85,7 +85,7 @@ cmd_focus() {
   esac
   if [ "$m" -eq 0 ]; then rm -f "$TUTOR_DIR/focus_until"; echo "집중 모드를 끝냈어요."; return 0; fi
   echo $(( $(date +%s) + m * 60 )) > "$TUTOR_DIR/focus_until"
-  echo "${m}분 동안 집중 모드예요. 직접 풀어 보세요."
+  echo "${m}분 동안 집중 모드예요. 그동안 Claude에게 질문을 보낼 수 없어요."
 }
 
 cmd_update() {
@@ -95,7 +95,7 @@ cmd_update() {
   elif command -v curl >/dev/null 2>&1; then
     curl -fsSL "https://github.com/$REPO/releases/latest/download/install.sh" | bash -s -- --update --yes
   else
-    echo "curl 이 없어요. 릴리스 페이지에서 install.sh 를 받아 bash install.sh --update 를 쳐 주세요."; return 1
+    echo "curl 이 없어요. 릴리스 페이지에서 install.sh 를 내려받아 bash install.sh --update 를 입력해 주세요."; return 1
   fi
 }
 

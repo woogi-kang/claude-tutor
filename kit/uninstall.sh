@@ -8,7 +8,7 @@ for a in "$@"; do case "$a" in --keep-backup) KEEP=1;; --yes) YES=1;; esac; done
 if [ "$YES" -ne 1 ]; then
   printf '원래 설정으로 되돌리고 claude-tutor 를 지울까요? [y/N] '
   read -r ans < /dev/tty 2>/dev/null || ans=n
-  case "$ans" in y|Y) ;; *) echo "그만뒀어요."; exit 0;; esac
+  case "$ans" in y|Y) ;; *) echo "취소했어요."; exit 0;; esac
 fi
 
 BK="$TUTOR_DIR/backup"
@@ -36,4 +36,4 @@ if [ "$KEEP" -eq 1 ]; then
 else
   rm -rf "$TUTOR_DIR"
 fi
-echo "지웠어요. 새 터미널을 열면 claude-tutor 명령이 사라져요."
+echo "claude-tutor 를 지웠어요. 새 터미널부터는 claude-tutor 명령이 없어요."

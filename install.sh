@@ -14,7 +14,7 @@ die() { say "설치를 멈췄어요: $*"; exit 1; }
 sha() { if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1" | cut -d' ' -f1; else shasum -a 256 "$1" | cut -d' ' -f1; fi; }
 
 # 1. 환경 확인
-command -v claude >/dev/null 2>&1 || die "claude 명령을 못 찾았어요. 먼저 Claude Code를 깔고 로그인해 주세요."
+command -v claude >/dev/null 2>&1 || die "claude 명령을 못 찾았어요. Claude Code를 먼저 설치하고 로그인해 주세요."
 for c in grep sed awk cp; do command -v "$c" >/dev/null 2>&1 || die "$c 가 없어요. Git Bash나 맥 터미널에서 실행해 주세요."; done
 
 # 2. 키트 파일 위치 찾기 (로컬 폴더, 환경변수, 릴리스 내려받기 순서)
@@ -23,11 +23,11 @@ SELF="${BASH_SOURCE[0]:-}"
 if [ -n "${CLAUDE_TUTOR_SRC:-}" ]; then SRC="$CLAUDE_TUTOR_SRC"
 elif [ -n "$SELF" ] && [ -f "$SELF" ] && [ -d "$(dirname "$SELF")/kit" ]; then SRC="$(cd "$(dirname "$SELF")" && pwd)"
 else
-  command -v curl >/dev/null 2>&1 || die "curl 이 없어요. 릴리스 페이지에서 압축 파일을 받아 풀고 bash install.sh 를 쳐 주세요."
+  command -v curl >/dev/null 2>&1 || die "curl 이 없어요. 릴리스 페이지에서 압축 파일을 내려받아 풀고 bash install.sh 를 입력해 주세요."
   TMP="$(mktemp -d)"
   BASE="https://github.com/$REPO/releases/latest/download"
   say "최신 버전을 받고 있어요..."
-  curl -fsSL "$BASE/claude-tutor.tar.gz" -o "$TMP/claude-tutor.tar.gz" || die "내려받기에 실패했어요. 망 설정을 확인해 주세요."
+  curl -fsSL "$BASE/claude-tutor.tar.gz" -o "$TMP/claude-tutor.tar.gz" || die "내려받지 못했어요. 인터넷 연결을 확인해 주세요."
   curl -fsSL "$BASE/SHA256SUMS" -o "$TMP/SHA256SUMS" || die "체크섬 파일을 받지 못했어요."
   WANT="$(grep ' claude-tutor.tar.gz$' "$TMP/SHA256SUMS" | cut -d' ' -f1)"
   [ -n "$WANT" ] && [ "$(sha "$TMP/claude-tutor.tar.gz")" = "$WANT" ] || die "체크섬이 맞지 않아요. 다시 시도해 주세요."
@@ -39,12 +39,12 @@ VERSION="$(cat "$SRC/VERSION" 2>/dev/null || echo dev)"
 
 # 3. 무엇을 할지 보여 주고 물어요
 say "claude-tutor $VERSION 을 설치해요."
-say "  깔리는 곳: $CLAUDE_HOME (CLAUDE.md, settings.json, skills, output-styles, tutor)"
+say "  설치할 곳: $CLAUDE_HOME (CLAUDE.md, settings.json, skills, output-styles, tutor)"
 say "  원래 파일은 $TUTOR_DIR/backup 에 먼저 복사해 둬요."
 if [ "$YES" != "1" ]; then
   printf '진행할까요? [y/N] '
   read -r ans < /dev/tty 2>/dev/null || ans=n
-  case "$ans" in y|Y) ;; *) say "그만뒀어요."; exit 0;; esac
+  case "$ans" in y|Y) ;; *) say "설치를 취소했어요."; exit 0;; esac
 fi
 
 mkdir -p "$CLAUDE_HOME" "$TUTOR_DIR/backup"
@@ -107,4 +107,4 @@ fi
 say ""
 PATH="$TUTOR_DIR/bin:$PATH" bash "$TUTOR_DIR/bin/claude-tutor" check
 say ""
-say "끝났어요. 새 터미널을 열고 claude 를 켜세요. 맨 위에 claude-tutor $VERSION · Level$LEVEL 한 줄이 보이면 성공이에요."
+say "설치를 마쳤어요. 새 터미널에서 claude 를 실행하면 맨 위에 claude-tutor $VERSION · Level$LEVEL 줄이 보여요."
