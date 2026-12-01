@@ -27,17 +27,19 @@
 
 ## 진도와 릴리스 자동화
 
+버전은 `0.1.0`부터 시작하는 `주.부.수` 모양이에요. 진도만 바뀌는 자동 릴리스는 수(patch)를, 기능이 바뀌면 부(minor)를 올려요. 예전 날짜 태그(`v2026.12.1`, `v2026.12.1.2`)는 셈에서 빼요. 키트는 버전이 최신과 같은지만 봐서, 날짜 버전에서 `0.1.0`으로 넘어가도 새 버전 안내가 제대로 떠요.
+
 `.github/workflows/sync.yml`이 매일 한국 시간 오전 6시에 돌아요.
 
 1. 교안 main의 `curriculum.json`에서 가장 큰 챕터 번호를 읽어요.
 2. 그 번호가 `progress.json`의 `seen`보다 크면 `chapter`와 `seen`을 올리고 `learned.md`를 다시 만들어 main에 커밋해요.
-3. `auto_release`가 `true`면 오늘 날짜로 태그(`v2026.12.2`, 같은 날 두 번째는 `v2026.12.2.2`)를 올리고 `release.yml`을 불러요.
+3. `auto_release`가 `true`면 patch 자리를 하나 올린 태그(`v0.1.0` 다음은 `v0.1.1`)를 달고 `release.yml`을 불러요.
 4. `release.yml`이 압축 파일, 체크섬, 설치 스크립트, `LATEST`(버전 한 줄)를 릴리스에 붙여요. 수강생 키트는 `releases/latest/download/LATEST`를 읽어 새 버전을 알아요. 수강생은 다음에 Claude를 켤 때 새 버전 안내를 보고 `claude-tutor update`를 쳐요.
 
 | 상황 | 하는 법 |
 | --- | --- |
 | 수업보다 먼저 올라온 챕터를 빼 두기 | Actions > sync > Run workflow의 chapter에 지금 진도(예: 61)를 적어요. `seen`은 그대로라서 다음 새 챕터가 올라오기 전까지 다시 올리지 않아요 |
-| 진도는 그대로 두고 키트만 새로 내기 | Run workflow에서 release를 켜요 |
+| 진도는 그대로 두고 키트만 새로 내기 | Run workflow에서 release를 켜고 bump를 골라요. 문구나 오류 고침은 patch, 기능(스킬, 단계 규칙, 명령)이 바뀌면 minor예요 |
 | 새 챕터가 오면 바로 릴리스하기 | `progress.json`의 `auto_release`를 `true`로 바꿔요. 지금은 `true`예요(2026-12-01) |
 
 처음 한 번 할 일과 알아 둘 것

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 릴리스 파일 만들기: learned.md 갱신, 압축, 체크섬. 태그와 업로드는 GitHub Actions가 해요.
-# 사용: tools/release.sh 2026.12.2 ["변경 요약 한 줄"]
+# 사용: tools/release.sh 0.1.1 ["변경 요약 한 줄"]
 set -eu
 cd "$(dirname "$0")/.."
 VER="$1"; NOTE="${2:-}"

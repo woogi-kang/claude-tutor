@@ -16,6 +16,12 @@ on:
         required: false
         type: boolean
         default: false
+      bump:
+        description: "올릴 자리 (patch: 진도·문구, minor: 기능 바뀜, major: 크게 바뀜)"
+        required: false
+        type: choice
+        options: [patch, minor, major]
+        default: patch
 
 permissions:
   contents: write
@@ -50,8 +56,10 @@ jobs:
       - name: 태그 올리기
         id: tag
         if: (steps.sync.outputs.changed == 'true' && steps.sync.outputs.auto_release == 'true') || inputs.release
+        env:
+          BUMP: ${{ inputs.bump || 'patch' }}
         run: |
-          VER="$(bash tools/next_version.sh)"
+          VER="$(bash tools/next_version.sh "$BUMP")"
           git tag "v$VER"
           git push origin "v$VER"
           echo "version=$VER" >> "$GITHUB_OUTPUT"

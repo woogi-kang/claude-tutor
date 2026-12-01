@@ -1,7 +1,16 @@
 #!/usr/bin/env bash
-# 오늘(한국 시간) 날짜로 다음 버전을 정해요. 같은 날 태그가 있으면 .2, .3 을 붙여요.
+# 다음 버전을 정해요. 사용: tools/next_version.sh [patch|minor|major]   (기본 patch)
+# 태그 중 vX.Y.Z 모양(semver)만 봐요. 예전 날짜 태그(v2026.12.1)는 셈에서 빼요.
+# semver 태그가 하나도 없으면 0.1.0 부터 시작해요.
 set -eu
-BASE="$(TZ=Asia/Seoul date +%Y.%-m.%-d)"
-VER="$BASE"; n=2
-while git rev-parse -q --verify "refs/tags/v$VER" >/dev/null; do VER="$BASE.$n"; n=$((n+1)); done
-echo "$VER"
+BUMP="${1:-patch}"
+LAST="$(git tag -l 'v*' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sed 's/^v//' | awk -F. '$1 < 1000' | sort -t. -k1,1n -k2,2n -k3,3n | tail -1)"
+if [ -z "$LAST" ]; then echo "0.1.0"; exit 0; fi
+IFS=. read -r MA MI PA <<< "$LAST"
+case "$BUMP" in
+  major) MA=$((MA+1)); MI=0; PA=0;;
+  minor) MI=$((MI+1)); PA=0;;
+  patch) PA=$((PA+1));;
+  *) echo "patch, minor, major 중 하나를 적어 주세요." >&2; exit 1;;
+esac
+echo "$MA.$MI.$PA"

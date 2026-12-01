@@ -14,11 +14,11 @@ eq() { [ "$1" = "$2" ]; }
 snap() { ( cd "$1" && find .claude .bashrc .zshrc .bash_profile .profile -type f 2>/dev/null | LC_ALL=C sort | while read -r f; do printf '%s %s\n' "$(sha256sum "$f" | cut -c1-16)" "$f"; done ); }
 
 # 1. 릴리스 파일 만들기 (GitHub Actions와 같은 스크립트)
-( cd "$W/src" && bash tools/release.sh 2026.12.1 >/dev/null 2>&1 )
+( cd "$W/src" && bash tools/release.sh 0.1.0 >/dev/null 2>&1 )
 D="$W/src/dist"
 t "릴리스 압축 파일" test -s "$D/claude-tutor.tar.gz"
 t "체크섬이 맞아요" bash -c "cd '$D' && sha256sum -c SHA256SUMS"
-t "LATEST 는 버전 한 줄" eq "$(cat "$D/LATEST")" 2026.12.1
+t "LATEST 는 버전 한 줄" eq "$(cat "$D/LATEST")" 0.1.0
 t "압축 안에 GATE_CODES 없음" no bash -c "tar tzf '$D/claude-tutor.tar.gz' | grep -q GATE_CODES"
 t "압축 안에 learned.md" bash -c "tar tzf '$D/claude-tutor.tar.gz' | grep -q 'claude-tutor/learned.md'"
 mkdir -p "$W/rel1" && tar xzf "$D/claude-tutor.tar.gz" -C "$W/rel1"
@@ -41,9 +41,9 @@ t "답이 없으면 설치 취소, 파일 그대로" eq "$(snap "$HOME")" "$BEFO
 
 # 4. 설치
 OUT="$(bash "$R1/install.sh" --yes 2>&1)"
-t "설치 끝 안내에 Level1" bash -c "printf '%s' \"\$1\" | grep -q '2026.12.1 · Level1'" _ "$OUT"
+t "설치 끝 안내에 Level1" bash -c "printf '%s' \"\$1\" | grep -q '0.1.0 · Level1'" _ "$OUT"
 t "check 통과" bash "$CT" check
-t "VERSION 2026.12.1" eq "$(cat "$HOME/.claude/tutor/VERSION")" 2026.12.1
+t "VERSION 0.1.0" eq "$(cat "$HOME/.claude/tutor/VERSION")" 0.1.0
 t "내 스킬 mine 은 그대로" grep -q '내 스킬' "$HOME/.claude/skills/mine/SKILL.md"
 t "settings.local.json 은 그대로" grep -q '"x":1' "$HOME/.claude/settings.local.json"
 t "같은 이름 스킬 hint 는 백업" grep -rq '내 힌트 스킬' "$HOME/.claude/tutor/backup"
@@ -74,14 +74,14 @@ t "집중 끝나면 통과" eq "$(printf '{"prompt":"p 태그가 뭐예요"}' | 
 
 # 7. 업데이트: 새 버전 압축을 만들어 update 로 깔아요. 단계와 원래 파일 백업은 그대로예요.
 cp -R "$W/src" "$W/src2"; echo "# 새 버전 표시" >> "$W/src2/kit/CLAUDE.md"
-( cd "$W/src2" && bash tools/release.sh 2026.12.2 >/dev/null 2>&1 )
+( cd "$W/src2" && bash tools/release.sh 0.1.1 >/dev/null 2>&1 )
 mkdir -p "$W/rel2" && tar xzf "$W/src2/dist/claude-tutor.tar.gz" -C "$W/rel2"
-echo "2026.12.2" > "$W/LATEST"
+echo "0.1.1" > "$W/LATEST"
 VC="$(TUTOR_LATEST_URL="file://$W/LATEST" bash "$HOME/.claude/tutor/hooks/version_check.sh")"
-t "옛 버전이면 시작 줄에 업데이트 안내" bash -c "printf '%s' \"\$1\" | grep -q '새 버전 2026.12.2'" _ "$VC"
-t "check 가 최신 버전을 알려 줘요" bash -c "bash '$CT' check | grep -q '최신 2026.12.2'"
+t "옛 버전이면 시작 줄에 업데이트 안내" bash -c "printf '%s' \"\$1\" | grep -q '새 버전 0.1.1'" _ "$VC"
+t "check 가 최신 버전을 알려 줘요" bash -c "bash '$CT' check | grep -q '최신 0.1.1'"
 CLAUDE_TUTOR_SRC="$W/rel2/claude-tutor" bash "$CT" update >/dev/null 2>&1
-t "업데이트 뒤 VERSION 2026.12.2" eq "$(cat "$HOME/.claude/tutor/VERSION")" 2026.12.2
+t "업데이트 뒤 VERSION 0.1.1" eq "$(cat "$HOME/.claude/tutor/VERSION")" 0.1.1
 t "업데이트 뒤 Level2 유지" eq "$(cat "$HOME/.claude/tutor/level")" 2
 t "업데이트 뒤 settings 는 Level2" cmp -s "$HOME/.claude/settings.json" "$HOME/.claude/tutor/levels/level-2.json"
 t "업데이트 뒤 새 CLAUDE.md" grep -q '새 버전 표시' "$HOME/.claude/CLAUDE.md"

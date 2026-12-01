@@ -1,14 +1,14 @@
 name: release
 
 # 시험을 통과하면 릴리스 파일을 만들어 첨부해요. 시작 줄의 새 버전 안내는 릴리스에 붙인 LATEST를 읽어요.
-# 태그(v2026.12.1)를 직접 올리거나, sync.yml이 version을 넘겨 불러요.
+# 태그(v0.1.0)를 직접 올리거나, sync.yml이 version을 넘겨 불러요.
 on:
   push:
     tags: ["v*"]
   workflow_call:
     inputs:
       version:
-        description: "버전 (v 없이, 예: 2026.12.2)"
+        description: "버전 (v 없이, 예: 0.1.1)"
         required: true
         type: string
 
