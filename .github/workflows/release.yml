@@ -1,0 +1,39 @@
+name: release
+
+# 태그(v2026.12.1)를 올리면 릴리스 파일을 만들어 첨부하고, Pages의 LATEST 파일을 갱신해요.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - name: 릴리스 파일 만들기
+        run: |
+          VER="${GITHUB_REF_NAME#v}"
+          bash tools/release.sh "$VER"
+      - name: 릴리스에 첨부
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/claude-tutor.tar.gz
+            dist/SHA256SUMS
+            dist/install.sh
+            dist/install.ps1
+      - name: Pages 파일 준비
+        run: |
+          mkdir -p site
+          cp dist/LATEST site/LATEST
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4

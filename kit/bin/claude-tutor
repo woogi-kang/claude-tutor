@@ -1,0 +1,124 @@
+#!/usr/bin/env bash
+# claude-tutor: status, check, level, focus, update, uninstall
+TUTOR_DIR="${TUTOR_DIR:-$HOME/.claude/tutor}"
+CLAUDE_HOME="${CLAUDE_HOME:-$HOME/.claude}"
+REPO="${CLAUDE_TUTOR_REPO:-woogi-kang/claude-tutor}"
+
+sha() { if command -v sha256sum >/dev/null 2>&1; then sha256sum | cut -d' ' -f1; else shasum -a 256 | cut -d' ' -f1; fi; }
+cur_level() { cat "$TUTOR_DIR/level" 2>/dev/null || echo 1; }
+cur_ver() { cat "$TUTOR_DIR/VERSION" 2>/dev/null || echo "?"; }
+confirm_code() {
+  local h; h="$(sha < "$CLAUDE_HOME/settings.json" 2>/dev/null | cut -c1-6)"
+  echo "Level$(cur_level)-${h:-none}-$(date +%m%d)"
+}
+
+apply_level() {
+  local n="$1" ts
+  ts="$(date +%Y%m%d-%H%M%S)"
+  mkdir -p "$TUTOR_DIR/backup"
+  [ -f "$CLAUDE_HOME/settings.json" ] && cp "$CLAUDE_HOME/settings.json" "$TUTOR_DIR/backup/settings-$ts.json"
+  cp "$TUTOR_DIR/levels/level-$n.json" "$CLAUDE_HOME/settings.json" || return 1
+  echo "$n" > "$TUTOR_DIR/level"
+}
+
+cmd_status() {
+  echo "claude-tutor $(cur_ver) · Level$(cur_level) · 확인 코드 $(confirm_code)"
+  local u; u="$(cat "$TUTOR_DIR/focus_until" 2>/dev/null)"
+  if [ -n "$u" ] && [ "$(date +%s)" -lt "$u" ] 2>/dev/null; then
+    echo "집중 모드: $(( (u - $(date +%s) + 59) / 60 ))분 남았어요"
+  fi
+}
+
+cmd_check() {
+  local L v latest ok=1 tmp
+  L="$(cur_level)"; v="$(cur_ver)"; latest="$(cat "$TUTOR_DIR/LATEST" 2>/dev/null)"
+  if [ -n "$latest" ] && [ "$latest" != "$v" ]; then echo "키트 버전   $v (최신 $latest, claude-tutor update 를 쳐 주세요)"; else echo "키트 버전   $v"; fi
+  echo "현재 단계   Level$L"
+  if cmp -s "$CLAUDE_HOME/settings.json" "$TUTOR_DIR/levels/level-$L.json"; then
+    echo "settings    키트 원본과 같아요"
+  else
+    echo "settings    키트 원본과 달라요 (손으로 고쳤거나 다른 설정이 섞였어요)"; ok=0
+  fi
+  tmp="$(mktemp -d)"; echo "$L" > "$tmp/level"
+  local g_ok="통과" b_ok="통과"
+  if [ "$L" != "3" ]; then
+    printf '{"prompt":"로그인 화면 만들어줘"}' | TUTOR_DIR="$tmp" bash "$TUTOR_DIR/hooks/prompt_gate.sh" >/dev/null 2>&1
+    [ $? -eq 2 ] || { g_ok="실패(막아야 하는 문장이 통과했어요)"; ok=0; }
+  fi
+  printf '{"prompt":"p 태그 설명해줘"}' | TUTOR_DIR="$tmp" bash "$TUTOR_DIR/hooks/prompt_gate.sh" >/dev/null 2>&1
+  [ $? -eq 0 ] || { g_ok="실패(통과해야 하는 문장이 막혔어요)"; ok=0; }
+  printf '{"tool_input":{"command":"git -C . commit -m x"}}' | TUTOR_DIR="$tmp" bash "$TUTOR_DIR/hooks/bash_guard.sh" >/dev/null 2>&1
+  [ $? -eq 2 ] || { b_ok="실패(git -C commit 이 통과했어요)"; ok=0; }
+  echo "hook        prompt_gate.sh $g_ok, bash_guard.sh $b_ok (시험 입력 3개)"
+  echo "Claude      $(claude --version 2>/dev/null || echo '못 찾았어요')"
+  echo "확인 코드   $(confirm_code)"
+  [ $ok -eq 1 ] || return 1
+}
+
+hash_code() { printf 'level-%s:%s' "$1" "$2" | sha; }
+
+cmd_level() {
+  local n="${1:-}" code=""
+  if [ -z "$n" ]; then
+    echo "현재 단계: Level$(cur_level)"
+    echo "올리기: claude-tutor level 2 --code 코드   (코드는 수업에서 알려 줘요)"
+    echo "내리기: claude-tutor level 1"
+    return 0
+  fi
+  shift
+  while [ $# -gt 0 ]; do case "$1" in --code) code="${2:-}"; shift 2;; *) shift;; esac; done
+  case "$n" in 1|2|3) ;; *) echo "단계는 1, 2, 3 중 하나예요."; return 1;; esac
+  local cur; cur="$(cur_level)"
+  if [ "$n" -gt "$cur" ]; then
+    local want; want="$(grep -E "^$n " "$TUTOR_DIR/gates.txt" 2>/dev/null | cut -d' ' -f2)"
+    if [ -z "$code" ]; then echo "Level$n 로 올리려면 수업에서 알려 주는 코드가 필요해요. claude-tutor level $n --code 코드"; return 1; fi
+    if [ -n "$want" ] && [ "$(hash_code "$n" "$code")" != "$want" ]; then echo "코드가 맞지 않아요. 수업에서 알려 준 코드를 다시 확인해 주세요."; return 1; fi
+  fi
+  apply_level "$n" || { echo "설정을 바꾸지 못했어요."; return 1; }
+  echo "Level$n 로 바꿨어요. 열려 있는 Claude는 /exit 로 끄고 다시 켜 주세요."
+}
+
+cmd_focus() {
+  local m="${1:-}"
+  case "$m" in
+    ''|*[!0-9]*) echo "사용법: claude-tutor focus 15   (분 단위, 0이면 끝내기)"; return 1;;
+  esac
+  if [ "$m" -eq 0 ]; then rm -f "$TUTOR_DIR/focus_until"; echo "집중 모드를 끝냈어요."; return 0; fi
+  echo $(( $(date +%s) + m * 60 )) > "$TUTOR_DIR/focus_until"
+  echo "${m}분 동안 집중 모드예요. 직접 풀어 보세요."
+}
+
+cmd_update() {
+  local inst="$TUTOR_DIR/install.sh"
+  if [ -n "${CLAUDE_TUTOR_SRC:-}" ] && [ -f "$CLAUDE_TUTOR_SRC/install.sh" ]; then
+    bash "$CLAUDE_TUTOR_SRC/install.sh" --update --yes
+  elif command -v curl >/dev/null 2>&1; then
+    curl -fsSL "https://github.com/$REPO/releases/latest/download/install.sh" | bash -s -- --update --yes
+  else
+    echo "curl 이 없어요. 릴리스 페이지에서 install.sh 를 받아 bash install.sh --update 를 쳐 주세요."; return 1
+  fi
+}
+
+cmd_uninstall() { bash "$TUTOR_DIR/uninstall.sh" "$@"; }
+
+cmd_help() {
+  cat <<'EOF'
+claude-tutor 명령
+  status             버전, 단계, 확인 코드 한 줄
+  check              설치가 제대로 됐는지 자세히 확인
+  level [N]          단계 보기, 바꾸기 (올리기는 --code 코드)
+  focus 분           그 시간 동안 AI에게 질문을 못 보내요
+  update             최신 버전으로 업데이트
+  uninstall          원래 설정으로 되돌리고 지우기
+EOF
+}
+
+case "${1:-help}" in
+  status) cmd_status;;
+  check) cmd_check;;
+  level) shift; cmd_level "$@";;
+  focus) shift; cmd_focus "$@";;
+  update) cmd_update;;
+  uninstall) shift; cmd_uninstall "$@";;
+  *) cmd_help;;
+esac

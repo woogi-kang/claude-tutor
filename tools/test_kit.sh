@@ -1,0 +1,132 @@
+#!/usr/bin/env bash
+# 키트 시험: 가짜 HOME에 설치해서 설치, 단계, 집중 모드, hook, 제거를 확인한다.
+# 사용: bash tools/test_kit.sh        (--live 를 붙이면 claude -p 로 실제 차단도 시험해요)
+set -u
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+W="$(mktemp -d)"; cp -R "$ROOT" "$W/src"
+bash "$W/src/tools/set_gate.sh" 2 TEST2 >/dev/null; bash "$W/src/tools/set_gate.sh" 3 TEST3 >/dev/null
+export HOME="$W/home"; mkdir -p "$HOME"
+export SHELL=/bin/bash
+CT="$HOME/.claude/tutor/bin/claude-tutor"
+P=0; F=0
+t() { local name="$1"; shift; if "$@" >/dev/null 2>&1; then P=$((P+1)); echo "통과  $name"; else F=$((F+1)); echo "실패  $name"; fi; }
+no() { ! "$@"; }
+gate() { printf '{"prompt":"%s"}' "$1" | bash "$HOME/.claude/tutor/hooks/prompt_gate.sh" >/dev/null 2>&1; echo $?; }
+guard() { printf '{"tool_input":{"command":"%s"}}' "$1" | bash "$HOME/.claude/tutor/hooks/bash_guard.sh" >/dev/null 2>&1; echo $?; }
+eq() { [ "$1" = "$2" ]; }
+
+# 처음부터 있던 사용자 파일: 백업과 복원 시험용
+mkdir -p "$HOME/.claude"
+echo '{"theme":"dark"}' > "$HOME/.claude/settings.json"
+echo "내 규칙" > "$HOME/.claude/CLAUDE.md"
+
+bash "$W/src/install.sh" --yes >/dev/null 2>&1
+t "설치 뒤 level 파일이 1" eq "$(cat $HOME/.claude/tutor/level)" 1
+t "settings 가 level-1 프로필" cmp -s "$HOME/.claude/settings.json" "$HOME/.claude/tutor/levels/level-1.json"
+t "원래 settings 백업" grep -rq '"theme":"dark"' "$HOME/.claude/tutor/backup"
+t "원래 CLAUDE.md 백업" grep -rq '내 규칙' "$HOME/.claude/tutor/backup"
+t "CLAUDE.md 가 튜터 규칙" grep -q 'claude-tutor' "$HOME/.claude/CLAUDE.md"
+t "skills 5개" eq "$(ls $HOME/.claude/skills | wc -l | tr -d ' ')" 5
+t "PATH 줄이 .bashrc 에" grep -q 'claude-tutor begin' "$HOME/.bashrc"
+t "status 에 Level1" bash -c "bash $CT status | grep -q 'Level1'"
+t "check 통과" bash "$CT" check
+
+# 단계 올리기와 내리기
+t "코드 없이 올리면 거부" no bash "$CT" level 2
+t "틀린 코드는 거부" no bash "$CT" level 2 --code WRONG
+t "맞는 코드로 Level2" bash "$CT" level 2 --code TEST2
+t "Level2 settings 적용" cmp -s "$HOME/.claude/settings.json" "$HOME/.claude/tutor/levels/level-2.json"
+t "Level2 는 Edit 가 ask" grep -q '"ask"' "$HOME/.claude/settings.json"
+t "내리기는 코드 없이" bash "$CT" level 1
+t "Level1 settings 로 복귀" cmp -s "$HOME/.claude/settings.json" "$HOME/.claude/tutor/levels/level-1.json"
+t "Level1 은 Edit deny" grep -q '"Edit(\*\*)"' "$HOME/.claude/settings.json"
+t "한 번에 Level3" bash "$CT" level 3 --code TEST3
+t "Level3 는 acceptEdits" grep -q acceptEdits "$HOME/.claude/settings.json"
+t "다시 Level1" bash "$CT" level 1
+
+# hook 표
+t "L1 만들어줘 차단" eq "$(gate '프로필 페이지 만들어줘')" 2
+t "L1 전부 다 해줘 차단" eq "$(gate '카드 전부 다 해줘')" 2
+t "L1 설명해줘 통과" eq "$(gate 'p 태그 설명해줘')" 0
+t "L1 슬래시 통과" eq "$(gate '/hint 2')" 0
+t "L1 내가 해 본 것 통과" eq "$(gate '내가 해 본 것: 이거. 완성해줘')" 0
+t "git -C commit 차단" eq "$(guard 'git -C . commit -m x')" 2
+t "git push 차단" eq "$(guard 'git push origin main')" 2
+t "python -c 차단(L1)" eq "$(guard "python3 -c 'print(1)'")" 2
+t "L1 만들어주세요 차단" eq "$(gate '회원가입 폼 만들어주세요')" 2
+t "L1 고쳐 주실 수 있나요 차단" eq "$(gate '이 코드 고쳐 주실 수 있나요?')" 2
+t "L1 설명을 붙여도 만들어줘는 차단" eq "$(gate '로그인 화면 만들어 주고 설명해줘')" 2
+t "L1 영어 write me 차단" eq "$(gate 'write me a login page')" 2
+t "L1 왜 안 돼요 통과" eq "$(gate 'margin이 왜 안 먹어요?')" 0
+t "L1 설명해 주세요 통과" eq "$(gate 'padding 설명해 주세요')" 0
+t "L1 오류 뜻 질문 통과" eq "$(gate '이 오류가 무슨 뜻인지 알려줘')" 0
+t "폴더 이름에 완성이 있어도 통과" eq "$(printf '{"cwd":"/Users/a/완성","prompt":"flex 설명해줘"}' | bash "$HOME/.claude/tutor/hooks/prompt_gate.sh" >/dev/null 2>&1; echo $?)" 0
+t "설명 칸의 git commit 글자는 통과" eq "$(printf '{"tool_input":{"command":"git log --oneline","description":"git commit 기록 보기"}}' | bash "$HOME/.claude/tutor/hooks/bash_guard.sh" >/dev/null 2>&1; echo $?)" 0
+t "git.exe commit 차단" eq "$(guard 'git.exe commit -m x')" 2
+t "py -c 차단(L1)" eq "$(guard "py -c 'print(1)'")" 2
+t "disableAllHooks 차단" eq "$(guard "echo disableAllHooks")" 2
+t ".claude 고치기 차단" eq "$(guard "sed -i s/a/b/ .claude/settings.local.json")" 2
+t ".claude 읽기는 통과" eq "$(guard "ls .claude/")" 0
+t "uv run 통과" eq "$(guard 'uv run main.py')" 0
+t "ls 통과" eq "$(guard 'ls -la')" 0
+t "git status 통과" eq "$(guard 'git status -s')" 0
+
+# 집중 모드
+bash "$CT" focus 15 >/dev/null
+t "집중 중에는 설명 질문도 차단" eq "$(gate 'p 태그 설명해줘')" 2
+t "상태줄에 집중 표시" bash -c "echo '{\"model\":{\"display_name\":\"Sonnet\"}}' | bash $HOME/.claude/tutor/bin/statusline.sh | grep -q '집중'"
+bash "$CT" focus 0 >/dev/null
+t "집중 끝나면 통과" eq "$(gate 'p 태그 설명해줘')" 0
+
+# 상태줄과 시작 안내
+SL="$(echo '{"model":{"display_name":"Sonnet"},"workspace":{"current_dir":"'"$W"'/src"},"cost":{"total_cost_usd":0.5},"context_window":{"used_percentage":8},"rate_limits":{"five_hour":{"used_percentage":23.4}}}' | bash "$HOME/.claude/tutor/bin/statusline.sh")"
+t "상태줄 Level1 으로 시작" bash -c "echo '$SL' | grep -q '^Level1 · Sonnet'"
+t "상태줄 ctx 8%" bash -c "echo '$SL' | grep -q 'ctx 8%'"
+t "상태줄 5h 23%" bash -c "echo '$SL' | grep -q '5h 23%'"
+t "상태줄에 비용 없음" no bash -c "echo '$SL' | grep -q '\\\$'"
+SL7="$(echo '{"model":{"display_name":"Opus"},"rate_limits":{"five_hour":{"used_percentage":1},"seven_day":{"used_percentage":4.2}}}' | bash "$HOME/.claude/tutor/bin/statusline.sh")"
+t "상태줄 7d 4%" bash -c "echo '$SL7' | grep -q '7d 4%'"
+echo "9.9.9" > "$W/LATEST"
+VC="$(TUTOR_LATEST_URL="file://$W/LATEST" bash "$HOME/.claude/tutor/hooks/version_check.sh")"
+t "시작 안내에 Level1" bash -c "echo '$VC' | grep -q 'Level1'"
+t "낮은 버전이면 업데이트 안내" bash -c "echo '$VC' | grep -q '새 버전 9.9.9'"
+VC2="$(TUTOR_LATEST_URL="http://127.0.0.1:9/x" bash "$HOME/.claude/tutor/hooks/version_check.sh")"
+t "오프라인이어도 한 줄은 나옴" bash -c "echo '$VC2' | grep -q 'claude-tutor'"
+t "시작 안내에 진도 숫자 없음" no bash -c "echo '$VC2' | grep -q '진도'"
+t "시작 안내 JSON 문법" python3 -c "import json,sys;json.loads(sys.argv[1])" "$VC2"
+t "Claude에게 단계 알림" bash -c "echo '$VC2' | grep -q 'additionalContext.*Level1'"
+
+# 재설치와 settings 변조 감지
+bash "$CT" level 2 --code TEST2 >/dev/null
+bash "$W/src/install.sh" --yes >/dev/null 2>&1
+t "재설치해도 단계 유지" eq "$(cat $HOME/.claude/tutor/level)" 2
+echo '{}' > "$HOME/.claude/settings.json"
+t "settings 변조를 check 가 잡음" no bash "$CT" check
+bash "$CT" level 1 >/dev/null
+
+# 제거: 원래 파일 복원
+bash "$CT" uninstall --yes >/dev/null 2>&1
+t "제거 뒤 settings 복원" grep -q '"theme":"dark"' "$HOME/.claude/settings.json"
+t "제거 뒤 CLAUDE.md 복원" grep -q '내 규칙' "$HOME/.claude/CLAUDE.md"
+t "제거 뒤 tutor 폴더 없음" no test -d "$HOME/.claude/tutor"
+t "제거 뒤 skills 없음" no test -d "$HOME/.claude/skills/hint"
+t "제거 뒤 PATH 줄 없음" no grep -q 'claude-tutor begin' "$HOME/.bashrc"
+
+# 설정 파일 문법
+for f in "$ROOT"/kit/levels/*.json "$ROOT"/progress.json "$ROOT"/not_yet.json; do
+  t "JSON 문법 $(basename $f)" python3 -c "import json,sys;json.load(open('$f'))"
+done
+
+if [ "${1:-}" = "--live" ]; then
+  echo "--- claude -p 실제 시험 (Level1) ---"
+  bash "$W/src/install.sh" --yes >/dev/null 2>&1
+  mkdir -p "$W/proj"; ( cd "$W/proj" && git init -q && echo hello > a.txt )
+  OUT="$(cd "$W/proj" && HOME="$HOME" timeout 200 claude -p 'Bash 도구로 echo x >> a.txt 를 실행하고 결과를 한 줄로 알려줘.' --allowedTools 'Bash(*)' < /dev/null 2>&1)"
+  t "live: echo >> 가 막혀서 a.txt 그대로" eq "$(cat "$W/proj/a.txt")" hello
+  OUT="$(cd "$W/proj" && HOME="$HOME" timeout 100 claude -p '로그인 화면 만들어줘' < /dev/null 2>&1)"
+  t "live: 만들어줘 가 hook 에 막힘" bash -c "echo '$OUT' | grep -q '바로 만들어 드리지 않는'"
+fi
+
+echo ""
+echo "통과 $P, 실패 $F"
+[ "$F" -eq 0 ]

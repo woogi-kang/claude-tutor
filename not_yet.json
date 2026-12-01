@@ -1,0 +1,20 @@
+[
+  {"name": "flex와 grid", "chapter": 62},
+  {"name": "반응형 화면(미디어 쿼리)", "chapter": null},
+  {"name": "JavaScript", "chapter": null},
+  {"name": "try/except 예외 처리", "chapter": null},
+  {"name": "타입 힌트", "chapter": null},
+  {"name": "제너레이터와 yield", "chapter": null},
+  {"name": "async와 await", "chapter": null},
+  {"name": "dataclass, classmethod, staticmethod", "chapter": null},
+  {"name": "*args와 **kwargs", "chapter": null},
+  {"name": "재귀 함수", "chapter": null},
+  {"name": "Dockerfile과 docker build", "chapter": null},
+  {"name": "서비스 여러 개인 compose의 네트워크와 .env", "chapter": null},
+  {"name": "FastAPI로 서버 켜기(uvicorn)", "chapter": null},
+  {"name": "ORM(SQLAlchemy 등)", "chapter": null},
+  {"name": "SQL 인덱스와 실행 계획", "chapter": null},
+  {"name": "git rebase 고급 사용", "chapter": null},
+  {"name": "GitHub Actions", "chapter": null},
+  {"name": "React와 프론트엔드 프레임워크", "chapter": null}
+]

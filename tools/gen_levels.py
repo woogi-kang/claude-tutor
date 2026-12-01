@@ -1,0 +1,47 @@
+#!/usr/bin/env python3
+"""kit/levels/level-N.json 을 만든다. 단계 정책을 고칠 때는 이 파일만 고친다."""
+import json
+from pathlib import Path
+
+OUT = Path(__file__).resolve().parent.parent / "kit" / "levels"
+
+GIT_DENY = [
+    "Bash(git commit *)", "Bash(git * commit *)",
+    "Bash(git push *)", "Bash(git * push *)",
+    "PowerShell(git commit *)", "PowerShell(git * commit *)",
+    "PowerShell(git push *)", "PowerShell(git * push *)",
+]
+# 키트 설정과 프로젝트의 .claude 폴더(hook을 끄는 disableAllHooks 등)는 어느 단계에서도 못 고쳐요.
+CLAUDE_DENY = ["Edit(~/.claude/**)", "Edit(**/.claude/**)"]
+ALLOW = ["Read", "Glob", "Grep", "Bash(ls *)", "Bash(pwd)", "Bash(cat *)",
+         "Bash(git status *)", "Bash(git diff *)", "Bash(git log *)", "Bash(uv run *)"]
+
+COMMON = {
+    "$schema": "https://json.schemastore.org/claude-code-settings.json",
+    "outputStyle": "tutor",
+    "statusLine": {"type": "command", "command": "bash ~/.claude/tutor/bin/statusline.sh", "refreshInterval": 30},
+    "hooks": {
+        "SessionStart": [{"hooks": [{"type": "command", "command": 'bash "$HOME/.claude/tutor/hooks/version_check.sh"', "timeout": 5}]}],
+        "UserPromptSubmit": [{"hooks": [{"type": "command", "command": 'bash "$HOME/.claude/tutor/hooks/prompt_gate.sh"', "timeout": 10}]}],
+        "PreToolUse": [{"matcher": "Bash|PowerShell", "hooks": [{"type": "command", "command": 'bash "$HOME/.claude/tutor/hooks/bash_guard.sh"', "timeout": 10}]}],
+    },
+}
+
+
+def make(level):
+    perms = {"defaultMode": "default", "disableBypassPermissionsMode": "disable"}
+    if level == 1:
+        perms.update(disableAutoMode="disable", allow=ALLOW, deny=["Edit(**)"] + GIT_DENY)
+    elif level == 2:
+        perms.update(disableAutoMode="disable", allow=ALLOW, ask=["Edit(**)"], deny=CLAUDE_DENY + GIT_DENY)
+    else:
+        perms.update(defaultMode="acceptEdits", allow=ALLOW, deny=CLAUDE_DENY + GIT_DENY)
+    d = dict(COMMON)
+    d["permissions"] = perms
+    return d
+
+
+OUT.mkdir(parents=True, exist_ok=True)
+for n in (1, 2, 3):
+    (OUT / f"level-{n}.json").write_text(json.dumps(make(n), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+print("level-1..3.json 만들었어요")

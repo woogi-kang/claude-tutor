@@ -1,0 +1,86 @@
+# 배운 범위 (진도 61 챕터, 2026-12-01 기준)
+
+## 배운 것
+- 01 터미널 기초 (터미널): pwd ls cd mkdir rm
+- 02 Git 기본 흐름 (Git): add commit push pull clone
+- 03 Git 브랜치와 협업 (Git): branch checkout merge reset Pull Request
+- 04 Git diff로 확인하기 (Git): diff diff --staged show .gitignore
+- 05 VS Code Git Graph로 기록 보기 (Git): Git Graph 확장, HEAD, origin/main
+- 06 팀 레포에서 같이 작업하고 충돌 풀기 (Git): Collaborator 초대, pull, 충돌 해결, PR
+- 07 커밋 전 변경 취소하기와 잠깐 보관하기 (Git): restore restore --staged stash stash pop
+- 08 갈라진 기록 합치는 방법 비교하기 (Git): merge --no-ff rebase merge --squash pull 설정
+- 09 uv로 파이썬 시작하기 (파이썬): uv init uv run uv add uv remove uv sync
+- 10 VS Code에서 Jupyter 노트북 쓰기 (파이썬): Shift+Enter, 마크다운 셀, Restart, type()
+- 11 터미널에서 GitHub 다루기 (gh) (GitHub): gh auth login gh repo create gh repo clone gh pr create
+- 12 파이썬 기초 1 (변수, 타입, 연산) (파이썬): = type() // % and
+- 13 파이썬 기초 2 (문자열, 리스트, for) (파이썬): word[0:2] f-string [ ] append for
+- 14 파이썬 기초 3 (in, 2차원 리스트) (파이썬): in not in scores[1][2] len(scores[0])
+- 15 파이썬 기초 4 (딕셔너리) (파이썬): {키: 값} menu["latte"] get del items()
+- 16 파이썬 기초 5 (집합) (파이썬): set() add discard \| & -
+- 17 제어문 1 (조건문 if) (파이썬): if elif else and not in
+- 18 제어문 2 (반복 제어 while, break) (파이썬): range() enumerate() while break continue
+- 19 함수 1 (정의, 매개변수, return) (파이썬): def 이름() 매개변수 return None
+- 20 함수 2 (기본값, 지역 변수와 전역 변수) (파이썬): size="M" 키워드 인자 지역 변수 global x = f(x)
+- 21 함수 3 (lambda, map, filter) (파이썬): lambda x: x + 10 map filter list(map(...))
+- 22 정렬과 sorted, max, min 제대로 쓰기 (파이썬): sorted(key=) sort() reverse=True max(d, key=d.get) default=
+- 23 리스트 컴프리헨션 (파이썬): [x for x in xs] if if else {k: v for ...} {x for ...}
+- 24 클래스 1 (붕어빵 틀과 붕어빵) (파이썬): class Bread: __init__ self.flavor def intro(self):
+- 25 클래스 2 (`__str__`과 `__repr__`) (파이썬): __str__ __repr__ str() repr() sorted(key=lambda b: b.price)
+- 26 클래스 3 (상속과 클래스 변수) (파이썬): Bread.shop class Dog(Animal): super().__init__() isinstance()
+- 27 클래스 4 (캡슐화) (파이썬): self._stamps self.__password get_password() @property @password.setter
+- 28 미니 프로젝트: 장바구니 (들여쓰기, items, 모듈) (파이썬): for p, q in d.items(): import product from product import Product import coupon as cp if __name__ == "__main__":
+- 29 Docker 1 (컨테이너 실행하기) (Docker): docker pull nginx docker run -d --name web -p 8080:80 nginx docker ps -a docker stop web docker rm web
+- 30 Docker 2 (컨테이너 안에 들어가기, 볼륨, compose) (Docker): docker exec -it web bash -v cafe-html:/usr/share/nginx/html -v ./site:/usr/share/nginx/html docker volume ls docker compose up -d
+- 31 nginx 기초 (웹 서버와 리버스 프록시) (Docker): curl localhost/menu/ location / { root ...; } proxy_pass http://menu/; docker exec cafe-web-1 nginx -t docker exec cafe-web-1 nginx -s reload
+- 32 데이터베이스 기초 (표, 타입, 기본 키, SQL 맛보기) (데이터베이스): CREATE DATABASE cafe; CREATE TABLE orders (...); INSERT INTO orders VALUES (...); SELECT * FROM orders WHERE id = 2; USE cafe; / \c cafe
+- 33 Docker 3 (MySQL 컨테이너) (Docker): docker run -e MYSQL_ROOT_PASSWORD=… mysql:8.4 docker exec -it db mysql -u root -p CREATE DATABASE CREATE TABLE -v cafe-data:/var/lib/mysql
+- 34 Docker 4 (PostgreSQL 컨테이너로 데이터베이스 쓰기) (Docker): docker run -e POSTGRES_PASSWORD=... postgres:18 docker exec -it pg psql -U postgres \l \c \dt -v pg-data:/var/lib/postgresql
+- 35 Docker 5 (명령어 한눈에 보기) (Docker): docker cp shop_demo.sql my-pg:/tmp/ docker exec -i my-pg psql -U postgres < shop_demo.sql docker logs -f --tail 3 my-pg docker volume inspect pgdata docker compose config
+- 36 SQL 1 (골라 보기, 고치기, 자료형) (데이터베이스): WHERE price >= 50000 ORDER BY price DESC LIMIT 3 UPDATE product SET price = 32000 WHERE id = 9 DELETE FROM product WHERE id = 8 RETURNING *
+- 37 SQL 2 (제약 조건으로 표 설계하기) (데이터베이스): NOT NULL CHECK (price > 0) GENERATED ALWAYS AS IDENTITY REFERENCES member (id) ON DELETE CASCADE ALTER TABLE ... ADD CONSTRAINT
+- 38 SQL 3 (조건 조합과 CASE) (데이터베이스): WHERE a AND (b OR c) CASE WHEN ... THEN ... ELSE ... END AS ORDER BY fee DESC, course_name NULLS LAST
+- 39 SQL 4 (집계 함수와 GROUP BY) (데이터베이스): COUNT(*) SUM(pay_amount) ROUND(AVG(fee), 2) GROUP BY enroll_month HAVING COUNT(*) >= 18
+- 40 SQL 5 (UNION과 JOIN으로 결과 합치기) (데이터베이스): UNION ALL UNION FROM enrollments e JOIN members m ON e.member_id = m.member_id LEFT JOIN ... WHERE ... IS NULL
+- 41 SQL 6 (서브쿼리) (데이터베이스): WHERE fee > (SELECT AVG(fee) FROM courses) WHERE member_id IN (SELECT ...) FROM (SELECT ... GROUP BY ...) AS paid (SELECT COUNT(*) FROM members) AS 전체
+- 42 SQL 7 (다른 표를 보고 넣고, 고치고, 지우기) (데이터베이스): INSERT INTO 표 (...) SELECT ... CAST(값 AS DATE) ALTER TABLE ... ADD COLUMN WHERE NOT EXISTS (SELECT 1 ...) TRUNCATE DROP TABLE
+- 43 SQL 8 (트랜잭션) (데이터베이스): BEGIN; COMMIT; ROLLBACK; DELETE ... RETURNING ...; shop_demo=*#
+- 44 파이썬에서 PostgreSQL 쓰기 (psycopg) (데이터베이스): uv add "psycopg[binary]" with psycopg.connect(DSN) as conn: conn.execute(SQL).fetchall() row_factory=dict_row conn.execute("... = %s", (값,))
+- 45 NumPy와 pandas 맛보기 (파이썬): uv add numpy pandas np.array(리스트) spend[(조건1) & (조건2)] sort_values(by=..., ascending=False) groupby("열")["값"].sum()
+- 46 데이터 정리하기 (타이타닉 전처리) (파이썬): df.isnull().sum() fillna(값) mode()[0] quantile(0.75) duplicated()
+- 47 그래프 그리기와 연습 데이터 만들기 (파이썬): plt.subplots() ax.plot() plt.scatter() corr() np.random.default_rng(42) to_csv(index=False)
+- 48 첫 머신러닝 모델 (선형 회귀) (파이썬): uv add scikit-learn model.fit(X, y) model.predict(표) mean_absolute_error(y, y_pred) r2_score(y, y_pred)
+- 49 경사 하강법 (조금씩 고쳐 가며 직선 찾기) (파이썬): SGDRegressor(loss="squared_error", learning_rate="constant", eta0=0.01) sgd.partial_fit(X, y) history_df["mse"]
+- 50 다중 선형 회귀와 ML 기초 정리 (파이썬): sns.scatterplot(ax=axes[0]) df.corr() sns.heatmap(annot=True, vmin=-1, vmax=1) X = df[["a", "b", "c"]] model.coef_
+- 51 처음 보는 데이터로 채점하기 (나누기와 스케일링) (파이썬): train_test_split(X, y, test_size=0.3, random_state=42) scaler.fit_transform(X_train) scaler.transform(X_test)
+- 52 사진으로 사람 맞히기 (얼굴 데이터와 KNN) (파이썬): fetch_olivetti_faces(data_home="./datasets") plt.imshow(사진, cmap="gray", vmin=0, vmax=1) KNeighborsClassifier(n_neighbors=5) model.score(X_test, y_test)
+- 53 합격할 확률 구하기 (로지스틱 회귀) (파이썬): y = df["score"] >= 60 train_test_split(..., stratify=y) LogisticRegression(max_iter=1000) model.predict_proba(X)[:, 1]
+- 54 웹 페이지의 뼈대 (HTML 1) (웹): <!doctype html> <meta charset="UTF-8" /> <h1>김하늘</h1> ! + Tab F5 F12
+- 55 HTML 2: 글자 태그 (웹): <h1> <p> <br /> <strong> <blockquote> <code> &lt; &nbsp;
+- 56 HTML 3: 링크와 이미지 (웹): <a href="about.html"> href="../index.html" target="_blank" <img src="images/me.png" alt="..." width="200" /> href="index.html#contact"
+- 57 HTML 4: 목록과 표 (웹): <ul> <ol> <li> <table> <tr> <th> <td> colspan rowspan
+- 58 HTML 5: 입력 폼 (웹): <form action="thanks.html"> <input type="text" name="nickname" /> <label for="email"> required
+- 59 HTML 6: 의미 있는 태그로 페이지 완성하기 (웹): <header> <nav> <main> <section> <article> <aside> <footer> id="contact"
+- 60 CSS 1: 글자와 색 (웹): <link rel="stylesheet"> color font-size font-weight font-family text-align background-color
+- 61 CSS 2: 박스 모델로 여백과 테두리 주기 (웹): padding: 24px; margin: 0 auto; border: 2px solid #c9ced8; border-radius: 12px; max-width: 720px; box-sizing: border-box;
+
+## 아직 안 배운 것 (배우는 챕터)
+- flex와 grid (62)
+- 반응형 화면(미디어 쿼리) (미정)
+- JavaScript (미정)
+- try/except 예외 처리 (미정)
+- 타입 힌트 (미정)
+- 제너레이터와 yield (미정)
+- async와 await (미정)
+- dataclass, classmethod, staticmethod (미정)
+- *args와 **kwargs (미정)
+- 재귀 함수 (미정)
+- Dockerfile과 docker build (미정)
+- 서비스 여러 개인 compose의 네트워크와 .env (미정)
+- FastAPI로 서버 켜기(uvicorn) (미정)
+- ORM(SQLAlchemy 등) (미정)
+- SQL 인덱스와 실행 계획 (미정)
+- git rebase 고급 사용 (미정)
+- GitHub Actions (미정)
+- React와 프론트엔드 프레임워크 (미정)
+
+이 목록에 없는 문법과 도구는 아직 안 배운 것으로 봐요.
