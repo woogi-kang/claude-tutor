@@ -1,6 +1,6 @@
 name: release
 
-# 릴리스 파일을 만들어 첨부하고, Pages의 LATEST 파일을 갱신해요.
+# 시험을 통과하면 릴리스 파일을 만들어 첨부해요. 시작 줄의 새 버전 안내는 릴리스에 붙인 LATEST를 읽어요.
 # 태그(v2026.12.1)를 직접 올리거나, sync.yml이 version을 넘겨 불러요.
 on:
   push:
@@ -14,14 +14,10 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 jobs:
   release:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
     env:
       TAG: ${{ inputs.version && format('v{0}', inputs.version) || github.ref_name }}
     steps:
@@ -48,11 +44,4 @@ jobs:
             dist/SHA256SUMS
             dist/install.sh
             dist/install.ps1
-      - name: Pages 파일 준비
-        run: |
-          mkdir -p site
-          cp dist/LATEST site/LATEST
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
-      - uses: actions/deploy-pages@v4
+            dist/LATEST

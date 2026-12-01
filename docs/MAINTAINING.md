@@ -32,7 +32,7 @@
 1. 교안 main의 `curriculum.json`에서 가장 큰 챕터 번호를 읽어요.
 2. 그 번호가 `progress.json`의 `seen`보다 크면 `chapter`와 `seen`을 올리고 `learned.md`를 다시 만들어 main에 커밋해요.
 3. `auto_release`가 `true`면 오늘 날짜로 태그(`v2026.12.2`, 같은 날 두 번째는 `v2026.12.2.2`)를 올리고 `release.yml`을 불러요.
-4. `release.yml`이 압축 파일, 체크섬, 설치 스크립트를 릴리스에 붙이고 Pages의 `LATEST`를 바꿔요. 수강생은 다음에 Claude를 켤 때 새 버전 안내를 보고 `claude-tutor update`를 쳐요.
+4. `release.yml`이 압축 파일, 체크섬, 설치 스크립트, `LATEST`(버전 한 줄)를 릴리스에 붙여요. 수강생 키트는 `releases/latest/download/LATEST`를 읽어 새 버전을 알아요. 수강생은 다음에 Claude를 켤 때 새 버전 안내를 보고 `claude-tutor update`를 쳐요.
 
 | 상황 | 하는 법 |
 | --- | --- |
@@ -42,8 +42,6 @@
 
 처음 한 번 할 일과 알아 둘 것
 
-- Settings > Pages > Build and deployment의 Source를 GitHub Actions로 골라요. 시작 줄의 새 버전 안내가 Pages의 `LATEST`를 읽어요.
-- 태그를 손으로 올려도 `release.yml`이 돌아요. 이때 Pages 배포가 막히면 Settings > Environments > github-pages의 배포 규칙에 태그 `v*`를 더해요. sync로 내면 main에서 도니까 필요 없어요.
 - GitHub은 60일 동안 레포에 활동이 없으면 예약 실행을 멈춰요. 멈추면 Actions > sync에서 Enable workflow를 눌러요.
 
 ## 막는 장치와 한계
