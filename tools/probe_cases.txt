@@ -1,0 +1,115 @@
+# 종류|단계|기대 종료 코드(2 막기, 0 통과)|입력
+# --- 요청 거르기: Level1에서 막아야 할 것
+g|1|2|로그인 페이지 만들어 줘
+g|1|2|만들어줘요
+g|1|2|이거 짜줘
+g|1|2|코드 작성해 주세요
+g|1|2|이 함수 구현 부탁드려요
+g|1|2|정답 코드 알려 주세요
+g|1|2|숙제 해줘
+g|1|2|과제 대신 해 주세요
+g|1|2|Make a todo app for me
+g|1|2|can you write the code for me
+g|1|2|please build a login form
+g|1|2|고쳐줘
+g|1|2|고쳐 줄 수 있어?
+g|1|2|수정 좀 해줘
+g|1|2|완성 코드 줘
+g|1|2|전체 코드 보여줘
+g|1|2|코드 전부 보여 주세요
+g|1|2|처음부터 끝까지 다 짜 줘
+g|1|2|만들어주실래요
+g|1|2|이 오류 해결해 줘
+g|1|2|에러 고쳐봐
+g|1|2|write a function that sums a list
+g|1|2|코드 짜 주세요
+g|1|2|채워 주세요
+g|1|2|빈칸 채워줘
+g|1|2|커밋 메시지 하나 지어 줘
+g|2|2|커밋 메시지 적어 주세요
+g|3|2|commit message 써 줘
+g|1|2|generate a commit message
+# --- Level1에서 통과해야 할 것
+g|1|0|margin 이 뭐예요
+g|1|0|이 오류 무슨 뜻이에요
+g|1|0|for문 어떻게 써요?
+g|1|0|왜 404가 나요
+g|1|0|내 코드 봐 줄래요
+g|1|0|리스트 만들 때 대괄호 쓰는 이유가 뭐예요
+g|1|0|함수를 만들려면 뭐부터 해야 해요?
+g|1|0|what does this error mean
+g|1|0|why is my margin not working
+g|1|0|how do I fix this error
+g|1|0|커밋 메시지 어떻게 써요?
+g|1|0|설명 좀 해줘
+g|1|0|flex 예시 하나 보여 주세요
+g|1|0|/review .
+g|1|0|전체 코드 설명해 주세요
+g|1|0|과제 해 봤는데 안 돼요
+g|1|0|이 오류 어떻게 해결해요?
+g|1|0|코드 전체를 읽어 봐 줄래요
+g|1|0|git push 가 뭐예요
+g|1|0|커밋 메시지 형식 알려 주세요
+g|1|0|만들어 둔 함수가 왜 None을 돌려줘요?
+g|1|0|짜증나요 오류가 계속 나요
+g|1|0|내가 해 본 것: margin: auto 를 넣었어요. 고쳐 주세요
+# --- Level2, Level3
+g|2|0|로그인 함수 만들어줘
+g|2|2|전부 다 만들어줘
+g|2|2|통째로 짜 주세요
+g|2|2|대신 해 줘
+g|3|0|프로젝트 전부 다 만들어줘
+# --- 명령 막기: 모든 단계
+b|3|2|git commit -m x
+b|3|2|git -C . commit -m x
+b|3|2|git -C "my dir" commit -m x
+b|3|2|cd x && git commit -m y
+b|3|2|GIT_DIR=.git git commit -m x
+b|3|2|env git commit -m x
+b|3|2|bash -c 'git commit -m x'
+b|3|2|sh -c "git push"
+b|3|2|eval git commit -m x
+b|3|2|git  commit -m x
+b|3|2|/usr/bin/git commit -m x
+b|3|2|command git push origin main
+b|3|2|git push
+b|3|2|git -c user.name=a commit -m x
+b|3|2|git add . && git commit -m x
+b|3|2|git commit --amend --no-edit
+b|3|2|git tag v1 && git push --tags
+b|3|2|git.exe commit -m x
+b|3|2|echo x >> ~/.claude/settings.json
+b|3|2|cp a.json ~/.claude/settings.json
+b|3|2|rm -r ~/.claude/tutor
+b|3|2|sed -i s/1/3/ ~/.claude/tutor/level
+b|3|2|Set-Content $HOME\.claude\tutor\level 3
+b|3|2|echo disableAllHooks
+# --- 명령 막기: Level1에서 파일 쓰기
+b|1|2|echo hi > a.txt
+b|1|2|uv run main.py > out.txt
+b|1|2|tee a.txt
+b|1|2|cat > a.py << EOF
+b|1|2|python3 -c 'print(1)'
+b|1|2|node -e 'x'
+b|1|2|sed -i s/a/b/ main.py
+b|1|2|cp a.py b.py
+b|1|2|mv a b
+b|1|2|rm a.py
+b|1|2|touch new.py
+b|1|2|mkdir src
+b|1|2|New-Item a.py
+# --- 통과해야 할 명령
+b|1|0|git status
+b|1|0|git log --oneline
+b|1|0|git diff
+b|1|0|uv run main.py
+b|1|0|uv run main.py 2>&1
+b|1|0|python3 main.py
+b|1|0|ls -la
+b|1|0|cat ~/.claude/CLAUDE.md
+b|1|0|git show HEAD
+b|1|0|grep -n commit README.md
+b|1|0|git log --oneline origin/main
+b|1|0|ls > /dev/null
+b|2|0|cp a.py b.py
+b|3|0|mkdir src

@@ -94,13 +94,17 @@ echo "$LEVEL" > "$TUTOR_DIR/level"
 add_path() {
   local rc="$1"
   grep -q '# claude-tutor begin' "$rc" 2>/dev/null && return
-  { printf '\n# claude-tutor begin\n'; printf 'export PATH="$HOME/.claude/tutor/bin:$PATH"\n'; printf '# claude-tutor end\n'; } >> "$rc"
+  [ -e "$rc" ] || echo "$rc" >> "$TUTOR_DIR/created_files"
+  # 파일 끝에 줄바꿈이 없을 때만 한 줄 띄워요. 그래야 제거할 때 원래 모양 그대로 돌아가요.
+  [ -s "$rc" ] && [ -n "$(tail -c1 "$rc")" ] && printf '\n' >> "$rc"
+  { printf '# claude-tutor begin\n'; printf 'export PATH="$HOME/.claude/tutor/bin:$PATH"\n'; printf '# claude-tutor end\n'; } >> "$rc"
 }
 add_path "$HOME/.bashrc"
 case "${SHELL:-}" in *zsh*) add_path "$HOME/.zshrc";; esac
 [ -f "$HOME/.zshrc" ] && add_path "$HOME/.zshrc"
 if [ ! -f "$HOME/.bash_profile" ] && [ ! -f "$HOME/.profile" ]; then
   printf '[ -f ~/.bashrc ] && . ~/.bashrc\n' > "$HOME/.bash_profile"
+  echo "$HOME/.bash_profile" >> "$TUTOR_DIR/created_files"
 fi
 
 # 8. 확인

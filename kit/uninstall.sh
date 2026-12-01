@@ -31,6 +31,14 @@ for rc in "$HOME/.zshrc" "$HOME/.bashrc"; do
   awk '/# claude-tutor begin/{skip=1} !skip{print} /# claude-tutor end/{skip=0}' "$rc" > "$rc.tmp" && mv "$rc.tmp" "$rc"
 done
 
+# 설치하면서 새로 만든 셸 설정 파일은 키트 줄만 있으면 지워요.
+if [ -f "$TUTOR_DIR/created_files" ]; then
+  while IFS= read -r f; do
+    [ -f "$f" ] || continue
+    if [ ! -s "$f" ] || [ "$(cat "$f")" = '[ -f ~/.bashrc ] && . ~/.bashrc' ]; then rm -f "$f"; fi
+  done < "$TUTOR_DIR/created_files"
+fi
+
 if [ "$KEEP" -eq 1 ]; then
   find "$TUTOR_DIR" -mindepth 1 -maxdepth 1 ! -name backup -exec rm -rf {} +
 else

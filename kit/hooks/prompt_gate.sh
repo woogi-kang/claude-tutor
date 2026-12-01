@@ -21,7 +21,7 @@ PROMPT="$(printf '%s' "$INPUT" | sed -n -E 's/.*"prompt"[[:space:]]*:[[:space:]]
 case "$PROMPT" in /*) exit 0;; esac
 
 # 커밋 메시지는 어느 단계에서도 수강생이 써요.
-if printf '%s' "$PROMPT" | grep -q -E '커밋 ?메시지.*(써|적어|작성|만들어|지어)' \
+if printf '%s' "$PROMPT" | grep -q -i -E '(커밋|commit) ?(메시지|message).*(써|적어|작성해|만들어|지어) ?(줘|주세요|주실|줄래|달라|봐)' \
   || printf '%s' "$PROMPT" | grep -q -i -E '(write|make|generate|suggest).*commit message'; then
   echo "/commit-help 를 입력하면 바뀐 내용부터 같이 정리해요. 커밋 메시지는 그걸 보고 직접 써 보세요." >&2
   exit 2
@@ -37,9 +37,9 @@ printf '%s' "$PROMPT" | grep -q -E '예시' && ! printf '%s' "$PROMPT" | grep -q
 printf '%s' "$PROMPT" | grep -q -E '내가 해 본|내가 해본|내 시도|내 코드|```' && exit 0
 
 # 대신 만들어 달라는 말. 끝말은 줘, 주세요, 줄래, 달라를 모두 잡아요.
-END='( ?(줘|주세요|주실|주고|주면|주라|줄래|줄 수|달라|봐 ?줘))'
+END='( ?(줘|주세요|주실|주고|주면|주라|줄래|줄 수|달라|봐))'
 if [ "$LEVEL" = "1" ]; then
-  PAT="(만들어|짜|작성해|구현해|고쳐|수정해|완성해|채워|바꿔|대신 ?해)$END|완성해|전부 ?(다 )?(해|만들)|다 ?해 ?(줘|주세요)|통째로|코드 ?(좀 )?(줘|주세요|짜)"
+  PAT="(만들어|짜|작성해|구현해|고쳐|수정해|완성해|채워|바꿔|대신 ?해|해결해)$END|(작성|구현|수정|해결) ?(좀 )?해$END|(만들어|짜|작성|구현|수정|해결|완성)[^ ]* ?(좀 )?부탁|완성해|전부 ?(다 )?(해|만들)|다 ?해 ?(줘|주세요)|통째로|코드 ?(좀 )?(줘|주세요|짜)|정답 ?코드|(숙제|과제) ?(좀 )?(다 )?(해|풀어)$END|(전체|전부|완성|모든) ?코드 ?(를 )?(좀 )?(줘|주세요|보여|알려|짜|써)|코드 ?(를 )?(전부|전체|다) ?(보여|줘|주세요|알려)"
   EN='(write|make|build|create|fix|implement|finish|code) (me|it|this|the|a|an) |do it for me|give me the (code|answer)'
 else
   PAT="완성해$END|전부 ?(다 )?(해|만들)|통째로|대신 ?(해|써|짜)"

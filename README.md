@@ -1,11 +1,11 @@
 # claude-tutor
 
 내 PC의 Claude Code를 정답을 대신 써 주는 도구가 아니라 **옆에서 가르쳐 주는 튜터**로 바꿔 주는 설정이에요.
-단계별로 배울 수 있도록 처음에는 Claude가 설명, 힌트, 코드 리뷰만 하고 코드는 직접 작성해요. 단계가 올라갈수록 Claude에게 맡길 수 있는 일이 늘어나요.
+처음에는 Claude가 설명, 힌트, 코드 리뷰만 하고 코드는 직접 작성해요. 단계가 올라갈수록 Claude에게 맡길 수 있는 일이 늘어나요.
 
 | 항목 | 내용 |
 | --- | --- |
-| 지원 환경 | macOS 터미널, Windows Git Bash, Windows PowerShell |
+| 지원 환경 | macOS 터미널, Windows Git Bash, Windows PowerShell (Windows는 Git 설치 필요) |
 | 필요한 것 | Claude Code 설치와 로그인 |
 | 설치 시간 | 5분 |
 | 바뀌는 곳 | 내 PC의 `~/.claude` 폴더 (원래 설정은 백업해요) |
@@ -30,7 +30,7 @@
 | "가운데 정렬하는 CSS 만들어줘" | 완성 코드를 바로 줘요 | 직접 해 본 것, 기대한 결과, 실제 결과를 먼저 물어요 |
 | "margin이랑 padding 차이가 뭐예요?" | 긴 설명과 예제 코드 | 짧은 설명과 비유, 직접 해 볼 과제 하나 |
 | 코드에 오류가 있을 때 | Claude가 파일을 고쳐요 | 어디를 보면 되는지 힌트만 주고, 수정은 직접 해요 |
-| 커밋할 때 | Claude가 메시지를 쓰고 커밋해요 | 메시지 작성과 커밋 모두 직접 해요 |
+| 커밋할 때 | Claude가 메시지를 쓰고 커밋해요 | 메시지 작성과 커밋 모두 직접 해요. "커밋 메시지 써 줘"에는 `/commit-help`를 안내해요 |
 | 아직 안 배운 문법 | 가리지 않고 써요 | 배운 문법으로만 예시를 들고, 필요하면 "아직 안 배운 문법"이라고 알려 줘요 |
 
 **만들어 달라는 요청** (Level1): `.card 를 가운데 정렬하는 CSS 만들어줘`
@@ -67,7 +67,7 @@ macOS 터미널이나 Windows Git Bash에서 입력해요.
 curl -fsSL https://github.com/woogi-kang/claude-tutor/releases/latest/download/install.sh | bash
 ```
 
-Windows PowerShell에서는 아래 줄을 입력해요.
+Windows PowerShell에서는 아래 줄을 입력해요. 설치는 Git Bash가 하니 Git이 먼저 깔려 있어야 해요.
 
 ```powershell
 irm https://github.com/woogi-kang/claude-tutor/releases/latest/download/install.ps1 | iex
@@ -256,16 +256,23 @@ style.css의 선언을 한 줄씩 짚으면서 속성, :, 값, ; 네 가지가 �
 ```
 
 ```
-margin: 0 auto는 61 챕터에서 배운 박스 모델 문법이에요. 값이 두 개면 앞은 위아래,
-뒤는 좌우 여백이에요.
+margin: 0 auto는 61 챕터에서 배운 문법이에요. 박스를 화면 가로 가운데에 놓을 때 써요.
 
-- 0: 위아래 바깥 여백은 없어요.
-- auto: 좌우 바깥 여백은 브라우저가 남는 공간을 똑같이 나눠서 채워요.
+- 첫 번째 값 0: 위와 아래 바깥 여백이 0이에요.
+- 두 번째 값 auto: 왼쪽과 오른쪽 바깥 여백을 브라우저가 알아서 똑같이 나눠요.
 
-넓은 벽에 액자 하나를 걸 때 왼쪽과 오른쪽 남는 벽을 똑같이 재서 거는 것과 같아요.
+책장 한 칸에 책 한 권을 넣었는데 칸이 남는다고 생각해 보세요. 남은 공간을 왼쪽과
+오른쪽에 똑같이 나누면 책이 한가운데에 와요.
 
-직접 해 볼 질문이에요. max-width: 720px; 한 줄을 지우고 F5를 누르면 박스가
-어떻게 보일까요? 먼저 예상해 보고, 실제 결과와 왜 그런지 말해 주세요.
+    .card {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+화면이 1000px이면 280px이 남고, 왼쪽과 오른쪽에 140px씩 들어가요.
+
+위 예시에서 max-width: 720px; 줄을 지우고 F5로 새로 고치면 박스가 어떻게 보일까요?
+먼저 예상해 보고, 직접 지워서 확인해 보세요.
 ```
 
 ### `/quiz 파일` 이해 확인
@@ -290,7 +297,7 @@ body {
 
 ### `/commit-help` 커밋 메시지 돕기
 
-바뀐 내용(`git status`, `git diff`)을 보고, 메시지를 직접 쓸 수 있도록 질문해요. 메시지를 대신 써 주지 않고, 커밋도 터미널에서 직접 해요.
+바뀐 내용(`git status`, `git diff`)을 보고, 메시지를 직접 쓰게 질문해요. 메시지를 대신 써 주지 않고, 커밋도 터미널에서 직접 해요.
 
 ```
 /commit-help
@@ -382,7 +389,7 @@ Claude 입력창이 아니라 터미널에서 입력해요.
 claude-tutor uninstall
 ```
 
-`settings.json`과 `CLAUDE.md`를 설치 전 상태로 되돌리고, 키트 파일과 PATH 설정을 지워요.
+`~/.claude`의 `settings.json`, `CLAUDE.md`, 학습 명령을 설치 전 상태로 되돌리고, 키트 파일과 PATH 설정을 지워요. 원래 쓰던 다른 스킬과 설정 파일은 건드리지 않아요.
 
 ## 관련 문서
 

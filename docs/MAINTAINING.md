@@ -23,7 +23,7 @@
 | 올리기 코드 바꾸기 | `bash tools/set_gate.sh 2 코드`. 레포에는 해시만 남아요. 코드는 레포 밖에 적어 둬요(`GATE_CODES.txt`는 `.gitignore`에 있어요) |
 | 진도 맞추기 | 저절로 돼요(아래 "진도와 릴리스 자동화"). 손으로 맞출 때는 Actions > sync > Run workflow에 챕터 번호를 적어요 |
 | 막는 단어 다듬기 | `kit/hooks/prompt_gate.sh`의 `PAT`, `EN`을 고치고 `tools/test_kit.sh`에 문장을 더해요 |
-| 시험 | `bash tools/test_kit.sh` (`--live`를 붙이면 `claude -p`로 실제 차단까지) |
+| 시험 | `bash tools/test_kit.sh`(설치와 hook, `--live`를 붙이면 `claude -p`로 실제 차단까지), `bash tools/probe_hooks.sh`(우회 시도, 입력은 `tools/probe_cases.txt`), `bash tools/test_flow.sh`(릴리스 압축으로 설치, 업데이트, 제거까지). 릴리스 전에 셋 다 통과해야 해요 |
 
 ## 진도와 릴리스 자동화
 

@@ -42,7 +42,7 @@ cmd_check() {
   tmp="$(mktemp -d)"; echo "$L" > "$tmp/level"
   local g_ok="통과" b_ok="통과"
   if [ "$L" != "3" ]; then
-    printf '{"prompt":"로그인 화면 만들어줘"}' | TUTOR_DIR="$tmp" bash "$TUTOR_DIR/hooks/prompt_gate.sh" >/dev/null 2>&1
+    printf '{"prompt":"로그인 화면 통째로 만들어줘"}' | TUTOR_DIR="$tmp" bash "$TUTOR_DIR/hooks/prompt_gate.sh" >/dev/null 2>&1
     [ $? -eq 2 ] || { g_ok="실패(막아야 하는 문장이 통과했어요)"; ok=0; }
   fi
   printf '{"prompt":"p 태그 설명해줘"}' | TUTOR_DIR="$tmp" bash "$TUTOR_DIR/hooks/prompt_gate.sh" >/dev/null 2>&1
