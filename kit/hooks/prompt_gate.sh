@@ -13,14 +13,25 @@ if [ -n "$UNTIL" ] && [ "$NOW" -lt "$UNTIL" ] 2>/dev/null; then
   exit 2
 fi
 
-[ "$LEVEL" = "3" ] && exit 0
-
 # 프롬프트 칸만 꺼내요. 폴더 경로(cwd) 같은 다른 칸의 글자에 속지 않게 해요.
 PROMPT="$(printf '%s' "$INPUT" | sed -n -E 's/.*"prompt"[[:space:]]*:[[:space:]]*"(([^"\\]|\\.)*)".*/\1/p' | head -1)"
 [ -z "$PROMPT" ] && PROMPT="$INPUT"
 
 # 슬래시 명령(/hint 등)은 그대로 통과
 case "$PROMPT" in /*) exit 0;; esac
+
+# 커밋 메시지는 어느 단계에서도 수강생이 써요.
+if printf '%s' "$PROMPT" | grep -q -E '커밋 ?메시지.*(써|적어|작성|만들어|지어)' \
+  || printf '%s' "$PROMPT" | grep -q -i -E '(write|make|generate|suggest).*commit message'; then
+  echo "/commit-help 를 입력하면 바뀐 내용부터 같이 정리해요. 커밋 메시지는 그걸 보고 직접 써 보세요." >&2
+  exit 2
+fi
+
+[ "$LEVEL" = "3" ] && exit 0
+
+# 질문은 통과: 영어 how do I 질문, 예시를 보여 달라는 요청
+printf '%s' "$PROMPT" | grep -q -i -E '^(how (do|can|should) i|why |what )' && exit 0
+printf '%s' "$PROMPT" | grep -q -E '예시' && ! printf '%s' "$PROMPT" | grep -q -E '완성|전부|통째|구현|과제' && exit 0
 
 # 본인 시도를 적었으면 통과: 안내 문구의 첫 줄, 코드 블록
 printf '%s' "$PROMPT" | grep -q -E '내가 해 본|내가 해본|내 시도|내 코드|```' && exit 0

@@ -60,6 +60,18 @@ t "L1 영어 write me 차단" eq "$(gate 'write me a login page')" 2
 t "L1 왜 안 돼요 통과" eq "$(gate 'margin이 왜 안 먹어요?')" 0
 t "L1 설명해 주세요 통과" eq "$(gate 'padding 설명해 주세요')" 0
 t "L1 오류 뜻 질문 통과" eq "$(gate '이 오류가 무슨 뜻인지 알려줘')" 0
+t "L1 how do I 질문 통과" eq "$(gate 'how do I fix this error')" 0
+t "L1 fix this 차단" eq "$(gate 'fix this for me')" 2
+t "L1 예시 코드 줘 통과" eq "$(gate 'flex 예시 코드 줘')" 0
+t "L1 예시 보여 주세요 통과" eq "$(gate 'flex 예시 코드 하나만 보여 주세요')" 0
+t "L1 예시라도 과제 완성은 차단" eq "$(gate '예시처럼 과제 완성해줘')" 2
+t "L1 커밋 메시지 써 줘 차단" eq "$(gate '깃 커밋 메시지 써 줘')" 2
+t "L1 커밋 메시지 형식 질문 통과" eq "$(gate '커밋 메시지 형식이 뭐예요?')" 0
+t "L1 영어 commit message 차단" eq "$(gate 'write a commit message')" 2
+echo 3 > "$HOME/.claude/tutor/level"
+t "L3 도 커밋 메시지 써 줘는 차단" eq "$(gate '커밋 메시지 써 줘')" 2
+t "L3 만들어줘는 통과" eq "$(gate '프로필 페이지 만들어줘')" 0
+echo 1 > "$HOME/.claude/tutor/level"
 t "폴더 이름에 완성이 있어도 통과" eq "$(printf '{"cwd":"/Users/a/완성","prompt":"flex 설명해줘"}' | bash "$HOME/.claude/tutor/hooks/prompt_gate.sh" >/dev/null 2>&1; echo $?)" 0
 t "설명 칸의 git commit 글자는 통과" eq "$(printf '{"tool_input":{"command":"git log --oneline","description":"git commit 기록 보기"}}' | bash "$HOME/.claude/tutor/hooks/bash_guard.sh" >/dev/null 2>&1; echo $?)" 0
 t "git.exe commit 차단" eq "$(guard 'git.exe commit -m x')" 2
