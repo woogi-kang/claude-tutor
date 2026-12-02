@@ -117,5 +117,16 @@ t "한글 폴더 상태줄 명령" bash -c 'printf "{}" | bash -c "$1" | grep -q
 bash "$PJ/.claude/tutor/uninstall.sh" --yes >/dev/null 2>&1
 t "한글 폴더 제거 뒤 .claude 없음" no test -e "$PJ/.claude"
 
+# 6. Claude Code가 없을 때: OS마다 brew, winget 설치 명령을 알려 주고 아무것도 설치하지 않아요.
+NB="$W/noclaude"; mkdir -p "$NB" "$W/home6"
+NOPATH="$(printf '%s' "$PATH" | tr ':' '\n' | while IFS= read -r d; do [ -x "$d/claude" ] || [ -x "$d/claude.exe" ] || printf '%s:' "$d"; done)"
+for os in Darwin MINGW64_NT-10.0; do
+  printf '#!/bin/sh\necho %s\n' "$os" > "$NB/uname"; chmod +x "$NB/uname"
+  o="$(env HOME="$W/home6" LOCALAPPDATA= PATH="$NB:$NOPATH" CLAUDE_TUTOR_YES=1 bash "$W/src/install.sh" 2>&1)"
+  case "$os" in Darwin) want="brew install --cask claude-code";; *) want="winget install --id Anthropic.ClaudeCode -e";; esac
+  t "claude 없음($os): 설치 명령 안내" bash -c 'printf "%s" "$1" | grep -qF "$2"' _ "$o" "$want"
+  t "claude 없음($os): 아무것도 설치 안 함" no test -e "$W/home6/.claude"
+done
+
 echo ""; echo "통과 $P, 실패 $F"
 [ "$F" -eq 0 ]

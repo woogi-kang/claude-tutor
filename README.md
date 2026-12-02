@@ -6,7 +6,7 @@ claude-tutor는 Claude Code를 정답을 대신 써 주는 도구가 아니라 *
 | 항목 | 내용 |
 | --- | --- |
 | 지원 환경 | macOS 터미널, Windows Git Bash, Windows PowerShell (Windows는 Git 설치 필요) |
-| 필요한 것 | Claude Code 설치와 로그인 |
+| 필요한 것 | Claude Code (없으면 설치 중에 함께 설치) |
 | 바뀌는 곳 | 내 PC의 `~/.claude` 폴더 (원래 설정은 백업) |
 | 외부로 보내는 정보 | 없음 (새 버전 확인만 함) |
 
@@ -35,7 +35,9 @@ Windows PowerShell에서는 아래 줄을 실행합니다. 실제 설치는 Git 
 irm https://github.com/woogi-kang/claude-tutor/releases/latest/download/install.ps1 | iex
 ```
 
-`진행할까요? [y/N]`가 나오면 `y`를 입력합니다. 설치가 끝나면 새 터미널을 열고 `claude`를 실행합니다. 맨 위에 다음 줄이 보이면 설치가 끝났습니다.
+Claude Code가 없으면 맥은 brew, 윈도우는 winget으로 설치할지 먼저 묻습니다. Enter를 누르면 설치합니다. 맥에 brew가 없다면 [Homebrew](https://brew.sh)를 먼저 설치합니다.
+
+`진행할까요? [y/N]`가 나오면 `y`를 입력합니다. 설치가 끝나면 새 터미널을 열고 `claude`를 실행합니다. Claude Code를 처음 설치했다면 화면 안내대로 로그인합니다. 맨 위에 다음 줄이 보이면 설치가 끝났습니다.
 
 ```
 claude-tutor 0.1.0 · Level1 견습생
@@ -147,7 +149,7 @@ Claude 입력창이 아니라 터미널에서 실행합니다.
 
 | 증상 | 해결 |
 | --- | --- |
-| `claude 명령을 못 찾았어요` | Claude Code를 먼저 설치하고 로그인합니다 |
+| `claude 명령을 못 찾았어요` | 맥은 `brew install --cask claude-code`, 윈도우는 `winget install --id Anthropic.ClaudeCode -e`로 Claude Code를 설치하고 새 터미널에서 다시 실행합니다 |
 | PowerShell에서 스크립트를 실행할 수 없다는 메시지가 나옴 | Git Bash에서 `curl` 명령으로 설치합니다 |
 | `Git Bash를 찾지 못했어요` | `winget install --id Git.Git -e`로 Git을 설치하고 새 창에서 다시 실행합니다 |
 | 설치 뒤 `claude-tutor: command not found` | 새 터미널을 엽니다. Git Bash에서는 `source ~/.bashrc`를 실행합니다 |

@@ -60,8 +60,8 @@ if [ -n "$NOCLAUDE" ]; then
   echo "${NOCLAUDE}. 실제 Claude 확인과 화면 점검은 빼고, 자동 시험과 설치·되돌리기만 해요."
   if [ -z "$CV" ]; then
     echo "  전부 시험하려면 Claude Code 를 설치하고 로그인한 뒤 다시 실행해 주세요."
-    echo "    맥: curl -fsSL https://claude.ai/install.sh | bash"
-    echo "    윈도우 PowerShell: irm https://claude.ai/install.ps1 | iex"
+    echo "    맥: brew install --cask claude-code"
+    echo "    윈도우: winget install --id Anthropic.ClaudeCode -e"
   else
     echo "  전부 시험하려면 터미널에서 claude 를 실행해 로그인한 뒤 다시 실행해 주세요."
   fi
