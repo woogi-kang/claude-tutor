@@ -47,7 +47,9 @@
 | H3 | `$변수` 바로 뒤에 한글이나 기호 없음(맥 bash 3.2 깨짐) | test_kit | 세 OS |
 | H4 | install.ps1이 ASCII 전용이고 최신 | test_kit | 세 OS |
 | I1 | install.ps1 한국어 안내가 깨지지 않음 | test_ps1 | PowerShell 둘 |
-| J1 | 실제 Claude Code: 폴더를 믿는 창, `/level` 고르기, 상태줄, 차단 | tmux로 직접 | 리눅스. 맥과 윈도우 실기기는 PILOT.md |
+| J1 | 실제 Claude Code: 폴더를 믿는 창, `/level` 고르기, 상태줄, 차단 | tmux로 직접, `instructor/selftest.sh` | 리눅스. 맥과 윈도우 실기기는 강사용 점검 |
+| J2 | 스킬의 `!명령`과 `allowed-tools`에 `$HOME` 같은 변수 없음(있으면 Claude Code가 "requires approval"로 막아요) | test_kit | 세 OS |
+| K1 | 강사용 점검이 실제 HOME에 설치했다가 바이트까지 되돌림 | `selftest.sh --no-live`, `selftest.ps1 -NoLive` | 세 OS, PowerShell 5.1 |
 
 ## 돌리는 법
 
@@ -65,7 +67,22 @@ pwsh -NoProfile -File tools\test_ps1.ps1
 
 상태줄 모양을 일부러 바꿨으면 리눅스에서 `bash tools/test_platform.sh --golden`으로 기준 파일을 다시 만들고 같이 커밋해요.
 
+## 강사용 점검
+
+강사가 실제 PC에서 위 시험 전체와 실제 Claude Code 확인을 한 번에 돌려요. 내 `~/.claude`에 깔았다가 원래대로 되돌려요. 명령은 README의 "강사용 점검"에 있어요.
+
+| 단계 | 하는 일 |
+| --- | --- |
+| 1 | 키트가 건드리는 파일만 백업(`~/.claude-tutor-selftest-backup-날짜`) |
+| 2 | 가짜 홈에서 probe_hooks(두 번), test_platform, test_kit, test_flow. PowerShell에서 실행하면 test_ps1도 |
+| 3 | 실제 전역 설치, settings.json의 hook과 상태줄 명령을 글자 그대로 실행 |
+| 4 | `claude -p`: 스킬 6개와 말투 설정을 읽는지, 만들어줘 차단, 셸로 파일 고치기 차단, 새 파일 차단, 커밋 차단, `/level 2 SELFTEST2`, 틀린 코드, `/level 1` |
+| 5 | `--screen`이면 `instructor/checks.txt` 화면 점검 |
+| 6 | 키트 제거, 백업 복원, 설치 전 해시와 비교. 같으면 백업과 받은 파일 삭제, 다르면 백업을 남기고 실패 |
+
+시험용 단계 코드 `SELFTEST2`는 설치한 `gates.txt`에만 넣고 되돌릴 때 같이 사라져요.
+
 ## 시험으로 못 잡는 것
 
-- 실제 맥과 윈도우의 Claude Code 화면(폴더를 믿는 창, 상태줄 글꼴, 고르기 창)은 CI에서 Claude Code에 로그인할 수 없어서 PILOT.md 순서대로 사람이 봐요.
+- 실제 맥과 윈도우의 Claude Code 화면(폴더를 믿는 창, 상태줄 글꼴, 고르기 창)은 CI에서 Claude Code에 로그인할 수 없어서 강사용 점검의 `--screen`이나 PILOT.md 순서대로 사람이 봐요.
 - `irm ... | iex`로 받는 설치는 릴리스에 올라간 파일을 받아서, 릴리스 뒤에 한 번 직접 확인해요.

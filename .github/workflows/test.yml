@@ -46,6 +46,8 @@ jobs:
         run: bash tools/test_kit.sh
       - name: 전체 흐름 시험
         run: bash tools/test_flow.sh
+      - name: 강사용 셀프 테스트 (실제 HOME 에 깔고 바이트까지 되돌리는지)
+        run: bash instructor/selftest.sh --yes --no-live --src .
 
   powershell:
     name: Windows (${{ matrix.ps }})
@@ -59,3 +61,19 @@ jobs:
       - name: install.ps1 시험
         shell: cmd
         run: ${{ matrix.ps }} -NoProfile -ExecutionPolicy Bypass -File tools\test_ps1.ps1
+
+  selftest-windows:
+    name: Windows 강사용 셀프 테스트 (selftest.ps1)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 가짜 claude 명령
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin"
+          printf '#!/bin/sh\necho "0.0.0 (CI 대역)"\n' > "$RUNNER_TEMP/bin/claude"
+          chmod +x "$RUNNER_TEMP/bin/claude"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - name: selftest.ps1 (Windows PowerShell 5.1)
+        shell: cmd
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File instructor\selftest.ps1 -Yes -NoLive

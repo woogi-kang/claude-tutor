@@ -172,7 +172,11 @@ bash "$CT" uninstall --yes >/dev/null 2>&1
 # 맥 bash 3.2는 $변수 바로 뒤의 한글이나 │ 같은 글자를 변수 이름으로 읽어서 깨져요. 늘 ${변수}로 감싸요.
 t "변수 바로 뒤에 한글·기호 없음" no perl -ne 'if (/\$[A-Za-z_][A-Za-z_0-9]*[^\x00-\x7F]/) { print "$ARGV:$.: $_"; $f=1 } END { exit($f ? 0 : 1) }' "$ROOT"/kit/bin/* "$ROOT"/kit/hooks/*.sh "$ROOT"/kit/uninstall.sh "$ROOT"/install.sh "$ROOT"/tools/*.sh
 
-t "install.ps1 이 ASCII 전용이고 최신" "$PY" "$ROOT/tools/build_ps1.py" --check
+# 스킬의 !`명령` 과 allowed-tools 에 $HOME 같은 변수가 있으면 Claude Code 가 "requires approval" 로 막아요(2.1.334 확인). ~ 로 적어요.
+t "스킬 ! 명령에 \$변수 없음(\$ARGUMENTS 만)" no perl -ne 'if ((/^!`/ || /^allowed-tools:/) && /\$(?!ARGUMENTS)[A-Za-z_{]/) { print "$ARGV:$.: $_"; $f=1 } END { exit($f ? 0 : 1) }' "$ROOT"/kit/skills/*/SKILL.md
+
+if [ -n "$PY" ]; then t "install.ps1 이 ASCII 전용이고 최신" "$PY" "$ROOT/tools/build_ps1.py" --check
+else t "install.ps1 이 ASCII 전용(파이썬이 없어 최신인지는 건너뜀)" no perl -ne '$c=1 if /[^\x00-\x7F]/; END { exit($c ? 0 : 1) }' "$ROOT/install.ps1"; fi
 
 t "Level1 은 입력 추천 끔" grep -q '"promptSuggestionEnabled": false' "$ROOT/kit/levels/level-1.json"
 t "Level2 는 입력 추천 끔" grep -q '"promptSuggestionEnabled": false' "$ROOT/kit/levels/level-2.json"
