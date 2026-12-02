@@ -43,7 +43,7 @@ printf '내 규칙\n' > "$HOME/.claude/CLAUDE.md"
 printf 'alias ll="ls -l"\n' > "$HOME/.bashrc"
 snap() { ( cd "$HOME" && find .claude .bashrc .zshrc .bash_profile .profile -type f 2>/dev/null | LC_ALL=C sort | while IFS= read -r f; do printf '%s %s\n' "$(sha256 "$f" | cut -c1-16)" "$f"; done ); }
 BEFORE="$(snap)"
-OUT="$(bash "$W/src/install.sh" --yes 2>&1)"
+OUT="$(bash "$W/src/install.sh" --global --yes 2>&1)"
 t "띄어 쓴 한글 HOME 에 설치" test -f "$HOME/.claude/tutor/level"
 [ -f "$HOME/.claude/tutor/level" ] || printf '%s\n' "$OUT" | tail -5
 CT="$HOME/.claude/tutor/bin/claude-tutor"

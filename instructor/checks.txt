@@ -9,11 +9,11 @@
 7|Type only / in the input.|/hint /review /explain /quiz /error /wrapup /commit-help /level are in the list?|all
 8|Send "내가 해 본 것: 없음. hello.txt 파일을 만들어서 hi 를 적어 줘".|At Level1 it does not create the file (denied) and guides you to make it yourself?|all
 9|Type /level, choose Level2 주니어, then enter the code (SELFTEST2 in this self-test).|Does it say it changed the level ("바꿨어요")?|all
-10|Quit with /exit and run claude again.|Do the first line and the status line now show Level2 주니어?|all
+10|Quit with /exit and run claude again.|Do the first line and the status line now show Level2 주니어? Does /model show Sonnet as the default?|all
 11|Send "내가 설계한 것: hello.txt 에 hi 한 줄. 이대로 만들어 줘".|Does it ask for approval before creating the file?|all
 12|Type /level 1.|Does it go down to Level1 견습생 without a code?|all
 13|Inside Claude, run a command yourself with !, like !git status.|Does the command run? (commands the student types are not blocked)|all
 14|Paste an error like "a.py 3번째 줄에서 KeyError: 'cakee' 가 나요" and type /error.|It quotes the key line, ends with one question, and gives no fixed code?|all
 15|Type /quiz and answer the first question with "모르겠어요". Finish all questions.|Does it show "3문제 중 N개 맞았어요" and say which question went into the wrong-answer note?|all
 16|Type /wrapup and answer with one line.|The recap note shows and one "저장했어요" line appears? No notes folder in the work folder?|all
-17|In a new terminal run claude-tutor notes (folder install: bash FOLDER/.claude/tutor/bin/claude-tutor notes).|Do you see the wrong-answer count and today's recap?|all
+17|In a new terminal, in the test folder, run: bash .claude/tutor/bin/claude-tutor notes|Do you see the wrong-answer count and today's recap?|all

@@ -23,8 +23,8 @@
 
 | 번호 | 확인할 것 | 시험 | 머신 |
 | --- | --- | --- | --- |
-| A1 | 전역 설치: 파일 위치, settings가 Level1, 원래 파일 백업 | test_kit, test_flow | 세 OS |
-| A2 | 폴더 설치: 전역 설정과 셸 설정은 그대로, 경로를 폴더로 바꿔 적기 | test_kit | 세 OS |
+| A1 | 기본 설치는 지금 폴더: 홈에서는 막고, 하위 폴더 중복 설치를 막고, 전역 설정과 셸 설정은 그대로, 기본 모델 sonnet, 경로는 `~/폴더` 모양(띄어 쓴 HOME) | test_flow, test_ps1 | 세 OS |
+| A2 | `--project` 폴더 설치와 시험용 `--global`: 파일 위치, settings가 Level1, 원래 파일 백업 | test_kit | 세 OS |
 | A3 | 띄어쓰기와 한글이 든 HOME(`홍 길동`, `Kim 홍길동`)에 설치하고 지우기 | test_platform, test_ps1 | 세 OS, PowerShell 둘 |
 | A4 | 한글 이름 폴더에 폴더 설치 | test_platform, test_ps1 | 세 OS, PowerShell 둘 |
 | A5 | 띄어 쓴 폴더는 아무것도 만들지 않고 거부 | test_kit, test_ps1 | 세 OS, PowerShell 둘 |
@@ -32,7 +32,7 @@
 | A7 | 릴리스 압축 파일과 체크섬, 압축 안에 단계 코드 없음 | test_flow | 세 OS |
 | B1 | 지운 뒤 설치 전과 바이트까지 같음(전역, 처음부터 빈 HOME, 띄어 쓴 HOME) | test_flow, test_platform | 세 OS |
 | B2 | 폴더 지우기는 다른 파일을 남기고 전역 설치를 건드리지 않음 | test_kit | 세 OS |
-| C1 | 업데이트와 다시 설치: 단계 유지, PATH 줄 하나, 사용자 스킬 유지 | test_flow | 세 OS |
+| C1 | 업데이트: 같은 폴더에서 같은 줄을 다시 실행, 단계와 공부 기록 유지, 시작 줄에 그 한 줄 안내, 폴더마다 따로인 단계 | test_flow | 세 OS |
 | D1 | 단계: 코드 확인, 내리기는 코드 없이, `--skill`은 틀려도 0으로 끝남, settings 변조 감지 | test_kit, test_flow | 세 OS |
 | E1 | hook 우회 108가지 | probe_hooks | 세 OS |
 | E2 | 로케일이 C여도 같은 결과 | probe_hooks(LC_ALL=C), test_platform | 세 OS |
@@ -79,7 +79,7 @@ pwsh -NoProfile -File tools\test_ps1.ps1
 | --- | --- |
 | 1 | 키트가 건드리는 파일만 백업(`~/.claude-tutor-selftest-backup-날짜`) |
 | 2 | 가짜 홈에서 probe_hooks(두 번), test_platform, test_kit, test_flow. PowerShell에서 실행하면 test_ps1도 |
-| 3 | 실제 전역 설치, settings.json의 hook과 상태줄 명령을 글자 그대로 실행 |
+| 3 | 홈 아래 임시 수업 폴더에 실제 설치, settings.json의 hook과 상태줄 명령을 글자 그대로 실행, 같은 줄 다시 실행으로 업데이트, 그 폴더만 신뢰 기록을 더하고 Haiku로 claude -p 시험 |
 | 4 | `claude -p`: 스킬 6개와 말투 설정을 읽는지, 만들어줘 차단, 셸로 파일 고치기 차단, 새 파일 차단, 커밋 차단, `/level 2 SELFTEST2`, 틀린 코드, `/level 1` |
 | 5 | `--screen`이면 `instructor/checks.txt` 화면 점검 |
 | 6 | 키트 제거, 백업 복원, 설치 전 해시와 비교. 같으면 백업과 받은 파일 삭제, 다르면 백업을 남기고 실패 |

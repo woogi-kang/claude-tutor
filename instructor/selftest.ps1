@@ -5,8 +5,8 @@
 # What it does:
 #   1. Gets the kit (this folder if run from a kit folder, otherwise the main branch zip).
 #   2. Tests install.ps1 in Windows PowerShell 5.1 and PowerShell 7 inside an isolated home.
-#   3. Runs instructor/selftest.sh in Git Bash: backup, automatic tests, real global install,
-#      real Claude Code checks, then rollback to the exact previous state.
+#   3. Runs instructor/selftest.sh in Git Bash: backup, automatic tests, real install into a temp class folder,
+#      real Claude Code checks (Haiku), then removes the folder and checks ~/.claude is unchanged.
 #   4. Deletes everything it downloaded.
 # ASCII only on purpose: PowerShell 5.1 reads BOM-less files as the ANSI code page.
 # The report (in Korean) is written by selftest.sh to %USERPROFILE%\claude-tutor-selftest-*.txt

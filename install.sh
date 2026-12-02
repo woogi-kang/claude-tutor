@@ -1,26 +1,56 @@
 #!/usr/bin/env bash
 # claude-tutor install (macOS Terminal, Windows Git Bash)
+# Go into the class folder first; the kit goes into THAT folder's .claude only:
+#   cd ~/practice
 #   curl -fsSL https://github.com/woogi-kang/claude-tutor/releases/latest/download/install.sh | bash
+# Running the same line again in the same folder updates the kit (level and study notes are kept).
 # Options: --yes  no questions, --update  update (keeps the level)
-#          --project DIR  install into DIR/.claude only (not ~/.claude); no PATH line.
+#          --project DIR  install into DIR instead of the current folder
+#          --global  old global install into ~/.claude with a PATH line (hidden; tests only)
 # All messages are English and this file is ASCII only: a Windows console may not show Korean.
 set -u
 REPO="${CLAUDE_TUTOR_REPO:-woogi-kang/claude-tutor}"
-YES="${CLAUDE_TUTOR_YES:-0}"; UPDATE=0; PROJECT=""
+YES="${CLAUDE_TUTOR_YES:-0}"; UPDATE=0; PROJECT=""; GLOBAL=0
 while [ $# -gt 0 ]; do
   case "$1" in
-    --yes) YES=1;; --update) UPDATE=1;;
+    --yes) YES=1;; --update) UPDATE=1;; --global) GLOBAL=1;;
     --project) PROJECT="${2:-}"; [ -n "$PROJECT" ] || { echo "Install stopped: put a folder after --project."; exit 1; }; shift;;
   esac
   shift
 done
+# Default: the folder this was run from.
+[ "$GLOBAL" = 1 ] || PROJECT="${PROJECT:-$PWD}"
 if [ -n "$PROJECT" ]; then
-  bad_path() { case "$1" in *[[:space:]\"\'\|\&\\]*) echo "Install stopped: the folder path must not contain spaces or quotes: $1"; exit 1;; esac; }
-  bad_path "$PROJECT"
-  mkdir -p "$PROJECT" 2>/dev/null
-  PROJECT="$(cd "$PROJECT" 2>/dev/null && pwd)" || { echo "Install stopped: cannot open the folder."; exit 1; }
-  bad_path "$PROJECT"
-  [ "$PROJECT" = "$HOME" ] && { echo "Install stopped: pick a practice folder, not your home folder."; exit 1; }
+  # Resolve to a full path without creating anything yet (a refused folder must not be left behind).
+  if [ -d "$PROJECT" ]; then PROJECT="$(cd "$PROJECT" && pwd)"
+  elif [ -d "$(dirname "$PROJECT")" ]; then PROJECT="$(cd "$(dirname "$PROJECT")" && pwd)/$(basename "$PROJECT")"
+  else echo "Install stopped: cannot open the folder: $PROJECT"; exit 1; fi
+  HOMEP="$(cd "$HOME" 2>/dev/null && pwd)"
+  if [ "$PROJECT" = "$HOMEP" ] || [ "$PROJECT" = "/" ]; then
+    echo "Install stopped: you are in your home folder. Go into your class folder first, then run the same line again:"
+    echo "  mkdir -p ~/practice && cd ~/practice"
+    exit 1
+  fi
+  case "$PROJECT/" in "$HOMEP/.claude/"*) echo "Install stopped: run this in your class folder, not inside ~/.claude."; exit 1;; esac
+  # Already installed in a parent folder? Then update there instead of making a second copy.
+  up="$(dirname "$PROJECT")"
+  while [ "$up" != "/" ] && [ -n "$up" ] && [ "$up" != "." ]; do
+    if [ "$up" != "$HOMEP" ] && [ -f "$up/.claude/tutor/VERSION" ]; then
+      echo "Install stopped: claude-tutor is already installed in $up"
+      echo "  To update it, go there and run the same line again:  cd \"$up\""
+      exit 1
+    fi
+    up="$(dirname "$up")"
+  done
+  # Kit files point to the folder as ~/sub/folder when it is inside home, so a space in the
+  # home path itself (C:\Users\Kim Minsu) is fine. The part after home must have no spaces.
+  case "$PROJECT/" in
+    "$HOMEP/"*) REL="${PROJECT#"$HOMEP"/}"; TILDE_REF="~/$REL/.claude"; HOME_REF="\$HOME/$REL/.claude";;
+    *) REL="$PROJECT"; TILDE_REF="$PROJECT/.claude"; HOME_REF="$PROJECT/.claude";;
+  esac
+  case "$REL" in *[[:space:]\"\'\|\&\\]*) echo "Install stopped: the folder name must not contain spaces or quotes: $PROJECT"
+    echo "  Make a folder without spaces (for example ~/practice), go into it, and run the same line again."; exit 1;; esac
+  mkdir -p "$PROJECT" 2>/dev/null || { echo "Install stopped: cannot make the folder: $PROJECT"; exit 1; }
   CLAUDE_HOME="$PROJECT/.claude"
 else
   CLAUDE_HOME="${CLAUDE_HOME:-$HOME/.claude}"
@@ -94,9 +124,12 @@ fi
 VERSION="$(cat "$SRC/VERSION" 2>/dev/null || echo dev)"
 
 # 3. Show what will happen and ask
-say "Installing claude-tutor $VERSION."
+OLDV="$(cat "$TUTOR_DIR/VERSION" 2>/dev/null)"
+if [ -n "$OLDV" ]; then say "Updating claude-tutor $OLDV -> $VERSION. Your level and study notes are kept."
+else say "Installing claude-tutor $VERSION."; fi
 if [ -n "$PROJECT" ]; then
-  say "  Target: $CLAUDE_HOME (active only when claude runs in this folder; ~/.claude and shell settings are not touched)"
+  say "  Folder: $PROJECT"
+  say "  The tutor is on only when you run claude in this folder. ~/.claude and shell settings are not touched."
 else
   say "  Target: $CLAUDE_HOME (CLAUDE.md, settings.json, skills, output-styles, tutor)"
 fi
@@ -165,10 +198,14 @@ echo "$VERSION" > "$TUTOR_DIR/VERSION"
 KR_GLOBAL="$(printf '\354\240\204\354\227\255')"; KR_FOLDER="$(printf '\354\235\264 \355\217\264\353\215\224\354\235\230')"
 if [ -n "$PROJECT" ]; then
   echo "$PROJECT" > "$TUTOR_DIR/project"
-  for f in "$TUTOR_DIR"/hooks/*.sh "$TUTOR_DIR"/bin/* "$TUTOR_DIR/uninstall.sh" "$TUTOR_DIR"/levels/*.json "$CLAUDE_HOME/CLAUDE.md" $(for s in $SKILLS; do echo "$CLAUDE_HOME/skills/$s/SKILL.md"; done); do
-    [ -f "$f" ] || continue
-    sed -e "s|\$HOME/\.claude/tutor|$TUTOR_DIR|g" -e "s|~/\.claude/tutor|$TUTOR_DIR|g" \
-        -e "s|\$HOME/\.claude|$CLAUDE_HOME|g" -e "s|$KR_GLOBAL CLAUDE\.md|$KR_FOLDER CLAUDE.md|g" "$f" > "$f.tmp" && mv "$f.tmp" "$f"
+  # Kit files only; the student's own skills are not touched. Loop per skill so a space in HOME is fine.
+  pointfix() {
+    [ -f "$1" ] || return 0
+    sed -e "s|\$HOME/\.claude|$HOME_REF|g" -e "s|~/\.claude|$TILDE_REF|g" -e "s|$KR_GLOBAL CLAUDE\.md|$KR_FOLDER CLAUDE.md|g" "$1" > "$1.tmp" && mv "$1.tmp" "$1"
+  }
+  for s in $SKILLS; do pointfix "$CLAUDE_HOME/skills/$s/SKILL.md"; done
+  for f in "$TUTOR_DIR"/hooks/*.sh "$TUTOR_DIR"/bin/* "$TUTOR_DIR/uninstall.sh" "$TUTOR_DIR"/levels/*.json "$CLAUDE_HOME/CLAUDE.md"; do
+    pointfix "$f"
   done
 fi
 chmod +x "$TUTOR_DIR"/hooks/*.sh "$TUTOR_DIR"/bin/* "$TUTOR_DIR/uninstall.sh" 2>/dev/null
@@ -202,8 +239,10 @@ say ""
 if PATH="$TUTOR_DIR/bin:$PATH" bash "$TUTOR_DIR/bin/claude-tutor" check >/dev/null 2>&1; then say "Self-check passed."; else say "Self-check found a problem. Run: claude-tutor check"; fi
 say ""
 if [ -n "$PROJECT" ]; then
-  say "Done. Run claude in $PROJECT and the first line shows: claude-tutor $VERSION - Level$LEVEL"
-  say "Kit commands: bash $TUTOR_DIR/bin/claude-tutor status"
+  say "Done. Start claude in this folder:"
+  say "  cd \"$PROJECT\" && claude"
+  say "When claude asks whether to trust this folder, choose Yes. The first line then shows: claude-tutor $VERSION - Level$LEVEL"
+  say "To update later, come back to this folder and run the same install line again."
 else
   say "Done. Open a new terminal and run claude. The first line shows: claude-tutor $VERSION - Level$LEVEL"
 fi

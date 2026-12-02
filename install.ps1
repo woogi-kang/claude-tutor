@@ -1,6 +1,9 @@
 # claude-tutor install: PowerShell entry point. Git Bash runs install.sh for the real work.
+# Go into the class folder first; the kit goes into THAT folder only (not ~\.claude):
+#   cd ~\practice
 #   irm https://github.com/woogi-kang/claude-tutor/releases/latest/download/install.ps1 | iex
-#   .\install.ps1 -Project C:\tutor-test     (install into one folder only, not ~\.claude)
+# Running the same line again in the same folder updates the kit (level and study notes are kept).
+#   .\install.ps1 -Project C:\tutor-test     (install into another folder)
 # This file is generated from tools/install.ps1.src by tools/build_ps1.py.
 # Messages are English and the file is ASCII only: Windows PowerShell 5.1 reads BOM-less files
 # as the ANSI code page and a legacy console may not show Korean.
@@ -64,17 +67,22 @@ if ($canAsk -and -not (Find-Claude)) {
   Write-Host "Claude Code is ready. Log in when you first run claude."
 }
 $args2 = @("--yes")
-if ($Project) {
-  if ($Project -match '\s') { Write-Host ("The folder path must not contain spaces: " + $Project); return }
-  if (-not (Test-Path $Project)) { New-Item -ItemType Directory -Path $Project | Out-Null }
-  $full = (Resolve-Path $Project).Path
-  if ($full -match '\s') { Write-Host ("The folder path must not contain spaces: " + $full); return }
-  # Git Bash understands C:/tutor-test and turns it into /c/tutor-test.
-  $args2 += @("--project", ($full -replace '\\', '/'))
-  Write-Host ("Installing claude-tutor into this folder only: " + $full)
-  Write-Host "  Global settings (~\.claude) and shell settings are not touched."
+# Default: the folder PowerShell is in now.
+if (-not $Project) { $Project = (Get-Location -PSProvider FileSystem).Path }
+$full = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Project)
+if ($full.TrimEnd('\') -eq $env:USERPROFILE.TrimEnd('\')) {
+  Write-Host "You are in your home folder. Go into your class folder first, then run the same line again:"
+  Write-Host "  mkdir ~\practice -Force; cd ~\practice"
+  return
+}
+# Git Bash understands C:/Users/... and turns it into /c/Users/...
+$args2 += @("--project", ($full -replace '\\', '/'))
+if (Test-Path (Join-Path $full ".claude\tutor\VERSION")) {
+  Write-Host ("Updating claude-tutor in this folder: " + $full)
+  Write-Host "  Your level and study notes are kept."
 } else {
-  Write-Host ("Installing claude-tutor. Your current settings are backed up first to: " + "$env:USERPROFILE\.claude\tutor\backup")
+  Write-Host ("Installing claude-tutor into this folder: " + $full)
+  Write-Host "  The tutor is on only when you run claude in this folder. ~\.claude and shell settings are not touched."
 }
 # Git Bash started from PowerShell cannot read answers, so ask here and pass --yes.
 # CLAUDE_TUTOR_YES=1 skips the question (same as install.sh; used by the Windows test).

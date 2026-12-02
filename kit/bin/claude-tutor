@@ -33,7 +33,7 @@ cmd_status() {
 cmd_check() {
   local L v latest ok=1 tmp
   L="$(cur_level)"; v="$(cur_ver)"; latest="$(cat "$TUTOR_DIR/LATEST" 2>/dev/null)"
-  if [ -n "$latest" ] && [ "$latest" != "$v" ]; then echo "키트 버전   $v (최신 $latest, claude-tutor update 를 입력해 주세요)"; else echo "키트 버전   $v"; fi
+  if [ -n "$latest" ] && [ "$latest" != "$v" ]; then echo "키트 버전   $v (최신 $latest, 이 폴더에서 설치할 때 쓴 한 줄을 다시 실행해 주세요)"; else echo "키트 버전   $v"; fi
   echo "현재 단계   Level$L $(lvname "$L")"
   if cmp -s "$CLAUDE_HOME/settings.json" "$TUTOR_DIR/levels/level-$L.json"; then
     echo "settings    키트 원본과 같아요"
@@ -62,8 +62,8 @@ cmd_level() {
   local n="${1:-}" code=""
   if [ -z "$n" ]; then
     echo "현재 단계: Level$(cur_level) $(lvname "$(cur_level)")"
-    echo "올리기: claude-tutor level 2 --code 코드   (Claude 안에서는 /level 2 코드, 코드는 수업에서 알려 줘요)"
-    echo "내리기: claude-tutor level 1"
+    echo "올리기: /level 2 코드   (코드는 수업에서 알려 줘요)"
+    echo "내리기: /level 1"
     return 0
   fi
   shift
@@ -73,7 +73,7 @@ cmd_level() {
   local cur; cur="$(cur_level)"
   if [ "$n" -gt "$cur" ]; then
     local want; want="$(grep -E "^$n " "$TUTOR_DIR/gates.txt" 2>/dev/null | cut -d' ' -f2)"
-    if [ -z "$code" ]; then echo "Level$n 단계로 올리려면 수업에서 받은 코드가 필요해요. claude-tutor level $n --code 코드"; return 1; fi
+    if [ -z "$code" ]; then echo "Level$n 단계로 올리려면 수업에서 받은 코드가 필요해요. /level $n 코드 처럼 적어 주세요."; return 1; fi
     if [ -n "$want" ] && [ "$(hash_code "$n" "$code")" != "$want" ]; then echo "코드가 맞지 않아요. 수업에서 알려 준 코드를 다시 확인해 주세요."; return 1; fi
   fi
   apply_level "$n" || { echo "설정을 바꾸지 못했어요."; return 1; }
@@ -95,9 +95,9 @@ cmd_update() {
   local inst="$TUTOR_DIR/install.sh" proj=""
   [ -f "$TUTOR_DIR/project" ] && proj="$(cat "$TUTOR_DIR/project")"
   if [ -n "${CLAUDE_TUTOR_SRC:-}" ] && [ -f "$CLAUDE_TUTOR_SRC/install.sh" ]; then
-    bash "$CLAUDE_TUTOR_SRC/install.sh" --update --yes ${proj:+--project "$proj"}
+    bash "$CLAUDE_TUTOR_SRC/install.sh" --update --yes ${proj:+--project "$proj"} ${proj:---global}
   elif command -v curl >/dev/null 2>&1; then
-    curl -fsSL "https://github.com/$REPO/releases/latest/download/install.sh" | bash -s -- --update --yes ${proj:+--project "$proj"}
+    curl -fsSL "https://github.com/$REPO/releases/latest/download/install.sh" | bash -s -- --update --yes ${proj:+--project "$proj"} ${proj:---global}
   else
     echo "curl is missing. Download install.sh from the releases page and run: bash install.sh --update"; return 1
   fi
@@ -245,7 +245,7 @@ claude-tutor 명령
   level [N]          단계 보기, 바꾸기 (올리기는 --code 코드)
   focus 분           그 시간 동안 AI에게 질문을 못 보내요
   notes              오답노트, 복습 노트 보기 (--clear 지우기)
-  update             최신 버전으로 업데이트
+  update             최신 버전으로 업데이트 (설치한 한 줄을 다시 실행해도 같아요)
   uninstall          원래 설정으로 되돌리고 지우기
 EOF
 }
