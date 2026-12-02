@@ -54,7 +54,7 @@ Windows PowerShell에서 실행합니다. PowerShell 버전은 `install.ps1` 시
 irm https://raw.githubusercontent.com/woogi-kang/claude-tutor/main/instructor/selftest.ps1 | iex
 ```
 
-실행하면 `진행할까요? [y/N]`가 나옵니다. `y`를 입력하면 시작합니다. 이어서 화면 점검까지 할지 묻습니다. 처음 시험할 때는 `y`를 권장합니다.
+실행하면 `Continue? [y/N]`가 나옵니다. `y`를 입력하면 시작합니다. 이어서 화면 점검까지 할지 묻습니다. 처음 시험할 때는 `y`를 권장합니다.
 
 ### 옵션
 
@@ -129,42 +129,42 @@ flowchart TD
 
 ## 결과 파일 읽기
 
-결과는 화면에도 나오고, 홈 폴더의 `claude-tutor-selftest-날짜-시각.txt`에도 같은 내용이 저장됩니다. 이 파일은 지워지지 않습니다.
+결과는 화면에도 나오고, 홈 폴더의 `claude-tutor-selftest-날짜-시각.txt`에도 같은 내용이 저장됩니다. 이 파일은 지워지지 않습니다. Windows 콘솔에서 한글이 깨지지 않도록 점검 메시지는 영어로 나옵니다.
 
 ```
-claude-tutor 강사용 점검
-날짜: 2026-12-02 14:05 · PC: mac 24.1.0 · bash 3.2.57(1)-release
+claude-tutor instructor self-test
+Date: 2026-12-02 14:05 | PC: mac 24.1.0 | bash 3.2.57(1)-release
 Claude Code: 2.1.334 (Claude Code)
 
-[1] 지금 설정을 백업했어요: /Users/me/.claude-tutor-selftest-backup-20261202-140501
-[2] 가짜 홈에서 자동 시험 (2~5분)
-  통과  hook 우회 시험 (우회 시험 108개 ...)
+[1] Backed up current settings: /Users/me/.claude-tutor-selftest-backup-20261202-140501
+[2] Automatic tests in a fake home (2-5 min)
+  PASS  hook bypass tests (108 bypass cases, 0 failed)
   ...
-[3] 내 PC에 전역으로 설치해서 시험
-  통과  전역 설치
+[3] Global install on this PC
+  PASS  global install
   ...
-[5] 원래대로 되돌리기
-  통과  설치 전과 바이트까지 같아요
-  받은 파일과 백업을 지웠어요.
+[5] Restore
+  PASS  identical to before, byte for byte
+  Removed downloaded files and the backup.
 
-결론: 모두 통과했어요 (40개).
+Result: all passed (40).
 ```
 
-위 예시는 형식을 보여 주기 위한 것입니다. 실제 개수와 버전은 PC마다 다릅니다. 결과 파일의 문구는 학습자 화면과 같은 해요체로 적힙니다.
+위 예시는 형식을 보여 주기 위한 것입니다. 실제 개수와 버전은 PC마다 다릅니다.
 
 | 표시 | 뜻 | 할 일 |
 | --- | --- | --- |
-| `통과` | 확인한 대로 동작함 | 없음 |
-| `실패` | 기대와 다르게 동작함. 자동 시험이면 아래에 실패한 줄이 들여 쓰여 붙음 | 결과 파일을 키트 관리자나 Claude에게 보냄 |
-| `건너뜀` | 조건이 맞지 않아 시험하지 않음. 예: PowerShell 7이 없음, Claude Code가 없거나 로그인 안 됨 | 필요하면 조건을 갖추고 다시 실행 |
+| `PASS` | 확인한 대로 동작함 | 없음 |
+| `FAIL` | 기대와 다르게 동작함. 자동 시험이면 아래에 실패한 줄이 들여 쓰여 붙음 | 결과 파일을 키트 관리자에게 보냄 |
+| `SKIP` | 조건이 맞지 않아 시험하지 않음. 예: PowerShell 7이 없음, Claude Code가 없거나 로그인 안 됨 | 필요하면 조건을 갖추고 다시 실행 |
 
-맨 아래 `결론:` 줄로 전체 결과를 판단합니다.
+화면 점검 항목은 `OK`(됨), `NG`(안 됨), `SKIP`(건너뜀)으로 기록됩니다. 맨 아래 `Result:` 줄로 전체 결과를 판단합니다.
 
 | 결론 줄 | 뜻 |
 | --- | --- |
-| `결론: 모두 통과했어요 (N개).` | 모든 시험이 통과했습니다 |
-| `결론: 해 본 시험은 모두 통과했어요 (N개). 실제 Claude 확인은 못 했어요(이유).` | Claude Code가 없거나 로그인이 안 되어 실제 Claude 확인을 건너뛰었습니다 |
-| `결론: N개 통과, M개 실패. ...` | 실패가 있습니다. 결과 파일을 보내 주십시오 |
+| `Result: all passed (N).` | 모든 시험이 통과했습니다 |
+| `Result: all tests that ran passed (N). Real Claude checks were skipped (이유).` | Claude Code가 없거나 로그인이 안 되어 실제 Claude 확인을 건너뛰었습니다 |
+| `Result: N passed, M failed. ...` | 실패가 있습니다. 결과 파일을 보내 주십시오 |
 
 실패가 하나라도 있으면 스크립트는 종료 코드 1로 끝납니다.
 
@@ -177,7 +177,7 @@ Claude Code: 2.1.334 (Claude Code)
 - 시험 중에 쌓인 공부 기록과 `claude -p`가 남긴 대화 기록은 지웁니다.
 - 되돌린 뒤 백업 대상 파일을 하나씩 해시로 비교합니다. 설치 전과 모두 같을 때만 백업을 지웁니다.
 
-비교 결과가 다르면 `실패  설치 전과 달라요`가 기록되고, 어떤 파일이 다른지 결과 파일에 함께 적힙니다. 이때 백업 폴더 `~/.claude-tutor-selftest-backup-날짜-시각`은 지우지 않고 남깁니다. 백업 폴더 안의 파일은 홈 폴더 기준 경로 그대로 들어 있습니다. 예를 들어 `백업폴더/.claude/settings.json`을 `~/.claude/settings.json`으로 복사하면 원래 파일이 돌아옵니다. 직접 복사하기 전에 결과 파일을 먼저 보내 주십시오.
+비교 결과가 다르면 `FAIL  differs from before`가 기록되고, 어떤 파일이 다른지 결과 파일에 함께 적힙니다. 이때 백업 폴더 `~/.claude-tutor-selftest-backup-날짜-시각`은 지우지 않고 남깁니다. 백업 폴더 안의 파일은 홈 폴더 기준 경로 그대로 들어 있습니다. 예를 들어 `백업폴더/.claude/settings.json`을 `~/.claude/settings.json`으로 복사하면 원래 파일이 돌아옵니다. 직접 복사하기 전에 결과 파일을 먼저 보내 주십시오.
 
 ## 폴더 하나에만 설치하기
 

@@ -92,3 +92,7 @@
 ## 입력 칸 추천
 
 `promptSuggestionEnabled`를 Level1~2는 `false`, Level3은 `true`로 둬요. `tools/gen_levels.py`에서 정해요.
+
+## 설치 스크립트 메시지
+
+`install.sh`, `install.ps1`, `kit/uninstall.sh`, `instructor/selftest.ps1`은 메시지를 영어로 쓰고 파일 전체를 ASCII로 둬요. Windows PowerShell 5.1과 옛 콘솔은 한글을 깨뜨려요. `tools/test_kit.sh`가 ASCII인지 검사해요. 한글이 꼭 필요한 곳(폴더 설치에서 바꾸는 "전역 CLAUDE.md")은 `printf` 8진수 바이트로 적어요. `instructor/selftest.sh`는 Claude 답의 한글을 찾아야 해서 파일은 한글을 담지만, 화면과 결과 파일에 나오는 메시지는 영어예요. Claude 안의 답, 시작 줄, 상태줄, `claude-tutor` 터미널 명령은 한국어 그대로예요.

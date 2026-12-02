@@ -14,3 +14,4 @@ Claude 안에서 /level 이 "requires approval" 로 막히던 문제를 고쳤�
 /hint 는 오늘 받은 힌트 번호를, /review 는 지난번에 나온 고칠 점을 기억해요.
 키트를 지울 때 공부 기록을 남길지 먼저 물어요.
 Claude Code가 없으면 설치할 때 맥은 brew, 윈도우는 winget으로 함께 설치할지 물어요. 윈도우는 Git이 없을 때도 winget으로 설치해요.
+설치, 업데이트, 제거, 강사용 점검 메시지를 영어로 바꿨어요. 윈도우 PowerShell에서 한글이 깨지지 않아요.

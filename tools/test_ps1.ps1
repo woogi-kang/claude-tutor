@@ -43,7 +43,7 @@ T "global install: level file" ((Test-Path (Join-Path $tutor "level")) -and ((Ge
 if (-not (Test-Path (Join-Path $tutor "level"))) { Write-Host $out }
 T "global install: settings has hooks" ((Get-Content -Raw (Join-Path $home2 ".claude\settings.json")) -match 'prompt_gate')
 T "global install: original settings backed up" ((Get-ChildItem -Recurse (Join-Path $tutor "backup") -Filter settings.json | Select-String -SimpleMatch '"theme":"dark"') -ne $null)
-T "installer text shows Korean correctly" ($out -match (K 0xC124,0xCE58))   # contains the word for install
+T "installer messages are English" ($out -match "Installing claude-tutor")   # the home path itself has Korean letters
 $chk = & $gb -lc 'cd ~ && bash .claude/tutor/bin/claude-tutor check' 2>&1 | Out-String
 T "claude-tutor check passes in Git Bash" ($LASTEXITCODE -eq 0)
 if ($LASTEXITCODE -ne 0) { Write-Host $chk }
