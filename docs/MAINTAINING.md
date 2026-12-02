@@ -55,3 +55,7 @@
 | 태도 | `CLAUDE.md`, 출력 스타일, 학습 명령 | 모델이 따르는 규칙이에요 |
 
 수강생이 설정을 직접 지우거나 웹 채팅을 쓰는 건 못 막아요. `claude-tutor check`가 settings 변경을 알려 주고, 평가(코드 설명 3줄, AI 없는 미니 실습, 커밋 기록)로 보완해요.
+
+## install.ps1 고치기
+
+`install.ps1`은 직접 고치지 않아요. `tools/install.ps1.src`를 고친 뒤 `python3 tools/build_ps1.py`를 입력해요. 한글 문장은 `K"..."`로 적으면 Base64로 바뀌어 ASCII 전용 파일이 돼요. Windows PowerShell 5.1이 BOM 없는 파일을 CP949로 읽어 한글이 깨지는 것을 막으려는 거예요.

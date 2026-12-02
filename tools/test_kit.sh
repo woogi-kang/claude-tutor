@@ -158,6 +158,11 @@ t "폴더 제거: 전역 PATH 줄 남음" grep -q 'claude-tutor begin' "$HOME/.b
 t "폴더 제거: 전역 설치 그대로" cmp -s "$HOME/.claude/settings.json" "$W/global-settings.json"
 bash "$CT" uninstall --yes >/dev/null 2>&1
 
+# 맥 bash 3.2는 $변수 바로 뒤의 한글이나 │ 같은 글자를 변수 이름으로 읽어서 깨져요. 늘 ${변수}로 감싸요.
+t "변수 바로 뒤에 한글·기호 없음" no grep -nP '\$[A-Za-z_][A-Za-z_0-9]*[^\x00-\x7F]' "$ROOT"/kit/bin/* "$ROOT"/kit/hooks/*.sh "$ROOT"/kit/uninstall.sh "$ROOT"/install.sh
+
+t "install.ps1 이 ASCII 전용이고 최신" python3 "$ROOT/tools/build_ps1.py" --check
+
 # 설정 파일 문법
 for f in "$ROOT"/kit/levels/*.json "$ROOT"/progress.json "$ROOT"/not_yet.json; do
   t "JSON 문법 $(basename $f)" python3 -c "import json,sys;json.load(open('$f'))"

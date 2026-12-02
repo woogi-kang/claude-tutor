@@ -18,7 +18,7 @@ D7="$(pct seven_day)"
 
 E=$'\033'; R="$E[0m"; DIM="$E[2m"; BOLD="$E[1m"
 case "$LEVEL" in 1) LC="$E[32m";; 2) LC="$E[34m";; 3) LC="$E[35m";; *) LC="";; esac
-SEP=" $DIM│$R "
+SEP=" ${DIM}│${R} "
 
 LINE1="단계 $BOLD${LC}Level$LEVEL$R"
 UNTIL="$(cat "$TUTOR_DIR/focus_until" 2>/dev/null)"
@@ -35,7 +35,7 @@ bar() {  # $1 이름, $2 퍼센트: 얇은 선 10칸, 찬 만큼 색칠
   [ "$p" -gt 100 ] 2>/dev/null && p=100
   f=$(( (p + 5) / 10 )); [ "$p" -gt 0 ] && [ "$f" -eq 0 ] && f=1
   if [ "$p" -ge 90 ]; then c="$E[31m"; elif [ "$p" -ge 70 ]; then c="$E[33m"; else c="$E[32m"; fi
-  b="$c"; for i in 1 2 3 4 5 6 7 8 9 10; do [ "$i" -eq $((f + 1)) ] && b="$b$R$E[38;5;238m"; b="$b━"; done
+  b="$c"; for i in 1 2 3 4 5 6 7 8 9 10; do [ "$i" -eq $((f + 1)) ] && b="$b$R$E[38;5;238m"; b="${b}━"; done
   printf '%s %s%s %s%%' "$n" "$b" "$R" "$p"
 }
 OUT="$LINE1"

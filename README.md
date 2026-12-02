@@ -128,6 +128,14 @@ bash install.sh --project ~/tutor-test
 - 지울 때는 `bash ~/tutor-test/.claude/tutor/uninstall.sh`를 입력해요. 폴더 안 원래 파일은 되돌리고 전역 설치는 그대로 둬요.
 - 폴더 경로에 띄어쓰기가 있으면 설치하지 않아요.
 
+Windows PowerShell에서는 받은 키트 폴더에서 아래처럼 입력해요. 실제 설치는 Git Bash가 해요.
+
+```powershell
+.\install.ps1 -Project C:\tutor-test
+```
+
+지울 때는 Git Bash에서 `bash /c/tutor-test/.claude/tutor/uninstall.sh`를 입력해요.
+
 스크립트 내용을 먼저 확인하고 싶다면 내려받아 읽어 본 뒤 실행해요.
 
 ```bash
