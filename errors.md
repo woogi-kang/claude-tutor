@@ -1,4 +1,4 @@
-# 오류와 챕터 (챕터 01~61, 2026-12-02 기준)
+# 오류와 챕터 (챕터 01~70, 2026-12-02 기준)
 
 한 줄에 하나: 챕터 번호, 챕터 이름, 오류 문구나 증상. 고치는 방법은 그 챕터 README 의 문제 해결 절에 있어요.
 
@@ -470,3 +470,46 @@
 - 챕터 61 CSS 2: 박스 모델로 여백과 테두리 주기: 테두리가 안 보여요
 - 챕터 61 CSS 2: 박스 모델로 여백과 테두리 주기: `margin: 0 auto`가 안 먹어요
 - 챕터 61 CSS 2: 박스 모델로 여백과 테두리 주기: 규칙을 저장해도 안 바뀌어요
+- 챕터 66 JS 1: 자바스크립트 시작과 값: `node: command not found`
+- 챕터 66 JS 1: 자바스크립트 시작과 값: `Error: Cannot find module '/Users/haneul/js-basics/mian.js'`
+- 챕터 66 JS 1: 자바스크립트 시작과 값: 고쳤는데 예전 결과가 나와요
+- 챕터 66 JS 1: 자바스크립트 시작과 값: `ReferenceError: prise is not defined`
+- 챕터 66 JS 1: 자바스크립트 시작과 값: `TypeError: Assignment to constant variable.`
+- 챕터 66 JS 1: 자바스크립트 시작과 값: `SyntaxError: Identifier 'price' has already been declared`
+- 챕터 66 JS 1: 자바스크립트 시작과 값: `TypeError: menu.length is not a function`
+- 챕터 66 JS 1: 자바스크립트 시작과 값: `[Function: toUpperCase]`가 찍혀요
+- 챕터 66 JS 1: 자바스크립트 시작과 값: `${menu}`가 글자 그대로 찍혀요
+- 챕터 66 JS 1: 자바스크립트 시작과 값: `menu[-1]`이 `undefined`예요
+- 챕터 66 JS 1: 자바스크립트 시작과 값: 오류 아래 회색 `at ...` 줄이 길게 나와요
+- 챕터 67 JS 2: 연산과 조건: 1을 더했는데 `31`이 나와요
+- 챕터 67 JS 2: 연산과 조건: 같은 값인데 `false`예요
+- 챕터 67 JS 2: 연산과 조건: `if`가 늘 실행되고 값이 바뀌어요
+- 챕터 67 JS 2: 연산과 조건: 저녁인데 영업 중이래요
+- 챕터 67 JS 2: 연산과 조건: `switch`가 여러 줄을 찍어요
+- 챕터 67 JS 2: 연산과 조건: `switch`가 늘 `default`로 가요
+- 챕터 67 JS 2: 연산과 조건: `SyntaxError: Unexpected identifier 'qty'`
+- 챕터 67 JS 2: 연산과 조건: `SyntaxError: Unexpected token '{'`
+- 챕터 67 JS 2: 연산과 조건: `ReferenceError: True is not defined`
+- 챕터 68 JS 3: 반복문 (for, while, break, continue): 같은 줄이 터미널에 끝없이 찍혀요
+- 챕터 68 JS 3: 반복문 (for, while, break, continue): `SyntaxError: Identifier 'i' has already been declared`
+- 챕터 68 JS 3: 반복문 (for, while, break, continue): `TypeError: Assignment to constant variable.`
+- 챕터 68 JS 3: 반복문 (for, while, break, continue): 오류 없이 한 번 덜 돌거나 더 돌아요
+- 챕터 68 JS 3: 반복문 (for, while, break, continue): 오류 없이 한 줄만 반복돼요
+- 챕터 68 JS 3: 반복문 (for, while, break, continue): break 뒤에도 반복이 계속돼요
+- 챕터 69 JS 4: 함수: 터미널에 `[Function: todayMenu]`가 찍혀요
+- 챕터 69 JS 4: 함수: `undefined`
+- 챕터 69 JS 4: 함수: `NaN`
+- 챕터 69 JS 4: 함수: `ReferenceError: message is not defined`
+- 챕터 69 JS 4: 함수: `ReferenceError: Total is not defined`
+- 챕터 69 JS 4: 함수: `ReferenceError: Cannot access 'add2' before initialization`
+- 챕터 69 JS 4: 함수: `SyntaxError: Identifier 'price' has already been declared`
+- 챕터 69 JS 4: 함수: `TypeError [ERR_INVALID_ARG_TYPE]: The "callback" argument must be of type function. Received undefined`
+- 챕터 70 JS 5: 배열과 객체로 값 묶어 쓰기: `Error: Cannot find module '/Users/haneul/main.js'`
+- 챕터 70 JS 5: 배열과 객체로 값 묶어 쓰기: 고친 결과가 안 나와요
+- 챕터 70 JS 5: 배열과 객체로 값 묶어 쓰기: `undefined` (번호)
+- 챕터 70 JS 5: 배열과 객체로 값 묶어 쓰기: `undefined` (키)
+- 챕터 70 JS 5: 배열과 객체로 값 묶어 쓰기: `TypeError: Cannot read properties of undefined (reading 'length')`
+- 챕터 70 JS 5: 배열과 객체로 값 묶어 쓰기: `map` 결과가 `[ undefined, undefined, undefined ]`
+- 챕터 70 JS 5: 배열과 객체로 값 묶어 쓰기: 객체 대신 `undefined`가 담겨요
+- 챕터 70 JS 5: 배열과 객체로 값 묶어 쓰기: `TypeError: Assignment to constant variable.`
+- 챕터 70 JS 5: 배열과 객체로 값 묶어 쓰기: `indexOf`가 `-1`이에요

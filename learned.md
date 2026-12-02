@@ -1,4 +1,4 @@
-# 배운 범위 (챕터 01~61, 2026-12-02 기준)
+# 배운 범위 (챕터 01~70, 2026-12-02 기준)
 
 챕터 번호를 말할 때는 줄 맨 앞 '챕터 N'의 숫자를 그대로 써요.
 
@@ -64,11 +64,16 @@
 - 챕터 59 HTML 6: 의미 있는 태그로 페이지 완성하기 (웹): <header> <nav> <main> <section> <article> <aside> <footer> id="contact"
 - 챕터 60 CSS 1: 글자와 색 (웹): <link rel="stylesheet"> color font-size font-weight font-family text-align background-color
 - 챕터 61 CSS 2: 박스 모델로 여백과 테두리 주기 (웹): padding: 24px; margin: 0 auto; border: 2px solid #c9ced8; border-radius: 12px; max-width: 720px; box-sizing: border-box;
+- 챕터 66 JS 1: 자바스크립트 시작과 값 (웹): node -v node main.js console.log(값); const let typeof ${변수} .length .includes()
+- 챕터 67 JS 2: 연산과 조건 (웹): += Number() === && || ! if (조건) { } else if 조건 ? A : B switch break
+- 챕터 68 JS 3: 반복문 (for, while, break, continue) (웹): for (let i = 0; i < 5; i++) { } while (조건) { } break; continue;
+- 챕터 69 JS 4: 함수 (웹): function total(price, qty) { } return qty = 1 (price, qty) => price * qty setTimeout(sayDone, 2000)
+- 챕터 70 JS 5: 배열과 객체로 값 묶어 쓰기 (웹): menus[0] menus.length menus.push("녹차") menus.includes("라떼") prices.map((p) => p + 500) prices.filter((p) => p >= 5000) latte.price Object.entries(latte) console.table(cart)
 
 ## 아직 안 배운 것 (배우는 챕터)
-- flex와 grid (챕터 62)
+- flex와 grid (미정)
 - 반응형 화면(미디어 쿼리) (미정)
-- JavaScript (미정)
+- JavaScript 클래스, this, Promise와 async, DOM과 이벤트 자세히 (미정)
 - try/except 예외 처리 (미정)
 - 타입 힌트 (미정)
 - 제너레이터와 yield (미정)
