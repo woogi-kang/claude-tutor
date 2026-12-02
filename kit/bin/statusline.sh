@@ -1,12 +1,16 @@
 #!/usr/bin/env bash
 # 상태줄 한 줄 (bash, grep, sed 만 사용)
 #   단계 Level1 │ Sonnet │ main │ 대화 ━━━━━━━━━━ 32% │ 5시간 ━━━━━━━━━━ 23%  (찬 만큼 색칠)
-# 값이 없는 칸은 빼요. 7일 한도는 70%를 넘을 때만 보여요. 막대는 70% 넘으면 노랑, 90% 넘으면 빨강이에요.
+# 값이 없는 칸은 빼요. 7일 한도는 5시간 한도가 없거나 70%를 넘을 때 보여요. 막대는 70% 넘으면 노랑, 90% 넘으면 빨강이에요.
 # 비용($)은 넣지 않아요. 팀 요금제는 쓴 만큼 돈을 내지 않아서 숫자가 오해를 불러요.
 TUTOR_DIR="${TUTOR_DIR:-$HOME/.claude/tutor}"
 IN="$(cat | tr -d '\n\r')"
 pick(){ printf '%s' "$IN" | sed -n "s/.*\"$1\" *: *\"\{0,1\}\([^\",}]*\).*/\1/p" | head -1; }
-pct(){ printf '%s' "$IN" | sed -n "s/.*\"$1\" *: *{[^}]*\"used_percentage\" *: *\([0-9.]*\).*/\1/p" | head -1 | cut -d. -f1; }
+# "이름": { ... } 칸에서 used_percentage 를 꺼내요. 안에 { } 가 한 겹 더 있어도(current_usage) 읽어요.
+pct(){
+  printf '%s' "$IN" | sed -n -E "s/.*\"$1\" *: *\{(([^{}]|\{[^{}]*\})*)\}.*/\1/p" | head -1 \
+    | sed -n -E 's/.*"used_percentage" *: *([0-9.]+).*/\1/p' | head -1 | cut -d. -f1
+}
 LEVEL="$(cat "$TUTOR_DIR/level" 2>/dev/null || echo ?)"
 VER="$(cat "$TUTOR_DIR/VERSION" 2>/dev/null || echo ?)"
 MODEL="$(pick display_name)"
@@ -41,7 +45,8 @@ bar() {  # $1 이름, $2 퍼센트: 얇은 선 10칸, 찬 만큼 색칠
 OUT="$LINE1"
 add(){ [ -n "$2" ] && OUT="$OUT$SEP$(bar "$1" "$2")"; }
 add 대화 "$CTX"; add 5시간 "$H5"
-[ -n "$D7" ] && [ "$D7" -ge 70 ] 2>/dev/null && add 7일 "$D7"
+# 7일 한도는 5시간 한도가 없거나 70%를 넘을 때 보여요.
+if [ -n "$D7" ] && { [ -z "$H5" ] || [ "$D7" -ge 70 ] 2>/dev/null; }; then add 7일 "$D7"; fi
 if [ -n "$CTX" ] && [ "$CTX" -ge 70 ] 2>/dev/null; then OUT="$OUT$SEP$E[33m/compact 추천$R"; fi
 printf '%s\n' "$OUT"
 exit 0

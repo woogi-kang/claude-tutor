@@ -33,17 +33,17 @@ def main():
     chapters = [c for c in load(a.curriculum)["chapters"] if c["dir"].split("-")[0].isdigit() and int(c["dir"].split("-")[0]) <= upto]
     not_yet = json.loads((ROOT / "not_yet.json").read_text(encoding="utf-8"))
 
-    lines = [f"# 배운 범위 (진도 {upto} 챕터, {date.today().isoformat()} 기준)", "", "## 배운 것"]
+    lines = [f"# 배운 범위 (챕터 01~{upto:02d}, {date.today().isoformat()} 기준)", "", "챕터 번호를 말할 때는 줄 맨 앞 '챕터 N'의 숫자를 그대로 써요.", "", "## 배운 것"]
     for c in chapters:
         num = c["dir"].split("-")[0]
         cmds = re.sub(r"\s+", " ", c.get("commands", "")).replace("`", "").strip()
-        lines.append(f"- {num} {c['title']} ({c['track']}): {cmds}" if cmds else f"- {num} {c['title']} ({c['track']})")
+        lines.append(f"- 챕터 {num} {c['title']} ({c['track']}): {cmds}" if cmds else f"- 챕터 {num} {c['title']} ({c['track']})")
     lines += ["", "## 아직 안 배운 것 (배우는 챕터)"]
     for n in not_yet:
         ch = n.get("chapter")
         if ch is not None and ch <= upto:
             continue
-        lines.append(f"- {n['name']} ({ch if ch is not None else '미정'})")
+        lines.append(f"- {n['name']} ({'챕터 ' + str(ch) if ch is not None else '미정'})")
     lines += ["", "이 목록에 없는 문법과 도구는 아직 안 배운 것으로 봐요."]
     Path(a.out).write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"{a.out}: {len(chapters)}개 챕터, {len(lines)}줄")
