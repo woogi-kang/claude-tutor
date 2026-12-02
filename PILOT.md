@@ -31,6 +31,7 @@
 
 ## 단계
 
+- [ ] Claude 안에서 `/level`을 치면 단계 목록이 뜨고, 코드를 적어 Level2로 바뀌는지
 - [ ] 수업에서 알려 준 코드로 `claude-tutor level 2 --code 코드`, Claude를 다시 켠 뒤 시작 줄이 `Level2`인지
 - [ ] Level2에서 파일을 고칠 때마다 승인 질문이 나오는지
 - [ ] `claude-tutor level 1`로 내린 뒤 다시 Level1 규칙인지

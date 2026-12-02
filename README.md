@@ -378,11 +378,19 @@ stateDiagram-v2
 | 입력 칸 회색 추천 | 꺼요 | 꺼요 | 켜요 |
 | 커밋과 푸시 | 직접 해요 | 직접 해요 | 직접 해요 |
 
-```bash
-claude-tutor level 2 --code 수업에서-받은-코드
+Claude 입력창에 `/level`을 치면 단계별 설명이 있는 목록이 떠요. 방향키로 단계를 고르고, 올릴 때는 다음 칸의 `Type something.`에 수업에서 받은 코드를 적어요.
+
+```
+어느 단계로 바꿀까요?
+❯ 1. Level1 (지금)
+     설명, 힌트, 리뷰만 해요. Claude가 파일을 만들거나 고치지 않아요.
+  2. Level2
+     내가 설계를 먼저 말하면 20줄 안팎의 코드를 제안하고, 승인할 때마다 파일을 고쳐요.
+  3. Level3
+     작업 폴더 안의 파일을 Claude가 직접 고쳐요. 끝나면 무엇을 바꿨는지 설명해요.
 ```
 
-단계를 내릴 때는 코드 없이 `claude-tutor level 1`을 입력해요. 단계를 바꾼 뒤에는 열려 있는 Claude를 `/exit`로 종료하고 다시 실행해요.
+`/level 2 코드`처럼 바로 적어도 되고, 내릴 때는 `/level 1`이에요. 터미널에서는 `claude-tutor level 2 --code 코드`로 바꿔요. 단계를 바꾼 뒤에는 열려 있는 Claude를 `/exit`로 종료하고 다시 실행해요. Claude가 스스로 단계를 바꾸지는 못해요.
 
 ## 화면에 보이는 것
 
@@ -402,7 +410,7 @@ Claude 입력창이 아니라 터미널에서 입력해요.
 | `claude-tutor status` | 버전, 단계, 확인 코드를 한 줄로 보여 줘요. 강사님이 확인을 요청하면 보여 드려요 |
 | `claude-tutor check` | 설치가 제대로 됐는지 자세히 확인해요 |
 | `claude-tutor level` | 지금 단계를 보여 줘요 |
-| `claude-tutor level 2 --code 코드` | 단계를 올려요 |
+| `claude-tutor level 2 --code 코드` | 단계를 올려요. Claude 안에서는 `/level`로 골라요 |
 | `claude-tutor level 1` | 단계를 내려요 |
 | `claude-tutor focus 15` | 15분 동안 Claude에게 질문을 보낼 수 없어요. `focus 0`으로 끝내요 |
 | `claude-tutor update` | 최신 버전으로 업데이트해요 |

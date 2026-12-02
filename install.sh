@@ -87,7 +87,7 @@ backup_item settings.json "$ours_settings"
 ours_md=0; grep -q "$MARK" "$CLAUDE_HOME/CLAUDE.md" 2>/dev/null && ours_md=1
 backup_item CLAUDE.md "$ours_md"
 backup_item output-styles/tutor.md 0
-for s in hint review explain quiz commit-help; do backup_item "skills/$s" 0; done
+for s in hint review explain quiz commit-help level; do backup_item "skills/$s" 0; done
 [ -s "$BK/ABSENT" ] || rm -f "$BK/ABSENT"; : > "$BK/.keep"
 
 # 5. 파일 깔기
@@ -100,13 +100,13 @@ cp "$SRC/kit/uninstall.sh" "$TUTOR_DIR/uninstall.sh"
 cp "$SRC/install.sh" "$TUTOR_DIR/install.sh" 2>/dev/null
 cp "$SRC/kit/CLAUDE.md" "$CLAUDE_HOME/CLAUDE.md"
 cp "$SRC/kit/output-styles/tutor.md" "$CLAUDE_HOME/output-styles/tutor.md"
-for s in hint review explain quiz commit-help; do rm -rf "$CLAUDE_HOME/skills/$s"; cp -R "$SRC/kit/skills/$s" "$CLAUDE_HOME/skills/$s"; done
+for s in hint review explain quiz commit-help level; do rm -rf "$CLAUDE_HOME/skills/$s"; cp -R "$SRC/kit/skills/$s" "$CLAUDE_HOME/skills/$s"; done
 [ -f "$SRC/learned.md" ] && cp "$SRC/learned.md" "$TUTOR_DIR/learned.md"
 echo "$VERSION" > "$TUTOR_DIR/VERSION"
 # 폴더 설치: 키트 파일 안의 ~/.claude 경로를 이 폴더 경로로 바꿔요.
 if [ -n "$PROJECT" ]; then
   echo "$PROJECT" > "$TUTOR_DIR/project"
-  for f in "$TUTOR_DIR"/hooks/*.sh "$TUTOR_DIR"/bin/* "$TUTOR_DIR/uninstall.sh" "$TUTOR_DIR"/levels/*.json "$CLAUDE_HOME/CLAUDE.md"; do
+  for f in "$TUTOR_DIR"/hooks/*.sh "$TUTOR_DIR"/bin/* "$TUTOR_DIR/uninstall.sh" "$TUTOR_DIR"/levels/*.json "$CLAUDE_HOME/CLAUDE.md" "$CLAUDE_HOME/skills/level/SKILL.md"; do
     [ -f "$f" ] || continue
     sed -e "s|\$HOME/\.claude/tutor|$TUTOR_DIR|g" -e "s|~/\.claude/tutor|$TUTOR_DIR|g" \
         -e "s|\$HOME/\.claude|$CLAUDE_HOME|g" -e "s|전역 CLAUDE\.md|이 폴더의 CLAUDE.md|g" "$f" > "$f.tmp" && mv "$f.tmp" "$f"

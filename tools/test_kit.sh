@@ -26,7 +26,7 @@ t "settings 가 level-1 프로필" cmp -s "$HOME/.claude/settings.json" "$HOME/.
 t "원래 settings 백업" grep -rq '"theme":"dark"' "$HOME/.claude/tutor/backup"
 t "원래 CLAUDE.md 백업" grep -rq '내 규칙' "$HOME/.claude/tutor/backup"
 t "CLAUDE.md 가 튜터 규칙" grep -q 'claude-tutor' "$HOME/.claude/CLAUDE.md"
-t "skills 5개" eq "$(ls $HOME/.claude/skills | wc -l | tr -d ' ')" 5
+t "skills 6개" eq "$(ls $HOME/.claude/skills | wc -l | tr -d ' ')" 6
 t "PATH 줄이 .bashrc 에" grep -q 'claude-tutor begin' "$HOME/.bashrc"
 t "status 에 Level1" bash -c "bash $CT status | grep -q 'Level1'"
 t "check 통과" bash "$CT" check
@@ -35,6 +35,10 @@ t "check 통과" bash "$CT" check
 t "코드 없이 올리면 거부" no bash "$CT" level 2
 t "틀린 코드는 거부" no bash "$CT" level 2 --code WRONG
 t "맞는 코드로 Level2" bash "$CT" level 2 --code TEST2
+bash "$CT" level 1 >/dev/null
+t "--code 없이 코드만 적어도 Level2" bash "$CT" level 2 TEST2
+t "틀린 코드만 적으면 거부" no bash "$CT" level 3 WRONG
+t "스킬용 --skill 은 틀려도 0으로 끝나고 단계 유지" bash -c "bash $CT level --skill 3 WRONG | grep -q '맞지 않아요' && [ \"\$(cat $HOME/.claude/tutor/level)\" = 2 ]"
 t "Level2 settings 적용" cmp -s "$HOME/.claude/settings.json" "$HOME/.claude/tutor/levels/level-2.json"
 t "Level2 는 Edit 가 ask" grep -q '"ask"' "$HOME/.claude/settings.json"
 t "내리기는 코드 없이" bash "$CT" level 1
@@ -135,6 +139,7 @@ t "제거 뒤 settings 복원" grep -q '"theme":"dark"' "$HOME/.claude/settings.
 t "제거 뒤 CLAUDE.md 복원" grep -q '내 규칙' "$HOME/.claude/CLAUDE.md"
 t "제거 뒤 tutor 폴더 없음" no test -d "$HOME/.claude/tutor"
 t "제거 뒤 skills 없음" no test -d "$HOME/.claude/skills/hint"
+t "제거 뒤 level 스킬 없음" no test -d "$HOME/.claude/skills/level"
 t "제거 뒤 PATH 줄 없음" no grep -q 'claude-tutor begin' "$HOME/.bashrc"
 
 # 폴더 설치(--project): 전역 ~/.claude 와 셸 설정은 그대로, 폴더 안에서만 동작
@@ -146,6 +151,7 @@ PT="$PJ/.claude/tutor"
 t "폴더: settings 가 폴더 level-1" cmp -s "$PJ/.claude/settings.json" "$PT/levels/level-1.json"
 t "폴더: hook 경로가 폴더를 가리킴" grep -q "$PT/hooks/prompt_gate.sh" "$PJ/.claude/settings.json"
 t "폴더: settings 에 ~/.claude 경로 없음" no grep -q -E '(HOME|~)/\.claude' "$PJ/.claude/settings.json"
+t "폴더: /level 스킬이 폴더 명령을 부름" grep -q "$PT/bin/claude-tutor" "$PJ/.claude/skills/level/SKILL.md"
 t "폴더: CLAUDE.md 가 폴더 learned.md 를 불러옴" grep -q "@$PT/learned.md" "$PJ/.claude/CLAUDE.md"
 t "폴더: 전역 settings 그대로" cmp -s "$HOME/.claude/settings.json" "$W/global-settings.json"
 t "폴더: 셸 설정 그대로" cmp -s "$HOME/.bashrc" "$W/global-bashrc"
