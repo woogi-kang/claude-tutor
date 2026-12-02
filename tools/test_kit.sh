@@ -92,12 +92,17 @@ t "집중 끝나면 통과" eq "$(gate 'p 태그 설명해줘')" 0
 
 # 상태줄과 시작 안내
 SL="$(echo '{"model":{"display_name":"Sonnet"},"workspace":{"current_dir":"'"$W"'/src"},"cost":{"total_cost_usd":0.5},"context_window":{"used_percentage":8},"rate_limits":{"five_hour":{"used_percentage":23.4}}}' | bash "$HOME/.claude/tutor/bin/statusline.sh")"
-t "상태줄 Level1 으로 시작" bash -c "echo '$SL' | grep -q '^Level1 · Sonnet'"
-t "상태줄 ctx 8%" bash -c "echo '$SL' | grep -q 'ctx 8%'"
-t "상태줄 5h 23%" bash -c "echo '$SL' | grep -q '5h 23%'"
+SLP="$(printf '%s' "$SL" | sed 's/\x1b\[[0-9;]*m//g')"
+t "상태줄 단계 Level1 으로 시작" bash -c "echo '$SLP' | grep -q '^단계 Level1 │ Sonnet'"
+t "상태줄 한 줄" eq "$(printf '%s\n' "$SL" | wc -l | tr -d ' ')" 1
+t "상태줄 대화 8%" bash -c "echo '$SLP' | grep -q '대화 ━━━━━━━━━━ 8%'"
+t "상태줄 5시간 23%" bash -c "echo '$SLP' | grep -q '5시간 ━━━━━━━━━━ 23%'"
 t "상태줄에 비용 없음" no bash -c "echo '$SL' | grep -q '\\\$'"
 SL7="$(echo '{"model":{"display_name":"Opus"},"rate_limits":{"five_hour":{"used_percentage":1},"seven_day":{"used_percentage":4.2}}}' | bash "$HOME/.claude/tutor/bin/statusline.sh")"
-t "상태줄 7d 4%" bash -c "echo '$SL7' | grep -q '7d 4%'"
+t "상태줄 7일 4%는 숨김" no bash -c "echo '$SL7' | grep -q '7일'"
+SL8="$(echo '{"model":{"display_name":"Opus"},"context_window":{"used_percentage":85},"rate_limits":{"seven_day":{"used_percentage":76}}}' | bash "$HOME/.claude/tutor/bin/statusline.sh" | sed 's/\x1b\[[0-9;]*m//g')"
+t "상태줄 7일 76%는 보임" bash -c "echo '$SL8' | grep -q '7일 ━━━━━━━━━━ 76%'"
+t "상태줄 대화 70% 넘으면 compact 안내" bash -c "echo '$SL8' | grep -q '/compact 추천'"
 echo "9.9.9" > "$W/LATEST"
 VC="$(TUTOR_LATEST_URL="file://$W/LATEST" bash "$HOME/.claude/tutor/hooks/version_check.sh")"
 t "시작 안내에 Level1" bash -c "echo '$VC' | grep -q 'Level1'"
