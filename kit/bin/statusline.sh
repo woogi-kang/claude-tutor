@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # 상태줄 한 줄 (bash, grep, sed 만 사용)
-#   단계 Level1 │ Sonnet │ main │ 대화 ━━━━━━━━━━ 32% │ 5시간 ━━━━━━━━━━ 23%  (찬 만큼 색칠)
-# 값이 없는 칸은 빼요. 7일 한도는 5시간 한도가 없거나 70%를 넘을 때 보여요. 막대는 70% 넘으면 노랑, 90% 넘으면 빨강이에요.
+#   단계 Level1 │ Sonnet │ main │ context ━━━━━━━━━━ 32% │ 남은 주간 한도 ━━━━━━━━━━ 81%
+# 값이 없는 칸은 빼요. context는 쓴 만큼(70%부터 노랑, 90%부터 빨강), 한도는 남은 만큼(30% 이하 노랑, 10% 이하 빨강) 칠해요.
 # 비용($)은 넣지 않아요. 팀 요금제는 쓴 만큼 돈을 내지 않아서 숫자가 오해를 불러요.
 TUTOR_DIR="${TUTOR_DIR:-$HOME/.claude/tutor}"
 IN="$(cat | tr -d '\n\r')"
@@ -34,19 +34,26 @@ LINE1="$LINE1$SEP${MODEL:-?}"
 [ -n "$BR" ] && LINE1="$LINE1$SEP$BR"
 if [ -f "$TUTOR_DIR/LATEST" ] && [ "$(cat "$TUTOR_DIR/LATEST")" != "$VER" ]; then LINE1="$LINE1$SEP$E[33m업데이트 필요$R"; fi
 
-bar() {  # $1 이름, $2 퍼센트: 얇은 선 10칸, 찬 만큼 색칠
-  local n="$1" p="$2" f c i b=""
+bar() {  # $1 이름, $2 퍼센트, $3 used(쓴 만큼) 또는 left(남은 만큼): 얇은 선 10칸, 값만큼 색칠
+  local n="$1" p="$2" mode="${3:-used}" f c i b=""
   [ "$p" -gt 100 ] 2>/dev/null && p=100
   f=$(( (p + 5) / 10 )); [ "$p" -gt 0 ] && [ "$f" -eq 0 ] && f=1
-  if [ "$p" -ge 90 ]; then c="$E[31m"; elif [ "$p" -ge 70 ]; then c="$E[33m"; else c="$E[32m"; fi
+  if [ "$mode" = "left" ]; then
+    if [ "$p" -le 10 ]; then c="$E[31m"; elif [ "$p" -le 30 ]; then c="$E[33m"; else c="$E[32m"; fi
+  else
+    if [ "$p" -ge 90 ]; then c="$E[31m"; elif [ "$p" -ge 70 ]; then c="$E[33m"; else c="$E[32m"; fi
+  fi
   b="$c"; for i in 1 2 3 4 5 6 7 8 9 10; do [ "$i" -eq $((f + 1)) ] && b="$b$R$E[38;5;238m"; b="${b}━"; done
   printf '%s %s%s %s%%' "$n" "$b" "$R" "$p"
 }
 OUT="$LINE1"
-add(){ [ -n "$2" ] && OUT="$OUT$SEP$(bar "$1" "$2")"; }
-add 대화 "$CTX"; add 5시간 "$H5"
-# 7일 한도는 5시간 한도가 없거나 70%를 넘을 때 보여요.
-if [ -n "$D7" ] && { [ -z "$H5" ] || [ "$D7" -ge 70 ] 2>/dev/null; }; then add 7일 "$D7"; fi
+add(){ [ -n "$2" ] && OUT="$OUT$SEP$(bar "$1" "$2" "${3:-used}")"; }
+add context "$CTX"
+# 사용 한도는 남은 만큼 보여요. 5시간 한도가 있으면 그것을, 주간 한도는 5시간 한도가 없거나 30% 이하로 남았을 때 보여요.
+L5=""; [ -n "$H5" ] && L5=$((100 - H5)); [ -n "$L5" ] && [ "$L5" -lt 0 ] && L5=0
+L7=""; [ -n "$D7" ] && L7=$((100 - D7)); [ -n "$L7" ] && [ "$L7" -lt 0 ] && L7=0
+add "남은 5시간 한도" "$L5" left
+if [ -n "$L7" ] && { [ -z "$L5" ] || [ "$L7" -le 30 ]; }; then add "남은 주간 한도" "$L7" left; fi
 if [ -n "$CTX" ] && [ "$CTX" -ge 70 ] 2>/dev/null; then OUT="$OUT$SEP$E[33m/compact 추천$R"; fi
 printf '%s\n' "$OUT"
 exit 0
