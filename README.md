@@ -183,6 +183,7 @@ irm https://raw.githubusercontent.com/woogi-kang/claude-tutor/main/instructor/se
 - 시험하는 동안 다른 Claude Code 창은 꺼 두세요. 켜 둔 창에도 튜터 규칙이 적용돼요.
 - 중간에 `Ctrl+C`로 멈춰도 원래대로 되돌려요.
 - 이미 키트를 깔아 쓰고 있었다면 그 설치도 그대로 돌아와요.
+- Claude Code가 없거나 로그인이 안 돼 있으면 알려 주고, 실제 Claude 확인만 빼고 나머지를 돌려요.
 - 결과 파일에 "실패"가 있으면 그 파일을 Claude에게 보내 주세요.
 
 ## 어떻게 동작하나요

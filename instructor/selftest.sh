@@ -45,10 +45,28 @@ snap() { ( cd "$H" && for p in $TARGETS; do [ -e "$p" ] && find "$p" -type f; do
 
 rep "claude-tutor 강사용 점검"
 rep "날짜: $(date '+%Y-%m-%d %H:%M') · PC: $OSN $(uname -r) · bash $BASH_VERSION"
+for c in curl tar perl grep sed awk git; do command -v "$c" >/dev/null 2>&1 || { echo "$c 명령이 없어요. 맥 터미널이나 Git Bash 에서 실행해 주세요."; rm -rf "$WORK"; rm -f "$REPORT"; exit 1; }; done
+# Claude Code 가 없거나 로그인이 안 돼 있으면 실제 Claude 확인만 빼고 나머지를 돌려요.
 CV="$(claude --version 2>/dev/null | head -1)"
-rep "Claude Code: ${CV:-없음}"
-[ -n "$CV" ] || { rep "Claude Code 를 먼저 설치하고 로그인해 주세요."; exit 1; }
-for c in curl tar perl grep sed awk git; do command -v "$c" >/dev/null 2>&1 || { rep "$c 명령이 없어요. 맥 터미널이나 Git Bash 에서 실행해 주세요."; exit 1; }; done
+NOCLAUDE=""
+if [ -z "$CV" ]; then NOCLAUDE="Claude Code 가 설치돼 있지 않아요"
+else
+  AUTH="$(claude auth status 2>/dev/null | tr -d ' \r\n')"
+  case "$AUTH" in *'"loggedIn":false'*) NOCLAUDE="Claude Code 에 로그인돼 있지 않아요";; esac
+fi
+rep "Claude Code: ${CV:-없음}${NOCLAUDE:+ (${NOCLAUDE})}"
+if [ -n "$NOCLAUDE" ]; then
+  echo ""
+  echo "${NOCLAUDE}. 실제 Claude 확인과 화면 점검은 빼고, 자동 시험과 설치·되돌리기만 해요."
+  if [ -z "$CV" ]; then
+    echo "  전부 시험하려면 Claude Code 를 설치하고 로그인한 뒤 다시 실행해 주세요."
+    echo "    맥: curl -fsSL https://claude.ai/install.sh | bash"
+    echo "    윈도우 PowerShell: irm https://claude.ai/install.ps1 | iex"
+  else
+    echo "  전부 시험하려면 터미널에서 claude 를 실행해 로그인한 뒤 다시 실행해 주세요."
+  fi
+  LIVE=0; SCREEN=0
+fi
 
 echo ""
 echo "내 PC의 ~/.claude 에 키트를 실제로 깔고 시험한 뒤 원래대로 되돌려요."
@@ -57,7 +75,7 @@ echo "  - 시험하는 동안 켜 둔 Claude Code 창에도 튜터 규칙이 적
 echo "  - 중간에 Ctrl+C 로 멈춰도 원래대로 되돌려요."
 if [ "$YES" != 1 ]; then
   printf '진행할까요? [y/N] '; case "$(ask)" in y|Y) ;; *) echo "취소했어요."; rm -rf "$WORK"; rm -f "$REPORT"; exit 0;; esac
-  if [ "$SCREEN" = 0 ]; then printf '자동 시험 뒤 실제 Claude 화면도 같이 점검할까요? 10분쯤 걸려요. [y/N] '; case "$(ask)" in y|Y) SCREEN=1;; esac; fi
+  if [ "$SCREEN" = 0 ] && [ -z "$NOCLAUDE" ]; then printf '자동 시험 뒤 실제 Claude 화면도 같이 점검할까요? 10분쯤 걸려요. [y/N] '; case "$(ask)" in y|Y) SCREEN=1;; esac; fi
 fi
 
 # 1. 백업
@@ -94,7 +112,8 @@ rollback() {
     diff <(printf '%s\n' "$BEFORE") <(printf '%s\n' "$AFTER") | sed 's/^/      /' | tee -a "$REPORT"
   fi
   rep ""
-  if [ "$F" -eq 0 ]; then rep "결론: 모두 통과했어요 ($P개)."; else rep "결론: $P개 통과, $F개 실패. 이 파일을 Claude 에게 보내 주세요."; fi
+  if [ "$F" -eq 0 ] && [ -n "$NOCLAUDE" ]; then rep "결론: 해 본 시험은 모두 통과했어요 ($P개). 실제 Claude 확인은 못 했어요(${NOCLAUDE})."
+  elif [ "$F" -eq 0 ]; then rep "결론: 모두 통과했어요 ($P개)."; else rep "결론: $P개 통과, $F개 실패. 이 파일을 Claude 에게 보내 주세요."; fi
   echo ""; echo "결과 파일: $REPORT"
   [ "$F" -eq 0 ] || exit 1
 }
@@ -138,7 +157,8 @@ fi
 # 3. 내 ~/.claude 에 전역 설치
 rep ""; rep "[3] 내 PC에 전역으로 설치해서 시험"
 rm -rf "$C/tutor"; for s in $SKILLS; do rm -rf "$C/skills/$s"; done
-OUT="$(bash "$S/install.sh" --yes 2>&1)"
+# Claude Code 가 없으면 설치 스크립트의 claude 확인은 시험 대역으로 넘겨요.
+if [ -z "$CV" ]; then OUT="$(PATH="$FB:$PATH" bash "$S/install.sh" --yes 2>&1)"; else OUT="$(bash "$S/install.sh" --yes 2>&1)"; fi
 t "전역 설치" test -f "$C/tutor/level"
 [ -f "$C/tutor/level" ] || { printf '%s\n' "$OUT" | tail -5 | tee -a "$REPORT"; exit 1; }
 CT="$C/tutor/bin/claude-tutor"
@@ -182,7 +202,7 @@ if [ "$LIVE" = 1 ]; then
   cl '/level 1' >/dev/null
   t "Claude 안 /level 1: 코드 없이 내림" eq "$(cat "$C/tutor/level")" 1
 else
-  rep "  실제 Claude 시험은 건너뛰었어요(--no-live)."
+  if [ -n "$NOCLAUDE" ]; then rep "  건너뜀  실제 Claude 확인: ${NOCLAUDE}"; else rep "  실제 Claude 시험은 건너뛰었어요(--no-live)."; fi
 fi
 bash "$CT" level 1 >/dev/null 2>&1
 
