@@ -1,0 +1,297 @@
+# 강사와 매니저용 안내
+
+강사와 매니저가 알아 둘 내용을 모았습니다. 학습자용 안내는 [README](../README.md)에 있습니다.
+
+수업 전에는 자기 PC에서 키트 전체를 점검합니다. 명령 한 줄로 키트를 실제로 설치하고, hook과 상태줄, 학습 명령, `/level`을 확인한 뒤 설치 전 상태로 되돌립니다. 내려받은 파일과 백업도 마지막에 지웁니다.
+
+| 항목 | 내용 |
+| --- | --- |
+| 걸리는 시간 | 5분 안팎. 화면 점검까지 하면 15분 안팎 |
+| 바뀌는 곳 | 시험하는 동안만 `~/.claude`와 셸 설정. 끝나면 원래대로 돌아감 |
+| 사용량 | 실제 Claude Code에 짧은 질문을 10번쯤 보냄 |
+| 결과 | 홈 폴더의 `claude-tutor-selftest-날짜-시각.txt` |
+
+## 목차
+
+1. [준비](#준비)
+2. [실행](#실행)
+3. [진행 순서](#진행-순서)
+4. [화면 점검](#화면-점검)
+5. [결과 파일 읽기](#결과-파일-읽기)
+6. [되돌리기](#되돌리기)
+7. [폴더 하나에만 설치하기](#폴더-하나에만-설치하기)
+8. [키트 구조와 동작 방식](#키트-구조와-동작-방식)
+9. [자주 묻는 것](#자주-묻는-것)
+
+## 준비
+
+1. Claude Code를 설치하고 로그인합니다. 아래 두 명령으로 확인할 수 있습니다.
+
+   ```bash
+   claude --version
+   claude auth status
+   ```
+
+   `claude auth status` 결과에 `"loggedIn": true`가 보이면 준비된 상태입니다.
+2. 맥은 기본 터미널을 씁니다. Windows는 Git이 설치되어 있어야 합니다. Git이 없다면 `winget install --id Git.Git -e`로 설치합니다.
+3. 켜 둔 Claude Code 창을 모두 닫습니다. 시험하는 동안에는 그 창에도 튜터 규칙이 적용됩니다.
+
+Claude Code가 없거나 로그인이 안 되어 있어도 점검은 실행됩니다. 이 경우 실제 Claude 확인과 화면 점검은 빼고, 자동 시험과 설치, 되돌리기만 합니다. 결과 파일 맨 아래에 그 이유가 적힙니다.
+
+## 실행
+
+맥 터미널이나 Windows Git Bash에서 실행합니다.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/woogi-kang/claude-tutor/main/instructor/selftest.sh | bash
+```
+
+Windows PowerShell에서 실행합니다. PowerShell 버전은 `install.ps1` 시험을 더 하고, 나머지 단계는 Git Bash에 맡깁니다.
+
+```powershell
+irm https://raw.githubusercontent.com/woogi-kang/claude-tutor/main/instructor/selftest.ps1 | iex
+```
+
+실행하면 `진행할까요? [y/N]`가 나옵니다. `y`를 입력하면 시작합니다. 이어서 화면 점검까지 할지 묻습니다. 처음 시험할 때는 `y`를 권장합니다.
+
+### 옵션
+
+옵션을 주려면 키트 폴더를 내려받아 그 안에서 실행합니다.
+
+```bash
+bash instructor/selftest.sh --screen
+```
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File instructor\selftest.ps1 -Screen
+```
+
+| Git Bash, 맥 | PowerShell | 하는 일 |
+| --- | --- | --- |
+| `--screen` | `-Screen` | 묻지 않고 화면 점검까지 진행 |
+| `--no-live` | `-NoLive` | 실제 Claude 확인을 건너뜀. 사용량이 들지 않음 |
+| `--yes` | `-Yes` | 확인 질문 없이 진행. 화면 점검은 하지 않음 |
+
+## 진행 순서
+
+```mermaid
+flowchart TD
+    A["실행"] --> B{"Claude Code 설치와<br/>로그인 확인"}
+    B -->|"없음, 로그아웃"| B2["실제 Claude 확인과<br/>화면 점검은 건너뜀"]
+    B -->|정상| C
+    B2 --> C["[1] 지금 설정 백업"]
+    C --> D["[2] 가짜 홈에서 자동 시험<br/>hook 우회, 플랫폼, 설치부터 제거까지"]
+    D --> E["[3] 내 PC에 전역 설치<br/>hook, 시작 줄, 상태줄 확인"]
+    E --> F{"Claude 확인을 하나요?"}
+    F -->|예| G["실제 Claude Code로<br/>차단, 스킬, /level 확인"]
+    F -->|아니요| H
+    G --> H{"화면 점검을 하나요?"}
+    H -->|예| I["[4] 새 창에서 직접 확인<br/>y, n, s로 답하기"]
+    H -->|아니요| J
+    I --> J["[5] 원래대로 되돌리기"]
+    J --> K{"설치 전과<br/>바이트까지 같은가요?"}
+    K -->|같음| L["받은 파일과 백업 삭제"]
+    K -->|다름| M["백업을 남기고 실패로 기록"]
+    L --> N["결과 파일 저장"]
+    M --> N
+```
+
+| 단계 | 하는 일 |
+| --- | --- |
+| [1] 백업 | 키트가 건드리는 파일만 홈 폴더의 `.claude-tutor-selftest-backup-날짜-시각`에 복사합니다. 대상은 `~/.claude`의 `settings.json`, `CLAUDE.md`, `output-styles/tutor.md`, `tutor/`, 학습 명령 8개 폴더, 그리고 셸 설정 `.zshrc`, `.bashrc`, `.bash_profile`, `.profile`입니다 |
+| [2] 자동 시험 | 키트를 임시 폴더에 내려받아, 실제 홈이 아닌 가짜 홈에서 시험 다섯 묶음을 돌립니다. hook 우회 시험(일반, `LC_ALL=C`), 맥과 Windows 차이, 키트 파일 검사, 설치부터 업데이트와 제거까지의 흐름입니다. 2~5분 걸립니다 |
+| [2-1] PowerShell | PowerShell로 실행했을 때만 나옵니다. Windows PowerShell 5.1과 PowerShell 7에서 `install.ps1`을 시험한 결과입니다 |
+| [3] 실제 설치 | 내 `~/.claude`에 키트를 전역으로 설치합니다. 시작 줄, 상태줄, 요청 hook, 명령 hook이 동작하는지 확인합니다. 이어서 실제 Claude Code에 질문을 보내 스킬 8개 인식, 말투 설정, "만들어줘" 차단, 파일 수정과 커밋 차단, `/level` 올리고 내리기, 공부 기록 저장을 확인합니다. 1~3분 걸립니다 |
+| [4] 화면 점검 | 고른 경우에만 진행합니다. 아래 [화면 점검](#화면-점검)을 참고하십시오 |
+| [5] 되돌리기 | 키트를 지우고 백업한 파일을 제자리에 돌려놓은 뒤, 설치 전과 바이트 단위로 비교합니다 |
+
+시험용 단계 코드는 `SELFTEST2`입니다. 수업에서 쓰는 실제 코드는 몰라도 됩니다. 이 코드는 시험하는 동안에만 있고 되돌릴 때 함께 사라집니다.
+
+## 화면 점검
+
+자동 시험으로는 볼 수 없는 실제 화면을 사람이 직접 확인하는 단계입니다.
+
+1. 점검 화면에 시험 폴더 경로와 함께 `cd "폴더" && claude` 명령이 나옵니다. 새 터미널 창을 열고 이 명령을 실행합니다.
+2. 폴더를 신뢰하는지 물으면 Yes를 고릅니다.
+3. 점검 화면이 할 일과 확인할 것을 하나씩 보여 줍니다. 새 창에서 해 보고 점검 화면에 답합니다.
+
+   | 입력 | 뜻 |
+   | --- | --- |
+   | `y` | 됨 |
+   | `n` | 안 됨. 무엇이 보였는지 한 줄 메모를 남길 수 있음 |
+   | `s` | 건너뜀 |
+
+4. 끝나면 새 창의 Claude를 `/exit`로 종료하고, 점검 화면에서 Enter를 누릅니다. 그러면 되돌리기가 시작됩니다.
+
+점검 항목은 17개이고 [checks.txt](checks.txt)에 있습니다. 시작 줄과 상태줄 모양, 보기 목록, "만들어줘" 차단, `/level` 바꾸기, `/error`, `/quiz` 오답노트, `/wrapup`, `claude-tutor notes`를 확인합니다. `/level` 코드를 물으면 `SELFTEST2`를 적습니다.
+
+## 결과 파일 읽기
+
+결과는 화면에도 나오고, 홈 폴더의 `claude-tutor-selftest-날짜-시각.txt`에도 같은 내용이 저장됩니다. 이 파일은 지워지지 않습니다.
+
+```
+claude-tutor 강사용 점검
+날짜: 2026-12-02 14:05 · PC: mac 24.1.0 · bash 3.2.57(1)-release
+Claude Code: 2.1.334 (Claude Code)
+
+[1] 지금 설정을 백업했어요: /Users/me/.claude-tutor-selftest-backup-20261202-140501
+[2] 가짜 홈에서 자동 시험 (2~5분)
+  통과  hook 우회 시험 (우회 시험 108개 ...)
+  ...
+[3] 내 PC에 전역으로 설치해서 시험
+  통과  전역 설치
+  ...
+[5] 원래대로 되돌리기
+  통과  설치 전과 바이트까지 같아요
+  받은 파일과 백업을 지웠어요.
+
+결론: 모두 통과했어요 (40개).
+```
+
+위 예시는 형식을 보여 주기 위한 것입니다. 실제 개수와 버전은 PC마다 다릅니다. 결과 파일의 문구는 학습자 화면과 같은 해요체로 적힙니다.
+
+| 표시 | 뜻 | 할 일 |
+| --- | --- | --- |
+| `통과` | 확인한 대로 동작함 | 없음 |
+| `실패` | 기대와 다르게 동작함. 자동 시험이면 아래에 실패한 줄이 들여 쓰여 붙음 | 결과 파일을 키트 관리자나 Claude에게 보냄 |
+| `건너뜀` | 조건이 맞지 않아 시험하지 않음. 예: PowerShell 7이 없음, Claude Code가 없거나 로그인 안 됨 | 필요하면 조건을 갖추고 다시 실행 |
+
+맨 아래 `결론:` 줄로 전체 결과를 판단합니다.
+
+| 결론 줄 | 뜻 |
+| --- | --- |
+| `결론: 모두 통과했어요 (N개).` | 모든 시험이 통과했습니다 |
+| `결론: 해 본 시험은 모두 통과했어요 (N개). 실제 Claude 확인은 못 했어요(이유).` | Claude Code가 없거나 로그인이 안 되어 실제 Claude 확인을 건너뛰었습니다 |
+| `결론: N개 통과, M개 실패. ...` | 실패가 있습니다. 결과 파일을 보내 주십시오 |
+
+실패가 하나라도 있으면 스크립트는 종료 코드 1로 끝납니다.
+
+## 되돌리기
+
+점검은 시작할 때의 상태로 돌아가는 것을 전제로 만들었습니다.
+
+- 정상 종료, 실패, `Ctrl+C` 중단 모두 되돌리기를 실행합니다.
+- 이미 키트를 설치해 쓰고 있었다면 그 설치와 공부 기록도 그대로 돌아옵니다.
+- 시험 중에 쌓인 공부 기록과 `claude -p`가 남긴 대화 기록은 지웁니다.
+- 되돌린 뒤 백업 대상 파일을 하나씩 해시로 비교합니다. 설치 전과 모두 같을 때만 백업을 지웁니다.
+
+비교 결과가 다르면 `실패  설치 전과 달라요`가 기록되고, 어떤 파일이 다른지 결과 파일에 함께 적힙니다. 이때 백업 폴더 `~/.claude-tutor-selftest-backup-날짜-시각`은 지우지 않고 남깁니다. 백업 폴더 안의 파일은 홈 폴더 기준 경로 그대로 들어 있습니다. 예를 들어 `백업폴더/.claude/settings.json`을 `~/.claude/settings.json`으로 복사하면 원래 파일이 돌아옵니다. 직접 복사하기 전에 결과 파일을 먼저 보내 주십시오.
+
+## 폴더 하나에만 설치하기
+
+전역 `~/.claude`를 건드리지 않고 연습 폴더 하나에만 설치합니다. 학습자 화면을 미리 써 볼 때 씁니다. 내려받은 키트 폴더에서 실행합니다.
+
+```bash
+bash install.sh --project ~/tutor-test
+```
+
+- 키트 파일은 `~/tutor-test/.claude/` 안에만 생깁니다. 셸 설정(PATH)도 고치지 않습니다.
+- 그 폴더에서 `claude`를 처음 실행하면 폴더를 신뢰할지 묻는 창이 뜹니다. 신뢰한다고 골라야 hook과 상태줄이 켜집니다.
+- 전역 `~/.claude/CLAUDE.md`와 전역 설정도 함께 읽히므로 튜터 규칙과 섞일 수 있습니다.
+- 키트 명령은 `bash ~/tutor-test/.claude/tutor/bin/claude-tutor status`처럼 경로를 적어 실행합니다. `level`, `update`도 같은 방법으로 쓰며, 그 폴더 설정만 바뀝니다.
+- 지울 때는 `bash ~/tutor-test/.claude/tutor/uninstall.sh`를 실행합니다. 폴더 안 원래 파일은 되돌리고 전역 설치는 그대로 둡니다.
+- 폴더 경로에 띄어쓰기가 있으면 설치하지 않습니다.
+
+Windows PowerShell에서는 내려받은 키트 폴더에서 아래처럼 실행합니다. 실제 설치는 Git Bash가 합니다.
+
+```powershell
+.\install.ps1 -Project C:\tutor-test
+```
+
+키트 폴더 안에서 실행하면 그 폴더의 `install.sh`로 설치합니다. 지울 때는 Git Bash에서 `bash /c/tutor-test/.claude/tutor/uninstall.sh`를 실행합니다.
+
+스크립트 내용을 먼저 확인하려면 내려받아 읽어 본 뒤 실행합니다.
+
+```bash
+curl -fsSLO https://github.com/woogi-kang/claude-tutor/releases/latest/download/install.sh
+bash install.sh
+```
+
+## 키트 구조와 동작 방식
+
+### 설치되는 파일
+
+학습자 PC에 설치되는 파일입니다.
+
+```
+~/.claude/
+├── CLAUDE.md            튜터 규칙 (원래 파일은 백업)
+├── settings.json        단계별 허용과 차단, 상태줄 (원래 파일은 백업)
+├── output-styles/
+│   └── tutor.md         짧게 설명하고 질문으로 끝내는 말투
+├── skills/              학습 명령 7가지와 /level
+│   ├── hint/  review/  explain/  quiz/  error/  wrapup/  commit-help/  level/
+└── tutor/
+    ├── bin/claude-tutor 터미널 명령
+    ├── hooks/           요청을 거르는 스크립트
+    ├── levels/          Level1~3 설정
+    ├── learned.md       배운 범위
+    ├── errors.md        오류와 챕터 찾기표 (/error 가 사용)
+    ├── memory/          공부 기록: 오답노트, 복습 노트, 학습 기록
+    └── backup/          설치 전 원래 파일
+```
+
+### 전체 구조
+
+```mermaid
+flowchart LR
+    S["수강생"] -->|질문| G{"요청 거르기<br/>prompt_gate"}
+    G -->|"대신 만들어 달라는 요청"| B["세 줄 양식 안내"]
+    G -->|"질문, 설명 요청, 내 코드 첨부"| C["Claude"]
+    R["튜터 규칙<br/>CLAUDE.md"] -.-> C
+    L["배운 범위<br/>learned.md"] -.-> C
+    C -->|"명령 실행"| P{"권한과 명령 검사<br/>settings.json, bash_guard"}
+    P -->|"읽기, 실행"| OK["허용"]
+    P -->|"파일 고치기, 커밋, 푸시"| NO["거부"]
+    C -->|답| S
+```
+
+| 장치 | 파일 | 하는 일 |
+| --- | --- | --- |
+| 튜터 규칙 | `CLAUDE.md`, 말투 `tutor` | 정답 대신 힌트를 주고, 배운 범위 안에서 짧게 설명 |
+| 요청 거르기 | `prompt_gate.sh` | "만들어줘", "고쳐 주세요", "전부 해 줘" 같은 요청에는 세 줄 양식을, "커밋 메시지 써 줘"에는 `/commit-help`를 안내 |
+| 권한 | `settings.json`, `bash_guard.sh` | 단계에 따라 파일 수정을 막고, 커밋과 푸시는 모든 단계에서 막음 |
+
+### 질문을 보내면
+
+```mermaid
+flowchart TD
+    A["질문 보내기"] --> F{"집중 모드인가요?"}
+    F -->|예| X1["남은 시간 안내"]
+    F -->|아니요| CM{"커밋 메시지를<br/>써 달라는 요청인가요?"}
+    CM -->|예| X3["/commit-help 안내"]
+    CM -->|아니요| L3{"Level3인가요?"}
+    L3 -->|예| OK["Claude가 답함"]
+    L3 -->|아니요| SL{"/hint 같은<br/>학습 명령인가요?"}
+    SL -->|예| OK
+    SL -->|아니요| TRY{"직접 해 본 내용이나<br/>코드가 있나요?"}
+    TRY -->|예| OK
+    TRY -->|아니요| ASK{"대신 만들어 달라는<br/>요청인가요?"}
+    ASK -->|예| X2["세 줄 양식 안내"]
+    ASK -->|아니요| OK
+```
+
+### 학습 명령이 남기는 기록
+
+| 기록 | 남기는 명령 | 파일 |
+| --- | --- | --- |
+| 오답노트 | `/quiz`에서 틀렸거나 모르겠다고 한 문제 | `~/.claude/tutor/memory/wrong.md` |
+| 복습 노트 | `/wrapup` | `~/.claude/tutor/memory/recap/날짜.md` |
+| 학습 기록 | 모든 학습 명령과 단계 바꾸기, 한 줄씩 | `~/.claude/tutor/memory/log.tsv` |
+
+- `/hint`는 오늘 받은 힌트 번호를, `/review`는 지난번에 나온 고칠 점을, `/wrapup`은 오늘 기록과 오답노트를 읽습니다.
+- 비밀번호나 토큰처럼 보이는 글자는 `[가림]`으로 바꿔 적습니다.
+- Claude는 기록 파일을 직접 고칠 수 없고, 키트 명령으로만 기록합니다.
+- 기록 폴더는 Git에 올라가지 않습니다. 다시 설치할 때 남겨 둔 `~/claude-tutor-notes-날짜/`를 가져올지 묻습니다.
+
+## 자주 묻는 것
+
+| 질문 | 답 |
+| --- | --- |
+| 학습자 PC에서 실행해도 되나요? | 됩니다. 다만 강사와 매니저용으로 만든 도구입니다. 학습자에게는 [README의 설치](../README.md#설치)를 안내합니다 |
+| 원래 쓰던 다른 스킬이나 설정은 어떻게 되나요? | 키트가 쓰는 파일만 백업하고 되돌립니다. 다른 스킬과 설정 파일은 건드리지 않습니다 |
+| 네트워크가 막혀 내려받기에 실패합니다 | 키트 압축 파일을 따로 받아 풀고, 그 폴더에서 `bash instructor/selftest.sh`를 실행합니다. 이때는 내려받지 않고 그 폴더의 키트를 씁니다 |
+| 사용량을 쓰지 않고 시험하고 싶습니다 | `--no-live`(PowerShell은 `-NoLive`)를 붙입니다. 실제 Claude 확인만 빠집니다 |
+| 같은 내용을 CI에서도 돌리나요? | GitHub Actions가 맥, Linux, Windows에서 `--yes --no-live`로 매번 실행합니다 |
+
+시험 기준과 각 시험의 범위는 [docs/TESTING.md](../docs/TESTING.md)에, 키트 관리와 릴리스는 [docs/MAINTAINING.md](../docs/MAINTAINING.md)에 있습니다.
