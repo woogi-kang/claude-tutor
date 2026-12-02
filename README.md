@@ -113,6 +113,21 @@ claude-tutor update
     └── backup/          설치 전 원래 파일
 ```
 
+### 폴더 하나에서만 시험하기
+
+전역 `~/.claude`를 건드리지 않고 연습 폴더 하나에만 설치해요. 강사가 미리 써 볼 때 좋아요. 받은 키트 폴더에서 입력해요.
+
+```bash
+bash install.sh --project ~/tutor-test
+```
+
+- 키트 파일은 `~/tutor-test/.claude/` 안에만 생겨요. 셸 설정(PATH)도 고치지 않아요.
+- 그 폴더에서 `claude`를 처음 실행하면 폴더를 믿을지 묻는 창이 떠요. 믿는다고 골라야 hook과 상태줄이 켜져요.
+- 전역 `~/.claude/CLAUDE.md`와 전역 설정도 같이 읽혀요. 튜터 규칙과 섞일 수 있어요.
+- 키트 명령은 `bash ~/tutor-test/.claude/tutor/bin/claude-tutor status`처럼 경로를 적어 입력해요.
+- 지울 때는 `bash ~/tutor-test/.claude/tutor/uninstall.sh`를 입력해요. 폴더 안 원래 파일은 되돌리고 전역 설치는 그대로 둬요.
+- 폴더 경로에 띄어쓰기가 있으면 설치하지 않아요.
+
 스크립트 내용을 먼저 확인하고 싶다면 내려받아 읽어 본 뒤 실행해요.
 
 ```bash

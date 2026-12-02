@@ -25,8 +25,8 @@ if [ -d "$BK" ]; then
 fi
 rm -f "$CLAUDE_HOME/ABSENT" "$CLAUDE_HOME/.keep"
 
-# PATH 줄 지우기
-for rc in "$HOME/.zshrc" "$HOME/.bashrc"; do
+# PATH 줄 지우기 (폴더 설치는 넣은 적이 없으니 건드리지 않아요)
+[ -f "$TUTOR_DIR/project" ] || for rc in "$HOME/.zshrc" "$HOME/.bashrc"; do
   [ -f "$rc" ] || continue
   awk '/# claude-tutor begin/{skip=1} !skip{print} /# claude-tutor end/{skip=0}' "$rc" > "$rc.tmp" && mv "$rc.tmp" "$rc"
 done
@@ -39,9 +39,16 @@ if [ -f "$TUTOR_DIR/created_files" ]; then
   done < "$TUTOR_DIR/created_files"
 fi
 
+PROJ="$(cat "$TUTOR_DIR/project" 2>/dev/null)"
 if [ "$KEEP" -eq 1 ]; then
   find "$TUTOR_DIR" -mindepth 1 -maxdepth 1 ! -name backup -exec rm -rf {} +
 else
   rm -rf "$TUTOR_DIR"
 fi
-echo "claude-tutor 를 지웠어요. 새 터미널부터는 claude-tutor 명령이 없어요."
+if [ -n "$PROJ" ]; then
+  # 키트가 만든 빈 폴더만 지워요. 다른 파일이 있으면 그대로 둬요.
+  rmdir "$CLAUDE_HOME/skills" "$CLAUDE_HOME/output-styles" "$CLAUDE_HOME" 2>/dev/null
+  echo "claude-tutor 를 $PROJ 에서 지웠어요."
+else
+  echo "claude-tutor 를 지웠어요. 새 터미널부터는 claude-tutor 명령이 없어요."
+fi

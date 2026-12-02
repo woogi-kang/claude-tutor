@@ -128,6 +128,31 @@ t "제거 뒤 tutor 폴더 없음" no test -d "$HOME/.claude/tutor"
 t "제거 뒤 skills 없음" no test -d "$HOME/.claude/skills/hint"
 t "제거 뒤 PATH 줄 없음" no grep -q 'claude-tutor begin' "$HOME/.bashrc"
 
+# 폴더 설치(--project): 전역 ~/.claude 와 셸 설정은 그대로, 폴더 안에서만 동작
+bash "$W/src/install.sh" --yes >/dev/null 2>&1
+cp "$HOME/.claude/settings.json" "$W/global-settings.json"; cp "$HOME/.bashrc" "$W/global-bashrc"
+PJ="$W/proj-scope"; mkdir -p "$PJ/.claude"; echo '{"mine":1}' > "$PJ/.claude/settings.json"; echo keep > "$PJ/a.txt"
+bash "$W/src/install.sh" --yes --project "$PJ" >/dev/null 2>&1
+PT="$PJ/.claude/tutor"
+t "폴더: settings 가 폴더 level-1" cmp -s "$PJ/.claude/settings.json" "$PT/levels/level-1.json"
+t "폴더: hook 경로가 폴더를 가리킴" grep -q "$PT/hooks/prompt_gate.sh" "$PJ/.claude/settings.json"
+t "폴더: settings 에 ~/.claude 경로 없음" no grep -q -E '(HOME|~)/\.claude' "$PJ/.claude/settings.json"
+t "폴더: CLAUDE.md 가 폴더 learned.md 를 불러옴" grep -q "@$PT/learned.md" "$PJ/.claude/CLAUDE.md"
+t "폴더: 전역 settings 그대로" cmp -s "$HOME/.claude/settings.json" "$W/global-settings.json"
+t "폴더: 셸 설정 그대로" cmp -s "$HOME/.bashrc" "$W/global-bashrc"
+t "폴더: check 통과" bash "$PT/bin/claude-tutor" check
+t "폴더: hook 이 폴더 단계를 읽음" eq "$(printf '{"prompt":"로그인 화면 만들어줘"}' | bash "$PT/hooks/prompt_gate.sh" >/dev/null 2>&1; echo $?)" 2
+bash "$PT/bin/claude-tutor" level 2 --code TEST2 >/dev/null
+t "폴더: 단계 바꾸기는 폴더만" eq "$(cat $PT/level):$(cat $HOME/.claude/tutor/level)" 2:1
+t "폴더: 띄어 쓴 경로는 거부" no bash "$W/src/install.sh" --yes --project "$W/a b"
+bash "$PT/uninstall.sh" --yes >/dev/null 2>&1
+t "폴더 제거: 원래 settings 복원" grep -q '"mine":1' "$PJ/.claude/settings.json"
+t "폴더 제거: tutor 폴더 없음" no test -d "$PT"
+t "폴더 제거: 다른 파일은 그대로" eq "$(cat $PJ/a.txt)" keep
+t "폴더 제거: 전역 PATH 줄 남음" grep -q 'claude-tutor begin' "$HOME/.bashrc"
+t "폴더 제거: 전역 설치 그대로" cmp -s "$HOME/.claude/settings.json" "$W/global-settings.json"
+bash "$CT" uninstall --yes >/dev/null 2>&1
+
 # 설정 파일 문법
 for f in "$ROOT"/kit/levels/*.json "$ROOT"/progress.json "$ROOT"/not_yet.json; do
   t "JSON 문법 $(basename $f)" python3 -c "import json,sys;json.load(open('$f'))"

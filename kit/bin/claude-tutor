@@ -89,11 +89,12 @@ cmd_focus() {
 }
 
 cmd_update() {
-  local inst="$TUTOR_DIR/install.sh"
+  local inst="$TUTOR_DIR/install.sh" proj=""
+  [ -f "$TUTOR_DIR/project" ] && proj="$(cat "$TUTOR_DIR/project")"
   if [ -n "${CLAUDE_TUTOR_SRC:-}" ] && [ -f "$CLAUDE_TUTOR_SRC/install.sh" ]; then
-    bash "$CLAUDE_TUTOR_SRC/install.sh" --update --yes
+    bash "$CLAUDE_TUTOR_SRC/install.sh" --update --yes ${proj:+--project "$proj"}
   elif command -v curl >/dev/null 2>&1; then
-    curl -fsSL "https://github.com/$REPO/releases/latest/download/install.sh" | bash -s -- --update --yes
+    curl -fsSL "https://github.com/$REPO/releases/latest/download/install.sh" | bash -s -- --update --yes ${proj:+--project "$proj"}
   else
     echo "curl 이 없어요. 릴리스 페이지에서 install.sh 를 내려받아 bash install.sh --update 를 입력해 주세요."; return 1
   fi
