@@ -5,6 +5,7 @@ CLAUDE_HOME="${CLAUDE_HOME:-$HOME/.claude}"
 REPO="${CLAUDE_TUTOR_REPO:-woogi-kang/claude-tutor}"
 
 sha() { if command -v sha256sum >/dev/null 2>&1; then sha256sum | cut -d' ' -f1; else shasum -a 256 | cut -d' ' -f1; fi; }
+lvname() { case "$1" in 1) echo "견습생";; 2) echo "주니어";; 3) echo "개발자";; *) echo "";; esac; }
 cur_level() { cat "$TUTOR_DIR/level" 2>/dev/null || echo 1; }
 cur_ver() { cat "$TUTOR_DIR/VERSION" 2>/dev/null || echo "?"; }
 confirm_code() {
@@ -22,7 +23,7 @@ apply_level() {
 }
 
 cmd_status() {
-  echo "claude-tutor $(cur_ver) · Level$(cur_level) · 확인 코드 $(confirm_code)"
+  echo "claude-tutor $(cur_ver) · Level$(cur_level) $(lvname "$(cur_level)") · 확인 코드 $(confirm_code)"
   local u; u="$(cat "$TUTOR_DIR/focus_until" 2>/dev/null)"
   if [ -n "$u" ] && [ "$(date +%s)" -lt "$u" ] 2>/dev/null; then
     echo "집중 모드: $(( (u - $(date +%s) + 59) / 60 ))분 남았어요"
@@ -33,7 +34,7 @@ cmd_check() {
   local L v latest ok=1 tmp
   L="$(cur_level)"; v="$(cur_ver)"; latest="$(cat "$TUTOR_DIR/LATEST" 2>/dev/null)"
   if [ -n "$latest" ] && [ "$latest" != "$v" ]; then echo "키트 버전   $v (최신 $latest, claude-tutor update 를 입력해 주세요)"; else echo "키트 버전   $v"; fi
-  echo "현재 단계   Level$L"
+  echo "현재 단계   Level$L $(lvname "$L")"
   if cmp -s "$CLAUDE_HOME/settings.json" "$TUTOR_DIR/levels/level-$L.json"; then
     echo "settings    키트 원본과 같아요"
   else
@@ -60,13 +61,14 @@ hash_code() { printf 'level-%s:%s' "$1" "$2" | sha; }
 cmd_level() {
   local n="${1:-}" code=""
   if [ -z "$n" ]; then
-    echo "현재 단계: Level$(cur_level)"
-    echo "올리기: claude-tutor level 2 --code 코드   (코드는 수업에서 알려 줘요)"
+    echo "현재 단계: Level$(cur_level) $(lvname "$(cur_level)")"
+    echo "올리기: claude-tutor level 2 --code 코드   (Claude 안에서는 /level 2 코드, 코드는 수업에서 알려 줘요)"
     echo "내리기: claude-tutor level 1"
     return 0
   fi
   shift
-  while [ $# -gt 0 ]; do case "$1" in --code) code="${2:-}"; shift 2;; *) shift;; esac; done
+  # /level 2 코드 처럼 --code 없이 적어도 받아요.
+  while [ $# -gt 0 ]; do case "$1" in --code) code="${2:-}"; shift 2;; *) [ -z "$code" ] && code="$1"; shift;; esac; done
   case "$n" in 1|2|3) ;; *) echo "단계는 1, 2, 3 중 하나예요."; return 1;; esac
   local cur; cur="$(cur_level)"
   if [ "$n" -gt "$cur" ]; then
@@ -75,7 +77,7 @@ cmd_level() {
     if [ -n "$want" ] && [ "$(hash_code "$n" "$code")" != "$want" ]; then echo "코드가 맞지 않아요. 수업에서 알려 준 코드를 다시 확인해 주세요."; return 1; fi
   fi
   apply_level "$n" || { echo "설정을 바꾸지 못했어요."; return 1; }
-  echo "Level$n 단계로 바꿨어요. 열려 있는 Claude는 /exit 로 종료하고 다시 실행해 주세요."
+  echo "Level$n $(lvname "$n") 단계로 바꿨어요. 열려 있는 Claude는 /exit 로 종료하고 다시 실행해 주세요."
 }
 
 cmd_focus() {
@@ -89,11 +91,12 @@ cmd_focus() {
 }
 
 cmd_update() {
-  local inst="$TUTOR_DIR/install.sh"
+  local inst="$TUTOR_DIR/install.sh" proj=""
+  [ -f "$TUTOR_DIR/project" ] && proj="$(cat "$TUTOR_DIR/project")"
   if [ -n "${CLAUDE_TUTOR_SRC:-}" ] && [ -f "$CLAUDE_TUTOR_SRC/install.sh" ]; then
-    bash "$CLAUDE_TUTOR_SRC/install.sh" --update --yes
+    bash "$CLAUDE_TUTOR_SRC/install.sh" --update --yes ${proj:+--project "$proj"}
   elif command -v curl >/dev/null 2>&1; then
-    curl -fsSL "https://github.com/$REPO/releases/latest/download/install.sh" | bash -s -- --update --yes
+    curl -fsSL "https://github.com/$REPO/releases/latest/download/install.sh" | bash -s -- --update --yes ${proj:+--project "$proj"}
   else
     echo "curl 이 없어요. 릴리스 페이지에서 install.sh 를 내려받아 bash install.sh --update 를 입력해 주세요."; return 1
   fi
@@ -116,7 +119,10 @@ EOF
 case "${1:-help}" in
   status) cmd_status;;
   check) cmd_check;;
-  level) shift; cmd_level "$@";;
+  level) shift
+    # /level 스킬은 --skill 을 붙여 불러요. 코드가 틀려도 실패로 끝내지 않아야 Claude가 안내를 이어 가요.
+    if [ "${1:-}" = "--skill" ]; then shift; cmd_level "$@"; exit 0; fi
+    cmd_level "$@";;
   focus) shift; cmd_focus "$@";;
   update) cmd_update;;
   uninstall) shift; cmd_uninstall "$@";;

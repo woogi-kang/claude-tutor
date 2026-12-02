@@ -42,6 +42,7 @@
       }
     ]
   },
+  "promptSuggestionEnabled": true,
   "permissions": {
     "defaultMode": "acceptEdits",
     "disableBypassPermissionsMode": "disable",

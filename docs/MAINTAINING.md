@@ -23,7 +23,7 @@
 | 올리기 코드 바꾸기 | `bash tools/set_gate.sh 2 코드`. 레포에는 해시만 남아요. 코드는 레포 밖에 적어 둬요(`GATE_CODES.txt`는 `.gitignore`에 있어요) |
 | 진도 맞추기 | 저절로 돼요(아래 "진도와 릴리스 자동화"). 손으로 맞출 때는 Actions > sync > Run workflow에 챕터 번호를 적어요 |
 | 막는 단어 다듬기 | `kit/hooks/prompt_gate.sh`의 `PAT`, `EN`을 고치고 `tools/test_kit.sh`에 문장을 더해요 |
-| 시험 | `bash tools/test_kit.sh`(설치와 hook, `--live`를 붙이면 `claude -p`로 실제 차단까지), `bash tools/probe_hooks.sh`(우회 시도, 입력은 `tools/probe_cases.txt`), `bash tools/test_flow.sh`(릴리스 압축으로 설치, 업데이트, 제거까지). 릴리스 전에 셋 다 통과해야 해요 |
+| 시험 | `bash tools/test_kit.sh`(설치와 hook, `--live`를 붙이면 `claude -p`로 실제 차단까지), `bash tools/probe_hooks.sh`(우회 시도, 입력은 `tools/probe_cases.txt`), `bash tools/test_flow.sh`(릴리스 압축으로 설치, 업데이트, 제거까지), `bash tools/test_platform.sh`(띄어 쓴 한글 HOME, settings 명령 그대로 실행, 상태줄 기준 파일). 맥, 윈도우, 리눅스에서 도는 `test.yml`이 모두 통과해야 해요. 기준은 [TESTING.md](TESTING.md) |
 
 ## 진도와 릴리스 자동화
 
@@ -55,3 +55,22 @@
 | 태도 | `CLAUDE.md`, 출력 스타일, 학습 명령 | 모델이 따르는 규칙이에요 |
 
 수강생이 설정을 직접 지우거나 웹 채팅을 쓰는 건 못 막아요. `claude-tutor check`가 settings 변경을 알려 주고, 평가(코드 설명 3줄, AI 없는 미니 실습, 커밋 기록)로 보완해요.
+
+## install.ps1 고치기
+
+`install.ps1`은 직접 고치지 않아요. `tools/install.ps1.src`를 고친 뒤 `python3 tools/build_ps1.py`를 입력해요. 한글 문장은 `K"..."`로 적으면 Base64로 바뀌어 ASCII 전용 파일이 돼요. Windows PowerShell 5.1이 BOM 없는 파일을 CP949로 읽어 한글이 깨지는 것을 막으려는 거예요.
+
+## 셸 스크립트 주의
+
+- 맥 기본 bash는 3.2예요. `$변수` 바로 뒤에 한글이나 `│` 같은 글자를 붙이면 변수 이름으로 읽혀 글자가 깨져요. 늘 `${변수}`로 감싸요. `tools/test_kit.sh`가 이 모양을 찾아내요.
+- sed는 맥(BSD)과 리눅스(GNU)에서 모두 도는 `-E` 문법만 써요. `\|`는 맥에서 안 돼요.
+
+## 상태줄
+
+- Claude Code가 넘기는 JSON에서 `context_window.used_percentage`와 `rate_limits.five_hour`, `rate_limits.seven_day`의 `used_percentage`를 읽어요. `context_window` 안에 `current_usage { }`가 한 겹 더 있어요.
+- 요금제에 따라 `five_hour`나 `rate_limits` 전체가 빠져요. 빠진 칸은 그리지 않아요.
+- 사용 한도는 `100 - used_percentage`로 남은 만큼 보여요.
+
+## 입력 칸 추천
+
+`promptSuggestionEnabled`를 Level1~2는 `false`, Level3은 `true`로 둬요. `tools/gen_levels.py`에서 정해요.

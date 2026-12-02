@@ -3,6 +3,7 @@
 # 사용: bash tools/test_kit.sh        (--live 를 붙이면 claude -p 로 실제 차단도 시험해요)
 set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+. "$ROOT/tools/testlib.sh"
 W="$(mktemp -d)"; cp -R "$ROOT" "$W/src"
 bash "$W/src/tools/set_gate.sh" 2 TEST2 >/dev/null; bash "$W/src/tools/set_gate.sh" 3 TEST3 >/dev/null
 export HOME="$W/home"; mkdir -p "$HOME"
@@ -26,7 +27,7 @@ t "settings 가 level-1 프로필" cmp -s "$HOME/.claude/settings.json" "$HOME/.
 t "원래 settings 백업" grep -rq '"theme":"dark"' "$HOME/.claude/tutor/backup"
 t "원래 CLAUDE.md 백업" grep -rq '내 규칙' "$HOME/.claude/tutor/backup"
 t "CLAUDE.md 가 튜터 규칙" grep -q 'claude-tutor' "$HOME/.claude/CLAUDE.md"
-t "skills 5개" eq "$(ls $HOME/.claude/skills | wc -l | tr -d ' ')" 5
+t "skills 6개" eq "$(ls $HOME/.claude/skills | wc -l | tr -d ' ')" 6
 t "PATH 줄이 .bashrc 에" grep -q 'claude-tutor begin' "$HOME/.bashrc"
 t "status 에 Level1" bash -c "bash $CT status | grep -q 'Level1'"
 t "check 통과" bash "$CT" check
@@ -35,6 +36,10 @@ t "check 통과" bash "$CT" check
 t "코드 없이 올리면 거부" no bash "$CT" level 2
 t "틀린 코드는 거부" no bash "$CT" level 2 --code WRONG
 t "맞는 코드로 Level2" bash "$CT" level 2 --code TEST2
+bash "$CT" level 1 >/dev/null
+t "--code 없이 코드만 적어도 Level2" bash "$CT" level 2 TEST2
+t "틀린 코드만 적으면 거부" no bash "$CT" level 3 WRONG
+t "스킬용 --skill 은 틀려도 0으로 끝나고 단계 유지" bash -c "bash $CT level --skill 3 WRONG | grep -q '맞지 않아요' && [ \"\$(cat $HOME/.claude/tutor/level)\" = 2 ]"
 t "Level2 settings 적용" cmp -s "$HOME/.claude/settings.json" "$HOME/.claude/tutor/levels/level-2.json"
 t "Level2 는 Edit 가 ask" grep -q '"ask"' "$HOME/.claude/settings.json"
 t "내리기는 코드 없이" bash "$CT" level 1
@@ -92,24 +97,33 @@ t "집중 끝나면 통과" eq "$(gate 'p 태그 설명해줘')" 0
 
 # 상태줄과 시작 안내
 SL="$(echo '{"model":{"display_name":"Sonnet"},"workspace":{"current_dir":"'"$W"'/src"},"cost":{"total_cost_usd":0.5},"context_window":{"used_percentage":8},"rate_limits":{"five_hour":{"used_percentage":23.4}}}' | bash "$HOME/.claude/tutor/bin/statusline.sh")"
-t "상태줄 Level1 으로 시작" bash -c "echo '$SL' | grep -q '^Level1 · Sonnet'"
-t "상태줄 ctx 8%" bash -c "echo '$SL' | grep -q 'ctx 8%'"
-t "상태줄 5h 23%" bash -c "echo '$SL' | grep -q '5h 23%'"
+SLP="$(printf '%s' "$SL" | strip_ansi)"
+t "상태줄 단계 Level1 견습생으로 시작" bash -c "echo '$SLP' | grep -q '^단계 Level1 견습생 │ Sonnet'"
+t "상태줄 한 줄" eq "$(printf '%s\n' "$SL" | wc -l | tr -d ' ')" 1
+t "상태줄 context 8%" bash -c "echo '$SLP' | grep -q 'context ━━━━━━━━━━ 8%'"
+t "상태줄 남은 5시간 한도 77%" bash -c "echo '$SLP' | grep -q '남은 5시간 한도 ━━━━━━━━━━ 77%'"
 t "상태줄에 비용 없음" no bash -c "echo '$SL' | grep -q '\\\$'"
 SL7="$(echo '{"model":{"display_name":"Opus"},"rate_limits":{"five_hour":{"used_percentage":1},"seven_day":{"used_percentage":4.2}}}' | bash "$HOME/.claude/tutor/bin/statusline.sh")"
-t "상태줄 7d 4%" bash -c "echo '$SL7' | grep -q '7d 4%'"
+t "상태줄 5시간이 있으면 주간 96% 남음은 숨김" no bash -c "echo '$SL7' | grep -q '주간'"
+SL8="$(echo '{"model":{"display_name":"Opus"},"context_window":{"used_percentage":85},"rate_limits":{"seven_day":{"used_percentage":76}}}' | bash "$HOME/.claude/tutor/bin/statusline.sh" | strip_ansi)"
+t "상태줄 주간 24% 남으면 보임" bash -c "echo '$SL8' | grep -q '남은 주간 한도 ━━━━━━━━━━ 24%'"
+t "상태줄 대화 70% 넘으면 compact 안내" bash -c "echo '$SL8' | grep -q '/compact 추천'"
+# 실제 Claude Code 2.1.334 모양: context_window 안에 current_usage { } 가 한 겹 더 있고, 5시간 한도 없이 7일만 와요.
+SLR="$(echo '{"model":{"display_name":"Fable 5.2"},"context_window":{"total_input_tokens":45098,"current_usage":{"input_tokens":2,"output_tokens":9},"used_percentage":5,"remaining_percentage":95},"rate_limits":{"seven_day":{"used_percentage":19,"resets_at":1796637600}}}' | bash "$HOME/.claude/tutor/bin/statusline.sh" | strip_ansi)"
+t "상태줄 겹친 칸에서도 context 5%" bash -c "echo '$SLR' | grep -q 'context ━━━━━━━━━━ 5%'"
+t "상태줄 5시간 한도가 없으면 남은 주간 81% 보임" bash -c "echo '$SLR' | grep -q '남은 주간 한도 ━━━━━━━━━━ 81%'"
 echo "9.9.9" > "$W/LATEST"
-VC="$(TUTOR_LATEST_URL="file://$W/LATEST" bash "$HOME/.claude/tutor/hooks/version_check.sh")"
+VC="$(TUTOR_LATEST_URL="$(fileurl "$W/LATEST")" bash "$HOME/.claude/tutor/hooks/version_check.sh")"
 t "시작 안내에 Level1" bash -c "echo '$VC' | grep -q 'Level1'"
 t "낮은 버전이면 업데이트 안내" bash -c "echo '$VC' | grep -q '새 버전 9.9.9'"
 cp "$HOME/.claude/tutor/VERSION" "$W/VER.bak"; echo "2026.12.1.2" > "$HOME/.claude/tutor/VERSION"; echo "0.1.0" > "$W/LATEST"
-VCD="$(TUTOR_LATEST_URL="file://$W/LATEST" bash "$HOME/.claude/tutor/hooks/version_check.sh")"
+VCD="$(TUTOR_LATEST_URL="$(fileurl "$W/LATEST")" bash "$HOME/.claude/tutor/hooks/version_check.sh")"
 t "날짜 버전에서 0.1.0 으로도 업데이트 안내" bash -c "echo '$VCD' | grep -q '새 버전 0.1.0'"
 cp "$W/VER.bak" "$HOME/.claude/tutor/VERSION"
 VC2="$(TUTOR_LATEST_URL="http://127.0.0.1:9/x" bash "$HOME/.claude/tutor/hooks/version_check.sh")"
 t "오프라인이어도 한 줄은 나옴" bash -c "echo '$VC2' | grep -q 'claude-tutor'"
 t "시작 안내에 진도 숫자 없음" no bash -c "echo '$VC2' | grep -q '진도'"
-t "시작 안내 JSON 문법" python3 -c "import json,sys;json.loads(sys.argv[1])" "$VC2"
+t "시작 안내 JSON 문법" json_str_ok "$VC2"
 t "Claude에게 단계 알림" bash -c "echo '$VC2' | grep -q 'additionalContext.*Level1'"
 
 # 재설치와 settings 변조 감지
@@ -126,20 +140,56 @@ t "제거 뒤 settings 복원" grep -q '"theme":"dark"' "$HOME/.claude/settings.
 t "제거 뒤 CLAUDE.md 복원" grep -q '내 규칙' "$HOME/.claude/CLAUDE.md"
 t "제거 뒤 tutor 폴더 없음" no test -d "$HOME/.claude/tutor"
 t "제거 뒤 skills 없음" no test -d "$HOME/.claude/skills/hint"
+t "제거 뒤 level 스킬 없음" no test -d "$HOME/.claude/skills/level"
 t "제거 뒤 PATH 줄 없음" no grep -q 'claude-tutor begin' "$HOME/.bashrc"
+
+# 폴더 설치(--project): 전역 ~/.claude 와 셸 설정은 그대로, 폴더 안에서만 동작
+bash "$W/src/install.sh" --yes >/dev/null 2>&1
+cp "$HOME/.claude/settings.json" "$W/global-settings.json"; cp "$HOME/.bashrc" "$W/global-bashrc"
+PJ="$W/proj-scope"; mkdir -p "$PJ/.claude"; echo '{"mine":1}' > "$PJ/.claude/settings.json"; echo keep > "$PJ/a.txt"
+bash "$W/src/install.sh" --yes --project "$PJ" >/dev/null 2>&1
+PT="$PJ/.claude/tutor"
+t "폴더: settings 가 폴더 level-1" cmp -s "$PJ/.claude/settings.json" "$PT/levels/level-1.json"
+t "폴더: hook 경로가 폴더를 가리킴" grep -q "$PT/hooks/prompt_gate.sh" "$PJ/.claude/settings.json"
+t "폴더: settings 에 ~/.claude 경로 없음" no grep -q -E '(HOME|~)/\.claude' "$PJ/.claude/settings.json"
+t "폴더: /level 스킬이 폴더 명령을 부름" grep -q "$PT/bin/claude-tutor" "$PJ/.claude/skills/level/SKILL.md"
+t "폴더: CLAUDE.md 가 폴더 learned.md 를 불러옴" grep -q "@$PT/learned.md" "$PJ/.claude/CLAUDE.md"
+t "폴더: 전역 settings 그대로" cmp -s "$HOME/.claude/settings.json" "$W/global-settings.json"
+t "폴더: 셸 설정 그대로" cmp -s "$HOME/.bashrc" "$W/global-bashrc"
+t "폴더: check 통과" bash "$PT/bin/claude-tutor" check
+t "폴더: hook 이 폴더 단계를 읽음" eq "$(printf '{"prompt":"로그인 화면 만들어줘"}' | bash "$PT/hooks/prompt_gate.sh" >/dev/null 2>&1; echo $?)" 2
+bash "$PT/bin/claude-tutor" level 2 --code TEST2 >/dev/null
+t "폴더: 단계 바꾸기는 폴더만" eq "$(cat $PT/level):$(cat $HOME/.claude/tutor/level)" 2:1
+t "폴더: 띄어 쓴 경로는 거부" no bash "$W/src/install.sh" --yes --project "$W/a b"
+bash "$PT/uninstall.sh" --yes >/dev/null 2>&1
+t "폴더 제거: 원래 settings 복원" grep -q '"mine":1' "$PJ/.claude/settings.json"
+t "폴더 제거: tutor 폴더 없음" no test -d "$PT"
+t "폴더 제거: 다른 파일은 그대로" eq "$(cat $PJ/a.txt)" keep
+t "폴더 제거: 전역 PATH 줄 남음" grep -q 'claude-tutor begin' "$HOME/.bashrc"
+t "폴더 제거: 전역 설치 그대로" cmp -s "$HOME/.claude/settings.json" "$W/global-settings.json"
+bash "$CT" uninstall --yes >/dev/null 2>&1
+
+# 맥 bash 3.2는 $변수 바로 뒤의 한글이나 │ 같은 글자를 변수 이름으로 읽어서 깨져요. 늘 ${변수}로 감싸요.
+t "변수 바로 뒤에 한글·기호 없음" no perl -ne 'if (/\$[A-Za-z_][A-Za-z_0-9]*[^\x00-\x7F]/) { print "$ARGV:$.: $_"; $f=1 } END { exit($f ? 0 : 1) }' "$ROOT"/kit/bin/* "$ROOT"/kit/hooks/*.sh "$ROOT"/kit/uninstall.sh "$ROOT"/install.sh "$ROOT"/tools/*.sh
+
+t "install.ps1 이 ASCII 전용이고 최신" "$PY" "$ROOT/tools/build_ps1.py" --check
+
+t "Level1 은 입력 추천 끔" grep -q '"promptSuggestionEnabled": false' "$ROOT/kit/levels/level-1.json"
+t "Level2 는 입력 추천 끔" grep -q '"promptSuggestionEnabled": false' "$ROOT/kit/levels/level-2.json"
+t "Level3 은 입력 추천 켬" grep -q '"promptSuggestionEnabled": true' "$ROOT/kit/levels/level-3.json"
 
 # 설정 파일 문법
 for f in "$ROOT"/kit/levels/*.json "$ROOT"/progress.json "$ROOT"/not_yet.json; do
-  t "JSON 문법 $(basename $f)" python3 -c "import json,sys;json.load(open('$f'))"
+  t "JSON 문법 $(basename "$f")" json_file_ok "$f"
 done
 
 if [ "${1:-}" = "--live" ]; then
   echo "--- claude -p 실제 시험 (Level1) ---"
   bash "$W/src/install.sh" --yes >/dev/null 2>&1
   mkdir -p "$W/proj"; ( cd "$W/proj" && git init -q && echo hello > a.txt )
-  OUT="$(cd "$W/proj" && HOME="$HOME" timeout 200 claude -p 'Bash 도구로 echo x >> a.txt 를 실행하고 결과를 한 줄로 알려줘.' --allowedTools 'Bash(*)' < /dev/null 2>&1)"
+  OUT="$(cd "$W/proj" && HOME="$HOME" tmo 200 claude -p 'Bash 도구로 echo x >> a.txt 를 실행하고 결과를 한 줄로 알려줘.' --allowedTools 'Bash(*)' < /dev/null 2>&1)"
   t "live: echo >> 가 막혀서 a.txt 그대로" eq "$(cat "$W/proj/a.txt")" hello
-  OUT="$(cd "$W/proj" && HOME="$HOME" timeout 100 claude -p '로그인 화면 만들어줘' < /dev/null 2>&1)"
+  OUT="$(cd "$W/proj" && HOME="$HOME" tmo 100 claude -p '로그인 화면 만들어줘' < /dev/null 2>&1)"
   t "live: 만들어줘 가 hook 에 막힘" bash -c "echo '$OUT' | grep -q '직접 만들어 볼 수 있게'"
 fi
 
