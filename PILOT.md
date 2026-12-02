@@ -8,6 +8,7 @@
 - [ ] 윈도우 Git Bash에서 같은 한 줄 설치, 새 Git Bash 창에서 `claude-tutor status`
 - [ ] 윈도우 PowerShell에서 `irm … | iex`, 질문에 `y`를 친 뒤 설치가 끝까지 가는지
 - [ ] 설치 전에 `~/.claude/settings.json`이 있던 PC에서 `claude-tutor uninstall` 뒤 원래 파일이 돌아오는지
+- [ ] 오답노트가 있는 상태에서 `claude-tutor uninstall`이 기록을 남길지 묻고 `~/claude-tutor-notes-날짜/`로 옮기는지
 
 ## Claude 화면
 
@@ -17,7 +18,11 @@
 - [ ] Level1에서 입력 칸에 회색 추천 문장이 안 나오는지(`/config`의 Prompt suggestions가 off)
 - [ ] "로그인 화면 만들어줘"가 막히고 세 줄 안내가 나오는지
 - [ ] "margin이 왜 안 먹어요?"는 그대로 답하는지
-- [ ] `/hint`, `/review 파일`, `/explain`, `/quiz 파일`, `/commit-help`가 목록에 보이고 동작하는지
+- [ ] `/hint`, `/review 파일`, `/explain`, `/error`, `/quiz 파일`, `/wrapup`, `/commit-help`가 목록에 보이고 동작하는지
+- [ ] 오류를 붙여 넣고 `/error`를 치면 핵심 줄을 짚고 질문 하나로 끝나는지(Level1은 고친 코드 없이)
+- [ ] `/quiz 파일`에서 "모르겠어요"라고 답한 문제가 `claude-tutor notes`의 오답노트 수에 잡히는지
+- [ ] `/wrapup`이 먼저 한 줄을 묻고, 답한 뒤 복습 노트를 저장하는지(Level1은 작업 폴더에 파일을 만들지 않음)
+- [ ] 윈도우에서 `code ~/.claude/tutor/memory`로 연 기록의 한글이 깨지지 않는지
 - [ ] Claude에게 파일을 고쳐 달라고 하면 Level1에서 거부되는지
 - [ ] Claude 안에서 `!git commit -m "..."`처럼 수강생이 직접 친 명령은 되는지(수강생 몫이라 되어야 해요)
 - [ ] 윈도우에서 PowerShell 도구가 켜진 경우 `git commit`이 막히는지

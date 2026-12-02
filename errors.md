@@ -1,0 +1,472 @@
+# 오류와 챕터 (챕터 01~61, 2026-12-02 기준)
+
+한 줄에 하나: 챕터 번호, 챕터 이름, 오류 문구나 증상. 고치는 방법은 그 챕터 README 의 문제 해결 절에 있어요.
+
+- 챕터 01 터미널 기초: `No such file or directory`
+- 챕터 01 터미널 기초: `command not found`
+- 챕터 01 터미널 기초: `Is a directory`
+- 챕터 01 터미널 기초: 폴더가 두 개 생김
+- 챕터 02 Git 기본 흐름: `index.lock': File exists`
+- 챕터 02 Git 기본 흐름: `nothing added to commit`
+- 챕터 02 Git 기본 흐름: `remote origin already exists`
+- 챕터 02 Git 기본 흐름: `'origin' does not appear to be a git repository`
+- 챕터 02 Git 기본 흐름: `has no upstream branch`
+- 챕터 02 Git 기본 흐름: `! [rejected] ... (fetch first)`
+- 챕터 02 Git 기본 흐름: `fatal: Need to specify how to reconcile divergent branches.`
+- 챕터 03 Git 브랜치와 협업: `pathspec 'feature/nope' did not match`
+- 챕터 03 Git 브랜치와 협업: `invalid reference: feature/nope`
+- 챕터 03 Git 브랜치와 협업: `a branch named 'feature/login' already exists`
+- 챕터 03 Git 브랜치와 협업: `would be overwritten by checkout`
+- 챕터 03 Git 브랜치와 협업: `is not fully merged`
+- 챕터 04 Git diff로 확인하기: `git diff`에 아무것도 안 나와요
+- 챕터 04 Git diff로 확인하기: 새로 만든 파일이 `git diff`에 안 나와요
+- 챕터 04 Git diff로 확인하기: 화면 아래에 `:`나 `(END)`가 보이고 멈춰요
+- 챕터 04 Git diff로 확인하기: `.gitignore`에 적었는데 status에 계속 나와요
+- 챕터 05 VS Code Git Graph로 기록 보기: `No Git repositories were found`가 나와요
+- 챕터 05 VS Code Git Graph로 기록 보기: 상태 표시줄에 Git Graph가 안 보여요
+- 챕터 05 VS Code Git Graph로 기록 보기: 팀원이 올린 커밋이 안 보여요
+- 챕터 05 VS Code Git Graph로 기록 보기: 명령을 쳤는데 그림이 그대로예요
+- 챕터 06 팀 레포에서 같이 작업하고 충돌 풀기: `! [rejected] main -> main (fetch first)`
+- 챕터 06 팀 레포에서 같이 작업하고 충돌 풀기: `fatal: Need to specify how to reconcile divergent branches.`
+- 챕터 06 팀 레포에서 같이 작업하고 충돌 풀기: `CONFLICT (content): Merge conflict in 파일`
+- 챕터 06 팀 레포에서 같이 작업하고 충돌 풀기: `error: Pulling is not possible because you have unmerged files.`
+- 챕터 06 팀 레포에서 같이 작업하고 충돌 풀기: `error: Your local changes to the following files would be overwritten by merge`
+- 챕터 06 팀 레포에서 같이 작업하고 충돌 풀기: `Permission to kim/team-intro.git denied to lee` (403)
+- 챕터 06 팀 레포에서 같이 작업하고 충돌 풀기: pull 중에 vim이 열려요
+- 챕터 07 커밋 전 변경 취소하기와 잠깐 보관하기: `Please commit your changes or stash them before you merge.`
+- 챕터 07 커밋 전 변경 취소하기와 잠깐 보관하기: `Please commit your changes or stash them before you switch branches.`
+- 챕터 07 커밋 전 변경 취소하기와 잠깐 보관하기: `No local changes to save`
+- 챕터 07 커밋 전 변경 취소하기와 잠깐 보관하기: `stash list`에 여러 줄이 있어요
+- 챕터 07 커밋 전 변경 취소하기와 잠깐 보관하기: `CONFLICT ... The stash entry is kept in case you need it again.`
+- 챕터 07 커밋 전 변경 취소하기와 잠깐 보관하기: `error: pathspec '...' did not match any file(s) known to git`
+- 챕터 07 커밋 전 변경 취소하기와 잠깐 보관하기: `fatal: Need to specify how to reconcile divergent branches.`
+- 챕터 07 커밋 전 변경 취소하기와 잠깐 보관하기: restore로 버린 걸 되찾고 싶어요
+- 챕터 08 갈라진 기록 합치는 방법 비교하기: `fatal: Need to specify how to reconcile divergent branches.`
+- 챕터 08 갈라진 기록 합치는 방법 비교하기: `fatal: Not possible to fast-forward, aborting.`
+- 챕터 08 갈라진 기록 합치는 방법 비교하기: `error: the branch '...' is not fully merged.`
+- 챕터 08 갈라진 기록 합치는 방법 비교하기: `error: could not apply ...` 와 `CONFLICT`
+- 챕터 08 갈라진 기록 합치는 방법 비교하기: rebase 뒤 push가 `! [rejected] ... (non-fast-forward)`
+- 챕터 08 갈라진 기록 합치는 방법 비교하기: `interactive rebase in progress` 가 status에 보여요
+- 챕터 09 uv로 파이썬 시작하기: `bash: uv: command not found` (Mac은 `zsh: command not found: uv`)
+- 챕터 09 uv로 파이썬 시작하기: ``error: No `pyproject.toml` found in current directory or any parent directory``
+- 챕터 09 uv로 파이썬 시작하기: `ModuleNotFoundError: No module named 'fastapi'`
+- 챕터 09 uv로 파이썬 시작하기: `error: Project is already initialized in ...`
+- 챕터 09 uv로 파이썬 시작하기: 자료에 `pip install 패키지`가 나와요
+- 챕터 09 uv로 파이썬 시작하기: `.python-version` 숫자가 슬라이드와 달라요
+- 챕터 09 uv로 파이썬 시작하기: 노트북에서 ipykernel을 설치하라는 알림이 떠요
+- 챕터 09 uv로 파이썬 시작하기: 커널 목록에 `.venv`가 없어요
+- 챕터 09 uv로 파이썬 시작하기: 노트북 셀에서 `ModuleNotFoundError`
+- 챕터 09 uv로 파이썬 시작하기: `fatal: Need to specify how to reconcile divergent branches.`
+- 챕터 09 uv로 파이썬 시작하기: 팀원이 넣은 패키지를 불러오면 `ModuleNotFoundError`
+- 챕터 10 VS Code에서 Jupyter 노트북 쓰기: 글자를 쳤는데 셀이 생기거나 지워져요
+- 챕터 10 VS Code에서 Jupyter 노트북 쓰기: `A`, `B`, `M`을 눌러도 아무 일이 없어요
+- 챕터 10 VS Code에서 Jupyter 노트북 쓰기: `NameError: name 'x' is not defined`
+- 챕터 10 VS Code에서 Jupyter 노트북 쓰기: `SyntaxError: invalid syntax`
+- 챕터 10 VS Code에서 Jupyter 노트북 쓰기: 셀이 끝나지 않고 계속 돌아요
+- 챕터 10 VS Code에서 Jupyter 노트북 쓰기: Mac에서 `Cmd+Enter`로 실행이 안 돼요
+- 챕터 10 VS Code에서 Jupyter 노트북 쓰기: 대괄호 숫자가 뒤죽박죽이에요
+- 챕터 10 VS Code에서 Jupyter 노트북 쓰기: 셀에서 `ModuleNotFoundError`
+- 챕터 10 VS Code에서 Jupyter 노트북 쓰기: ipykernel을 설치하라는 알림이 떠요
+- 챕터 11 터미널에서 GitHub 다루기 (gh): `gh: command not found`
+- 챕터 11 터미널에서 GitHub 다루기 (gh): `You are not logged into any GitHub hosts`
+- 챕터 11 터미널에서 GitHub 다루기 (gh): `HTTP 403: Must have admin rights to Repository.` 와 `needs the "delete_repo" scope`
+- 챕터 11 터미널에서 GitHub 다루기 (gh): `failed to run git: fatal: not a git repository`
+- 챕터 11 터미널에서 GitHub 다루기 (gh): `? Where should we push the 'feature/…' branch?`
+- 챕터 11 터미널에서 GitHub 다루기 (gh): 브라우저가 저절로 안 열려요
+- 챕터 11 터미널에서 GitHub 다루기 (gh): `fatal: repository '…' not found`
+- 챕터 12 파이썬 기초 1 (변수, 타입, 연산): `NameError: name 'Age' is not defined`
+- 챕터 12 파이썬 기초 1 (변수, 타입, 연산): `NameError: name 'true' is not defined`
+- 챕터 12 파이썬 기초 1 (변수, 타입, 연산): `TypeError: can only concatenate str (not "int") to str`
+- 챕터 12 파이썬 기초 1 (변수, 타입, 연산): `ValueError: invalid literal for int() with base 10: '삼'`
+- 챕터 12 파이썬 기초 1 (변수, 타입, 연산): `ZeroDivisionError: division by zero`
+- 챕터 12 파이썬 기초 1 (변수, 타입, 연산): 비교했는데 값이 바뀌었어요
+- 챕터 12 파이썬 기초 1 (변수, 타입, 연산): `6 / 2`가 `3.0`으로 나와요
+- 챕터 12 파이썬 기초 1 (변수, 타입, 연산): 셀에 적은 값 중 하나만 보여요
+- 챕터 13 파이썬 기초 2 (문자열, 리스트, for): `IndexError: string index out of range`
+- 챕터 13 파이썬 기초 2 (문자열, 리스트, for): `TypeError: not enough arguments for format string`
+- 챕터 13 파이썬 기초 2 (문자열, 리스트, for): `ValueError: unsupported format character ','`
+- 챕터 13 파이썬 기초 2 (문자열, 리스트, for): `ValueError: list.remove(x): x not in list`
+- 챕터 13 파이썬 기초 2 (문자열, 리스트, for): `IndexError: list index out of range`
+- 챕터 13 파이썬 기초 2 (문자열, 리스트, for): `TypeError: 'tuple' object does not support item assignment`
+- 챕터 13 파이썬 기초 2 (문자열, 리스트, for): `TypeError: 'str' object does not support item assignment`
+- 챕터 13 파이썬 기초 2 (문자열, 리스트, for): `SyntaxError: expected ':'`
+- 챕터 13 파이썬 기초 2 (문자열, 리스트, for): `IndentationError: expected an indented block after 'for' statement on line 1`
+- 챕터 13 파이썬 기초 2 (문자열, 리스트, for): 합계가 쌓이지 않아요
+- 챕터 13 파이썬 기초 2 (문자열, 리스트, for): 한글 머리글만 칸이 밀려요
+- 챕터 13 파이썬 기초 2 (문자열, 리스트, for): `ValueError: Unknown format code 'd' for object of type 'str'`
+- 챕터 14 파이썬 기초 3 (in, 2차원 리스트): `TypeError: 'in <string>' requires string as left operand, not int`
+- 챕터 14 파이썬 기초 3 (in, 2차원 리스트): `IndexError: list index out of range`
+- 챕터 14 파이썬 기초 3 (in, 2차원 리스트): `ValueError: too many values to unpack (expected 3)`
+- 챕터 14 파이썬 기초 3 (in, 2차원 리스트): 한 칸만 바꿨는데 모든 행이 바뀌어요
+- 챕터 14 파이썬 기초 3 (in, 2차원 리스트): `90 in students`가 `False`예요
+- 챕터 14 파이썬 기초 3 (in, 2차원 리스트): `"P" in word`가 `False`예요
+- 챕터 15 파이썬 기초 4 (딕셔너리): `KeyError: 'tea'`
+- 챕터 15 파이썬 기초 4 (딕셔너리): `KeyError: 0`
+- 챕터 15 파이썬 기초 4 (딕셔너리): `KeyError: 'Latte'`
+- 챕터 15 파이썬 기초 4 (딕셔너리): `TypeError: list indices must be integers or slices, not str`
+- 챕터 15 파이썬 기초 4 (딕셔너리): 넣은 값 하나가 사라졌어요
+- 챕터 15 파이썬 기초 4 (딕셔너리): `TypeError: 'dict_keys' object is not subscriptable`
+- 챕터 15 파이썬 기초 4 (딕셔너리): `5500 in menu`가 `False`예요
+- 챕터 16 파이썬 기초 5 (집합): `AttributeError: 'dict' object has no attribute 'add'`
+- 챕터 16 파이썬 기초 5 (집합): `TypeError: 'set' object is not subscriptable`
+- 챕터 16 파이썬 기초 5 (집합): `AttributeError: 'set' object has no attribute 'sort'`
+- 챕터 16 파이썬 기초 5 (집합): `KeyError: 'juice'`
+- 챕터 16 파이썬 기초 5 (집합): `TypeError: unhashable type: 'list'`
+- 챕터 16 파이썬 기초 5 (집합): `{'b', 'a', 'n'}`처럼 글자만 나와요
+- 챕터 16 파이썬 기초 5 (집합): `print` 순서가 슬라이드와 달라요
+- 챕터 17 제어문 1 (조건문 if): `SyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?`
+- 챕터 17 제어문 1 (조건문 if): `SyntaxError: expected ':'`
+- 챕터 17 제어문 1 (조건문 if): `IndentationError: expected an indented block after 'if' statement on line 1`
+- 챕터 17 제어문 1 (조건문 if): `IndentationError: unexpected indent`
+- 챕터 17 제어문 1 (조건문 if): `TypeError: '>=' not supported between instances of 'str' and 'int'`
+- 챕터 17 제어문 1 (조건문 if): 조건이 늘 True예요
+- 챕터 17 제어문 1 (조건문 if): 25000원인데 5% 할인이 나와요
+- 챕터 17 제어문 1 (조건문 if): 돈이 모자란데 커피가 나와요
+- 챕터 18 제어문 2 (반복 제어 while, break): 셀이 끝나지 않고 출력이 계속 나와요
+- 챕터 18 제어문 2 (반복 제어 while, break): `KeyboardInterrupt`
+- 챕터 18 제어문 2 (반복 제어 while, break): `IndexError: list index out of range`
+- 챕터 18 제어문 2 (반복 제어 while, break): 1부터 5까지 도는데 4에서 끝나요
+- 챕터 18 제어문 2 (반복 제어 while, break): 지웠는데 하나가 남아요
+- 챕터 18 제어문 2 (반복 제어 while, break): 합계가 마지막 값만 나와요
+- 챕터 18 제어문 2 (반복 제어 while, break): 합계가 줄마다 찍혀요
+- 챕터 18 제어문 2 (반복 제어 while, break): 바깥 반복이 멈추지 않아요
+- 챕터 19 함수 1 (정의, 매개변수, return): `<function hello at 0x...>`가 나와요
+- 챕터 19 함수 1 (정의, 매개변수, return): `TypeError: order() missing 1 required positional argument: 'qty'`
+- 챕터 19 함수 1 (정의, 매개변수, return): `TypeError: order() takes 2 positional arguments but 3 were given`
+- 챕터 19 함수 1 (정의, 매개변수, return): `NameError: name 'welcome' is not defined`
+- 챕터 19 함수 1 (정의, 매개변수, return): 돌려받은 값이 `None`이에요
+- 챕터 19 함수 1 (정의, 매개변수, return): `TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'`
+- 챕터 19 함수 1 (정의, 매개변수, return): `return` 아래 `print`가 안 찍혀요
+- 챕터 19 함수 1 (정의, 매개변수, return): 순서가 이상하게 찍혀요
+- 챕터 20 함수 2 (기본값, 지역 변수와 전역 변수): `SyntaxError: parameter without a default follows parameter with a default`
+- 챕터 20 함수 2 (기본값, 지역 변수와 전역 변수): `SyntaxError: positional argument follows keyword argument`
+- 챕터 20 함수 2 (기본값, 지역 변수와 전역 변수): `NameError: name 'total' is not defined`
+- 챕터 20 함수 2 (기본값, 지역 변수와 전역 변수): `UnboundLocalError: cannot access local variable 'count' ...`
+- 챕터 20 함수 2 (기본값, 지역 변수와 전역 변수): 함수 안에서 바꿨는데 밖이 그대로예요
+- 챕터 20 함수 2 (기본값, 지역 변수와 전역 변수): 함수에 넘긴 리스트가 바뀌었어요
+- 챕터 20 함수 2 (기본값, 지역 변수와 전역 변수): 부를 때마다 값이 처음으로 돌아가요
+- 챕터 21 함수 3 (lambda, map, filter): `<map object at 0x...>`가 나와요
+- 챕터 21 함수 3 (lambda, map, filter): `TypeError: 'map' object is not subscriptable`
+- 챕터 21 함수 3 (lambda, map, filter): `TypeError: object of type 'map' has no len()`
+- 챕터 21 함수 3 (lambda, map, filter): 두 번째 `list(m)`이 `[]`예요
+- 챕터 21 함수 3 (lambda, map, filter): `TypeError: add10() missing 1 required positional argument: 'x'`
+- 챕터 21 함수 3 (lambda, map, filter): `SyntaxError: invalid syntax`
+- 챕터 21 함수 3 (lambda, map, filter): `lambda`가 한눈에 안 읽혀요
+- 챕터 22 정렬과 sorted, max, min 제대로 쓰기: `max(sales)`가 엉뚱한 이름이에요
+- 챕터 22 정렬과 sorted, max, min 제대로 쓰기: `prices`를 찍으니 `None`이에요
+- 챕터 22 정렬과 sorted, max, min 제대로 쓰기: `['10', '100', '9']` 순서예요
+- 챕터 22 정렬과 sorted, max, min 제대로 쓰기: `TypeError: '<' not supported between instances of 'str' and 'int'`
+- 챕터 22 정렬과 sorted, max, min 제대로 쓰기: `TypeError: len() takes exactly one argument (0 given)`
+- 챕터 22 정렬과 sorted, max, min 제대로 쓰기: `NameError: name 'kv' is not defined`
+- 챕터 22 정렬과 sorted, max, min 제대로 쓰기: `TypeError: sorted expected 1 argument, got 2`
+- 챕터 22 정렬과 sorted, max, min 제대로 쓰기: `ValueError: max() iterable argument is empty`
+- 챕터 23 리스트 컴프리헨션: `SyntaxError: invalid syntax`
+- 챕터 23 리스트 컴프리헨션: `NameError: name 'x' is not defined`
+- 챕터 23 리스트 컴프리헨션: `[None, None]`이 같이 나와요
+- 챕터 23 리스트 컴프리헨션: `<generator object <genexpr> at 0x...>`가 나와요
+- 챕터 23 리스트 컴프리헨션: 개수가 줄었어요
+- 챕터 23 리스트 컴프리헨션: 한 줄이 너무 길어요
+- 챕터 23 리스트 컴프리헨션: 집합 순서가 슬라이드와 달라요
+- 챕터 24 클래스 1 (붕어빵 틀과 붕어빵): `TypeError: Bread.__init__() missing 1 required positional argument: 'price'`
+- 챕터 24 클래스 1 (붕어빵 틀과 붕어빵): `TypeError: Bread.intro() takes 0 positional arguments but 1 was given`
+- 챕터 24 클래스 1 (붕어빵 틀과 붕어빵): `TypeError: Bread() takes no arguments`
+- 챕터 24 클래스 1 (붕어빵 틀과 붕어빵): `AttributeError: 'Bread' object has no attribute 'flavor'`
+- 챕터 24 클래스 1 (붕어빵 틀과 붕어빵): `NameError: name 'flavor' is not defined`
+- 챕터 24 클래스 1 (붕어빵 틀과 붕어빵): `<__main__.Bread object at 0x...>`
+- 챕터 24 클래스 1 (붕어빵 틀과 붕어빵): `TypeError: Bread.intro() missing 1 required positional argument: 'self'`
+- 챕터 25 클래스 2 (`__str__`과 `__repr__`): `<__main__.Bread object at 0x...>`
+- 챕터 25 클래스 2 (`__str__`과 `__repr__`): 리스트 안만 `<... object ...>`
+- 챕터 25 클래스 2 (`__str__`과 `__repr__`): `TypeError: __str__ returned non-string (type NoneType)`
+- 챕터 25 클래스 2 (`__str__`과 `__repr__`): `TypeError: __str__ returned non-string (type int)`
+- 챕터 25 클래스 2 (`__str__`과 `__repr__`): `TypeError: can only concatenate str (not "Bread") to str`
+- 챕터 25 클래스 2 (`__str__`과 `__repr__`): `TypeError: '<' not supported between instances of 'Bread' and 'Bread'`
+- 챕터 25 클래스 2 (`__str__`과 `__repr__`): 재고가 마이너스가 돼요
+- 챕터 26 클래스 3 (상속과 클래스 변수): `AttributeError: 'Dog' object has no attribute 'name'`
+- 챕터 26 클래스 3 (상속과 클래스 변수): `TypeError: Animal.__init__() takes 2 positional arguments but 3 were given`
+- 챕터 26 클래스 3 (상속과 클래스 변수): `TypeError: Dog.__init__() missing 1 required positional argument: 'breed'`
+- 챕터 26 클래스 3 (상속과 클래스 변수): `NameError: name 'Anmal' is not defined`
+- 챕터 26 클래스 3 (상속과 클래스 변수): 한 붕어빵만 값이 달라요
+- 챕터 26 클래스 3 (상속과 클래스 변수): 개수가 0에서 안 늘어요
+- 챕터 26 클래스 3 (상속과 클래스 변수): 부모를 고쳤는데 자식은 그대로예요
+- 챕터 27 클래스 4 (캡슐화): `AttributeError: 'Secret' object has no attribute '__password'`
+- 챕터 27 클래스 4 (캡슐화): `AttributeError: 'VipCard' object has no attribute '_VipCard__stamps'`
+- 챕터 27 클래스 4 (캡슐화): `TypeError: 'int' object is not callable`
+- 챕터 27 클래스 4 (캡슐화): `AttributeError: property 'stamps' of 'Card' object has no setter`
+- 챕터 27 클래스 4 (캡슐화): 밖에서 `mypass.__password = 0`을 했는데 비밀번호가 그대로예요
+- 챕터 27 클래스 4 (캡슐화): `_stamps`를 밖에서 바꿨는데 오류가 안 나요
+- 챕터 28 미니 프로젝트: 장바구니 (들여쓰기, items, 모듈): `IndentationError: expected an indented block after function definition on line 42`
+- 챕터 28 미니 프로젝트: 장바구니 (들여쓰기, items, 모듈): `IndentationError: unindent does not match any outer indentation level`
+- 챕터 28 미니 프로젝트: 장바구니 (들여쓰기, items, 모듈): 오류는 없는데 줄(`-----`)이 상품마다 찍혀요
+- 챕터 28 미니 프로젝트: 장바구니 (들여쓰기, items, 모듈): `TypeError: cannot unpack non-iterable Product object`
+- 챕터 28 미니 프로젝트: 장바구니 (들여쓰기, items, 모듈): `ValueError: too many values to unpack (expected 2)`
+- 챕터 28 미니 프로젝트: 장바구니 (들여쓰기, items, 모듈): `ModuleNotFoundError: No module named 'prodcut'`
+- 챕터 28 미니 프로젝트: 장바구니 (들여쓰기, items, 모듈): `ImportError: cannot import name 'product' from 'product'`
+- 챕터 28 미니 프로젝트: 장바구니 (들여쓰기, items, 모듈): `NameError: name 'Product' is not defined. Did you mean: 'product'?`
+- 챕터 28 미니 프로젝트: 장바구니 (들여쓰기, items, 모듈): import했더니 테스트 출력이 먼저 나와요
+- 챕터 29 Docker 1 (컨테이너 실행하기): `failed to connect to the docker API`
+- 챕터 29 Docker 1 (컨테이너 실행하기): `container is running: stop the container before removing`
+- 챕터 29 Docker 1 (컨테이너 실행하기): `Conflict. The container name "/web" is already in use`
+- 챕터 29 Docker 1 (컨테이너 실행하기): `port is already allocated`
+- 챕터 29 Docker 1 (컨테이너 실행하기): `conflict: unable to delete … container … is using its referenced image`
+- 챕터 29 Docker 1 (컨테이너 실행하기): 작업 관리자에 가상화: 사용 안 함
+- 챕터 29 Docker 1 (컨테이너 실행하기): 브라우저에서 localhost:8080이 안 열려요
+- 챕터 30 Docker 2 (컨테이너 안에 들어가기, 볼륨, compose): `Error response from daemon: container ... is not running`
+- 챕터 30 Docker 2 (컨테이너 안에 들어가기, 볼륨, compose): `Bind for 0.0.0.0:8080 failed: port is already allocated`
+- 챕터 30 Docker 2 (컨테이너 안에 들어가기, 볼륨, compose): `no configuration file provided: not found`
+- 챕터 30 Docker 2 (컨테이너 안에 들어가기, 볼륨, compose): 오류는 없는데 메뉴 대신 nginx 환영 페이지가 나와요
+- 챕터 30 Docker 2 (컨테이너 안에 들어가기, 볼륨, compose): 다시 만들었더니 exec로 고친 페이지가 사라졌어요
+- 챕터 30 Docker 2 (컨테이너 안에 들어가기, 볼륨, compose): Git Bash에서 경로 앞에 `C:/Program Files/Git`이 붙어요
+- 챕터 31 nginx 기초 (웹 서버와 리버스 프록시): `404 Not Found`
+- 챕터 31 nginx 기초 (웹 서버와 리버스 프록시): `502 Bad Gateway`, 기록에 `connect() failed (111: Connection refused)`
+- 챕터 31 nginx 기초 (웹 서버와 리버스 프록시): 1분쯤 기다린 뒤 `504 Gateway Time-out`, 기록에 `upstream timed out`
+- 챕터 31 nginx 기초 (웹 서버와 리버스 프록시): `nginx: [emerg] unexpected "}" in /etc/nginx/conf.d/default.conf:11`
+- 챕터 31 nginx 기초 (웹 서버와 리버스 프록시): `nginx: [emerg] host not found in upstream "menuu"`
+- 챕터 31 nginx 기초 (웹 서버와 리버스 프록시): 오류는 없는데 앱이 `/menu/today`로 받아요
+- 챕터 31 nginx 기초 (웹 서버와 리버스 프록시): `Bind for 0.0.0.0:80 failed: port is already allocated`
+- 챕터 31 nginx 기초 (웹 서버와 리버스 프록시): `curl: (7) Failed to connect to localhost port 8001`
+- 챕터 31 nginx 기초 (웹 서버와 리버스 프록시): Git Bash에서 경로 앞에 `C:/Program Files/Git`이 붙어요
+- 챕터 32 데이터베이스 기초 (표, 타입, 기본 키, SQL 맛보기): MySQL 메시지
+- 챕터 32 데이터베이스 기초 (표, 타입, 기본 키, SQL 맛보기): `Duplicate entry '1' for key 'orders.PRIMARY'`
+- 챕터 32 데이터베이스 기초 (표, 타입, 기본 키, SQL 맛보기): `Incorrect integer value: 'many'`
+- 챕터 32 데이터베이스 기초 (표, 타입, 기본 키, SQL 맛보기): `Data too long for column 'menu'`
+- 챕터 32 데이터베이스 기초 (표, 타입, 기본 키, SQL 맛보기): `Unknown column 'latte' in 'field list'`
+- 챕터 32 데이터베이스 기초 (표, 타입, 기본 키, SQL 맛보기): `No database selected`
+- 챕터 32 데이터베이스 기초 (표, 타입, 기본 키, SQL 맛보기): 프롬프트가 `->`
+- 챕터 33 Docker 3 (MySQL 컨테이너): `docker ps -a`에 `Exited (1)`, logs에 `Database is uninitialized and password option is not specified`
+- 챕터 33 Docker 3 (MySQL 컨테이너): `ERROR 2002 (HY000): Can't connect to local MySQL server through socket`
+- 챕터 33 Docker 3 (MySQL 컨테이너): `ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using password: YES)`
+- 챕터 33 Docker 3 (MySQL 컨테이너): 새 비밀번호로 켰는데 `ERROR 1045`
+- 챕터 33 Docker 3 (MySQL 컨테이너): `Bind for 0.0.0.0:3306 failed: port is already allocated`
+- 챕터 33 Docker 3 (MySQL 컨테이너): `mysql>` 대신 `->`가 나와요
+- 챕터 33 Docker 3 (MySQL 컨테이너): `ERROR 1064 (42000): You have an error in your SQL syntax`
+- 챕터 33 Docker 3 (MySQL 컨테이너): `ERROR 1146 (42S02): Table 'cafe.orders' doesn't exist`
+- 챕터 33 Docker 3 (MySQL 컨테이너): `ERROR 1044 (42000): Access denied for user 'cafe'@'%' to database 'shop'`
+- 챕터 33 Docker 3 (MySQL 컨테이너): `ERROR 1062`, `ERROR 1366`
+- 챕터 33 Docker 3 (MySQL 컨테이너): `menu.sql`이 실행되지 않아요
+- 챕터 34 Docker 4 (PostgreSQL 컨테이너로 데이터베이스 쓰기): `connection to server on socket … failed: No such file or directory`
+- 챕터 34 Docker 4 (PostgreSQL 컨테이너로 데이터베이스 쓰기): `Exited (1)`, logs에 `superuser password is not specified`
+- 챕터 34 Docker 4 (PostgreSQL 컨테이너로 데이터베이스 쓰기): `Error: in 18+, these Docker images are configured …`
+- 챕터 34 Docker 4 (PostgreSQL 컨테이너로 데이터베이스 쓰기): `port is already allocated`
+- 챕터 34 Docker 4 (PostgreSQL 컨테이너로 데이터베이스 쓰기): `password authentication failed`
+- 챕터 34 Docker 4 (PostgreSQL 컨테이너로 데이터베이스 쓰기): `role "postgres" does not exist`
+- 챕터 34 Docker 4 (PostgreSQL 컨테이너로 데이터베이스 쓰기): `permission denied to create database`
+- 챕터 34 Docker 4 (PostgreSQL 컨테이너로 데이터베이스 쓰기): `cannot drop the currently open database`
+- 챕터 34 Docker 4 (PostgreSQL 컨테이너로 데이터베이스 쓰기): 표시가 `-#`로 바뀌어요
+- 챕터 34 Docker 4 (PostgreSQL 컨테이너로 데이터베이스 쓰기): `OCI runtime exec failed: … "mysql": executable file not found`
+- 챕터 35 Docker 5 (명령어 한눈에 보기): `Conflict. The container name "/my-pg" is already in use`
+- 챕터 35 Docker 5 (명령어 한눈에 보기): `Bind for 0.0.0.0:5432 failed: port is already allocated`
+- 챕터 35 Docker 5 (명령어 한눈에 보기): `docker: invalid reference format` 과 `-e: command not found`
+- 챕터 35 Docker 5 (명령어 한눈에 보기): `cannot attach stdin to a TTY-enabled container because stdin is not a terminal`
+- 챕터 35 Docker 5 (명령어 한눈에 보기): `lstat ...: no such file or directory`
+- 챕터 35 Docker 5 (명령어 한눈에 보기): `No such container: my-pg`
+- 챕터 35 Docker 5 (명령어 한눈에 보기): `volume is in use`
+- 챕터 35 Docker 5 (명령어 한눈에 보기): `found character that cannot start any token`
+- 챕터 35 Docker 5 (명령어 한눈에 보기): `mapping values are not allowed in this context`
+- 챕터 36 SQL 1 (골라 보기, 고치기, 자료형): `column "웹캠" does not exist`
+- 챕터 36 SQL 1 (골라 보기, 고치기, 자료형): 프롬프트가 `shop_demo'#`로 바뀌고 실행이 안 돼요
+- 챕터 36 SQL 1 (골라 보기, 고치기, 자료형): `column "nmae" does not exist`
+- 챕터 36 SQL 1 (골라 보기, 고치기, 자료형): 열이 하나만 나오고 이름이 이상해요
+- 챕터 36 SQL 1 (골라 보기, 고치기, 자료형): `value too long for type character varying(5)`
+- 챕터 36 SQL 1 (골라 보기, 고치기, 자료형): `smallint out of range`, `integer out of range`
+- 챕터 36 SQL 1 (골라 보기, 고치기, 자료형): `numeric field overflow`
+- 챕터 36 SQL 1 (골라 보기, 고치기, 자료형): `invalid input syntax for type integer: "24,000"`
+- 챕터 36 SQL 1 (골라 보기, 고치기, 자료형): `date/time field value out of range`
+- 챕터 36 SQL 1 (골라 보기, 고치기, 자료형): `UPDATE 8`, `DELETE 8`처럼 숫자가 커요
+- 챕터 36 SQL 1 (골라 보기, 고치기, 자료형): `table "type_text" does not exist`
+- 챕터 36 SQL 1 (골라 보기, 고치기, 자료형): `trailing junk after numeric literal at or near "3개가격"`
+- 챕터 36 SQL 1 (골라 보기, 고치기, 자료형): `LIKE '김'`이 `(0 rows)`
+- 챕터 36 SQL 1 (골라 보기, 고치기, 자료형): `WHERE price = NULL`이 `(0 rows)`
+- 챕터 37 SQL 2 (제약 조건으로 표 설계하기): `null value in column "name" ... violates not-null constraint`
+- 챕터 37 SQL 2 (제약 조건으로 표 설계하기): `duplicate key value violates unique constraint "..._key"`
+- 챕터 37 SQL 2 (제약 조건으로 표 설계하기): `duplicate key value violates unique constraint "..._pkey"`
+- 챕터 37 SQL 2 (제약 조건으로 표 설계하기): `violates check constraint "..."`
+- 챕터 37 SQL 2 (제약 조건으로 표 설계하기): `cannot insert a non-DEFAULT value into column "id"`
+- 챕터 37 SQL 2 (제약 조건으로 표 설계하기): `insert or update on table ... violates foreign key constraint`
+- 챕터 37 SQL 2 (제약 조건으로 표 설계하기): `update or delete on table ... violates foreign key constraint`
+- 챕터 37 SQL 2 (제약 조건으로 표 설계하기): `relation "member" does not exist`
+- 챕터 37 SQL 2 (제약 조건으로 표 설계하기): `cannot drop table member because other objects depend on it`
+- 챕터 37 SQL 2 (제약 조건으로 표 설계하기): `cannot truncate a table referenced in a foreign key constraint`
+- 챕터 37 SQL 2 (제약 조건으로 표 설계하기): `could not create unique index`
+- 챕터 37 SQL 2 (제약 조건으로 표 설계하기): `column "name" ... contains null values`
+- 챕터 37 SQL 2 (제약 조건으로 표 설계하기): NULL이 두 번 들어가요
+- 챕터 38 SQL 3 (조건 조합과 CASE): 결과에 다른 종목이 섞여 나와요
+- 챕터 38 SQL 3 (조건 조합과 CASE): `ERROR: syntax error at or near "AS"`
+- 챕터 38 SQL 3 (조건 조합과 CASE): `ERROR: invalid input syntax for type integer: "고가"`
+- 챕터 38 SQL 3 (조건 조합과 CASE): `ERROR: column "요금" does not exist`
+- 챕터 38 SQL 3 (조건 조합과 CASE): `CASE` 결과가 모두 같은 값이에요
+- 챕터 38 SQL 3 (조건 조합과 CASE): `CASE` 열에 빈칸이 생겨요
+- 챕터 38 SQL 3 (조건 조합과 CASE): `DESC`로 세웠는데 빈칸이 맨 앞에 와요
+- 챕터 38 SQL 3 (조건 조합과 CASE): 한글 이름이 가나다 순이 아니에요
+- 챕터 39 SQL 4 (집계 함수와 GROUP BY): `column "enrollments.member_id" must appear in the GROUP BY clause or be used in an aggregate function`
+- 챕터 39 SQL 4 (집계 함수와 GROUP BY): `aggregate functions are not allowed in WHERE`
+- 챕터 39 SQL 4 (집계 함수와 GROUP BY): `column "누적신청" does not exist`
+- 챕터 39 SQL 4 (집계 함수와 GROUP BY): `function sum(character varying) does not exist`
+- 챕터 39 SQL 4 (집계 함수와 GROUP BY): 평균이 생각보다 낮아요
+- 챕터 39 SQL 4 (집계 함수와 GROUP BY): `SUM` 결과가 빈칸이에요
+- 챕터 39 SQL 4 (집계 함수와 GROUP BY): `GROUP BY` 결과 순서가 실행할 때마다 달라요
+- 챕터 40 SQL 5 (UNION과 JOIN으로 결과 합치기): `ERROR: column reference "member_id" is ambiguous`
+- 챕터 40 SQL 5 (UNION과 JOIN으로 결과 합치기): `ERROR: invalid reference to FROM-clause entry for table "members"`
+- 챕터 40 SQL 5 (UNION과 JOIN으로 결과 합치기): `ERROR: syntax error at or near ";"` (JOIN 뒤)
+- 챕터 40 SQL 5 (UNION과 JOIN으로 결과 합치기): `ERROR: each UNION query must have the same number of columns`
+- 챕터 40 SQL 5 (UNION과 JOIN으로 결과 합치기): `ERROR: UNION types character varying and integer cannot be matched`
+- 챕터 40 SQL 5 (UNION과 JOIN으로 결과 합치기): `ERROR: syntax error at or near "UNION"`
+- 챕터 40 SQL 5 (UNION과 JOIN으로 결과 합치기): 오류 없이 이름 칸이 NULL투성이
+- 챕터 40 SQL 5 (UNION과 JOIN으로 결과 합치기): `--`만 나오고 칸이 없어요
+- 챕터 40 SQL 5 (UNION과 JOIN으로 결과 합치기): `LEFT JOIN`인데 NULL 줄이 사라졌어요
+- 챕터 41 SQL 6 (서브쿼리): `more than one row returned by a subquery used as an expression`
+- 챕터 41 SQL 6 (서브쿼리): `subquery must return only one column`
+- 챕터 41 SQL 6 (서브쿼리): `aggregate functions are not allowed in WHERE`
+- 챕터 41 SQL 6 (서브쿼리): `aggregate function calls cannot be nested`
+- 챕터 41 SQL 6 (서브쿼리): `missing FROM-clause entry for table "paid"`
+- 챕터 41 SQL 6 (서브쿼리): `syntax error at or near "SELECT"`
+- 챕터 41 SQL 6 (서브쿼리): 앞 표시가 `shop_demo(#`에서 안 바뀌어요
+- 챕터 41 SQL 6 (서브쿼리): `NOT IN` 결과가 0줄이에요
+- 챕터 42 SQL 7 (다른 표를 보고 넣고, 고치고, 지우기): `column "request_date" is of type date but expression is of type text`
+- 챕터 42 SQL 7 (다른 표를 보고 넣고, 고치고, 지우기): `INSERT has more target columns than expressions`
+- 챕터 42 SQL 7 (다른 표를 보고 넣고, 고치고, 지우기): `column "member_id" is of type integer but expression is of type character varying`
+- 챕터 42 SQL 7 (다른 표를 보고 넣고, 고치고, 지우기): `update or delete on table "members" violates foreign key constraint`
+- 챕터 42 SQL 7 (다른 표를 보고 넣고, 고치고, 지우기): `column "class_days" of relation "courses" contains null values`
+- 챕터 42 SQL 7 (다른 표를 보고 넣고, 고치고, 지우기): `relation "contact_lists" does not exist`
+- 챕터 42 SQL 7 (다른 표를 보고 넣고, 고치고, 지우기): `NOT IN` 결과가 0줄이에요
+- 챕터 42 SQL 7 (다른 표를 보고 넣고, 고치고, 지우기): EXISTS 결과가 0명이거나 전부예요
+- 챕터 42 SQL 7 (다른 표를 보고 넣고, 고치고, 지우기): INTEGER 열에 넣은 계산값의 소수가 사라졌어요
+- 챕터 43 SQL 8 (트랜잭션): `WARNING: there is no transaction in progress`
+- 챕터 43 SQL 8 (트랜잭션): `WARNING: there is already a transaction in progress`
+- 챕터 43 SQL 8 (트랜잭션): `ERROR: current transaction is aborted, commands ignored until end of transaction block`
+- 챕터 43 SQL 8 (트랜잭션): `COMMIT`을 쳤는데 `ROLLBACK`
+- 챕터 43 SQL 8 (트랜잭션): 다른 창의 `UPDATE`가 대답이 없어요
+- 챕터 43 SQL 8 (트랜잭션): 나갔다 오니 바꾼 값이 없어요
+- 챕터 44 파이썬에서 PostgreSQL 쓰기 (psycopg): `ModuleNotFoundError: No module named 'psycopg'`
+- 챕터 44 파이썬에서 PostgreSQL 쓰기 (psycopg): `ImportError: no pq wrapper available.`
+- 챕터 44 파이썬에서 PostgreSQL 쓰기 (psycopg): `connection failed: ... port 5433 failed: Connection refused`
+- 챕터 44 파이썬에서 PostgreSQL 쓰기 (psycopg): `FATAL: password authentication failed for user "postgres"`
+- 챕터 44 파이썬에서 PostgreSQL 쓰기 (psycopg): `<bound method Cursor.fetchone of ...>`가 찍혀요
+- 챕터 44 파이썬에서 PostgreSQL 쓰기 (psycopg): `TypeError: query parameters should be a sequence or a mapping, got str`
+- 챕터 44 파이썬에서 PostgreSQL 쓰기 (psycopg): `IndeterminateDatatype: could not determine data type of parameter $1`
+- 챕터 44 파이썬에서 PostgreSQL 쓰기 (psycopg): `UndefinedColumn: column c.sports_id does not exist`
+- 챕터 44 파이썬에서 PostgreSQL 쓰기 (psycopg): `OperationalError: the connection is closed`
+- 챕터 44 파이썬에서 PostgreSQL 쓰기 (psycopg): `TypeError: 'NoneType' object is not subscriptable`
+- 챕터 45 NumPy와 pandas 맛보기: `ModuleNotFoundError: No module named 'pandas'`
+- 챕터 45 NumPy와 pandas 맛보기: `AttributeError: 'list' object has no attribute 'mean'`
+- 챕터 45 NumPy와 pandas 맛보기: `TypeError: can only concatenate list (not "int") to list`
+- 챕터 45 NumPy와 pandas 맛보기: `ValueError: The truth value of a Series is ambiguous. ...`
+- 챕터 45 NumPy와 pandas 맛보기: `TypeError: Cannot perform 'rand_' with a dtyped [int64] array and scalar of type [bool]`
+- 챕터 45 NumPy와 pandas 맛보기: `KeyError: 'amout'`
+- 챕터 45 NumPy와 pandas 맛보기: `KeyError: ('shop', 'amount')`
+- 챕터 45 NumPy와 pandas 맛보기: `NameError: name 'spend' is not defined`
+- 챕터 45 NumPy와 pandas 맛보기: 금액을 고쳤는데 point가 그대로예요
+- 챕터 46 데이터 정리하기 (타이타닉 전처리): `ModuleNotFoundError: No module named 'seaborn'`
+- 챕터 46 데이터 정리하기 (타이타닉 전처리): `URLError` 같은 연결 오류
+- 챕터 46 데이터 정리하기 (타이타닉 전처리): `TypeError: Cannot setitem on a Categorical with a new category (Unknown), set the categories first`
+- 챕터 46 데이터 정리하기 (타이타닉 전처리): `ChainedAssignmentError: A value is being set on a copy ...`
+- 챕터 46 데이터 정리하기 (타이타닉 전처리): 채웠는데 빈칸 수가 그대로예요
+- 챕터 46 데이터 정리하기 (타이타닉 전처리): `UserWarning: Glyph ... missing from font(s) DejaVu Sans.`
+- 챕터 46 데이터 정리하기 (타이타닉 전처리): 고르기 결과가 0행이에요
+- 챕터 46 데이터 정리하기 (타이타닉 전처리): 채운 뒤 중복 수가 늘었어요
+- 챕터 47 그래프 그리기와 연습 데이터 만들기: `ModuleNotFoundError: No module named 'matplotlib'`
+- 챕터 47 그래프 그리기와 연습 데이터 만들기: `FileNotFoundError: [Errno 2] No such file or directory: 'usa_housing.csv'`
+- 챕터 47 그래프 그리기와 연습 데이터 만들기: `ValueError: x and y must have same first dimension, but have shapes (6,) and (5,)`
+- 챕터 47 그래프 그리기와 연습 데이터 만들기: `UserWarning: Glyph 47588 (\N{HANGUL SYLLABLE MAE}) missing from font(s) DejaVu Sans.`
+- 챕터 47 그래프 그리기와 연습 데이터 만들기: 범례가 안 나와요
+- 챕터 47 그래프 그리기와 연습 데이터 만들기: 선이 실타래처럼 엉켜요
+- 챕터 47 그래프 그리기와 연습 데이터 만들기: 다시 불러온 표에 `Unnamed: 0` 열이 있어요
+- 챕터 47 그래프 그리기와 연습 데이터 만들기: 친구나 슬라이드와 난수가 달라요
+- 챕터 48 첫 머신러닝 모델 (선형 회귀): `ModuleNotFoundError: No module named 'sklearn'`
+- 챕터 48 첫 머신러닝 모델 (선형 회귀): `ValueError: Expected a 2-dimensional container but got <class 'pandas.Series'> instead.`
+- 챕터 48 첫 머신러닝 모델 (선형 회귀): `ValueError: Expected 2D array, got scalar array instead`
+- 챕터 48 첫 머신러닝 모델 (선형 회귀): `ValueError: The feature names should match those that were passed during fit.`
+- 챕터 48 첫 머신러닝 모델 (선형 회귀): `UserWarning: X does not have valid feature names`
+- 챕터 48 첫 머신러닝 모델 (선형 회귀): `NotFittedError: This LinearRegression instance is not fitted yet.`
+- 챕터 48 첫 머신러닝 모델 (선형 회귀): 오류는 없는데 R²가 마이너스예요
+- 챕터 48 첫 머신러닝 모델 (선형 회귀): R²가 조금 달라요
+- 챕터 49 경사 하강법 (조금씩 고쳐 가며 직선 찾기): `InvalidParameterError: The 'loss' parameter of SGDRegressor must be a str among {...}. Got 'mse' instead.`
+- 챕터 49 경사 하강법 (조금씩 고쳐 가며 직선 찾기): MSE가 `8.96e+24`처럼 엄청 커요
+- 챕터 49 경사 하강법 (조금씩 고쳐 가며 직선 찾기): MSE가 줄다가 큰 값에서 멈추거나 1000번 뒤에도 커요
+- 챕터 49 경사 하강법 (조금씩 고쳐 가며 직선 찾기): `ConvergenceWarning: Maximum number of iteration reached before convergence.`
+- 챕터 49 경사 하강법 (조금씩 고쳐 가며 직선 찾기): 학습 곡선이 처음부터 평평해요
+- 챕터 49 경사 하강법 (조금씩 고쳐 가며 직선 찾기): `Glyph 8722 (\N{MINUS SIGN}) missing from font(s)`
+- 챕터 50 다중 선형 회귀와 ML 기초 정리: `ValueError: ... Feature names must be in the same order as they were in fit.`
+- 챕터 50 다중 선형 회귀와 ML 기초 정리: `ValueError: ... Feature names seen at fit time, yet now missing:`
+- 챕터 50 다중 선형 회귀와 ML 기초 정리: `KeyError: ('study_hours', 'sleep_hours')`
+- 챕터 50 다중 선형 회귀와 ML 기초 정리: 그래프 셋이 오른쪽 칸 하나에 겹쳐요
+- 챕터 50 다중 선형 회귀와 ML 기초 정리: `UserWarning: Glyph 8722 (\N{MINUS SIGN}) missing from font(s) ...`
+- 챕터 50 다중 선형 회귀와 ML 기초 정리: `findfont: Font family 'AppleGothic' not found.`
+- 챕터 50 다중 선형 회귀와 ML 기초 정리: 히트맵에서 0.00이 가장 어두운 색이에요
+- 챕터 51 처음 보는 데이터로 채점하기 (나누기와 스케일링): `ValueError: Found input variables with inconsistent numbers of samples: [7, 3]`
+- 챕터 51 처음 보는 데이터로 채점하기 (나누기와 스케일링): 기울기가 `3.36938078e+10`처럼 터져요
+- 챕터 51 처음 보는 데이터로 채점하기 (나누기와 스케일링): `UserWarning: X has feature names, but SGDRegressor was fitted without feature names`
+- 챕터 51 처음 보는 데이터로 채점하기 (나누기와 스케일링): 오류 없이 채점 점수가 떨어져요 (R² 0.81)
+- 챕터 51 처음 보는 데이터로 채점하기 (나누기와 스케일링): 실행할 때마다 채점용 학생과 점수가 달라요
+- 챕터 52 사진으로 사람 맞히기 (얼굴 데이터와 KNN): `ValueError: Expected 2D array, got 1D array instead`
+- 챕터 52 사진으로 사람 맞히기 (얼굴 데이터와 KNN): 이웃 사진 제목이 모두 `Person 22`예요
+- 챕터 52 사진으로 사람 맞히기 (얼굴 데이터와 KNN): `ValueError: Expected n_neighbors <= n_samples_fit`
+- 챕터 52 사진으로 사람 맞히기 (얼굴 데이터와 KNN): `ValueError: The test_size = 20 should be greater or equal to the number of classes = 40`
+- 챕터 52 사진으로 사람 맞히기 (얼굴 데이터와 KNN): 처음 실행에서 다운로드 오류
+- 챕터 52 사진으로 사람 맞히기 (얼굴 데이터와 KNN): 사진이 노랑과 보라로 나와요
+- 챕터 53 합격할 확률 구하기 (로지스틱 회귀): `classes_`가 `[47 52 60 73 76 77 87]`이에요
+- 챕터 53 합격할 확률 구하기 (로지스틱 회귀): `TypeError: unsupported format string passed to numpy.ndarray.__format__`
+- 챕터 53 합격할 확률 구하기 (로지스틱 회귀): `UserWarning: X has feature names, but LogisticRegression was fitted without feature names`와 합격 확률 99.68%
+- 챕터 53 합격할 확률 구하기 (로지스틱 회귀): `ValueError: The test_size = 1 should be greater or equal to the number of classes = 2`
+- 챕터 53 합격할 확률 구하기 (로지스틱 회귀): 수면 가중치가 -0.37이라 잠을 자면 떨어진다고 읽었어요
+- 챕터 53 합격할 확률 구하기 (로지스틱 회귀): 0.502인데 True라서 어색해 보여요
+- 챕터 54 웹 페이지의 뼈대 (HTML 1): 한글이 `ê¹€í•˜ëŠ˜`처럼 깨져요
+- 챕터 54 웹 페이지의 뼈대 (HTML 1): 아래 문단까지 제목처럼 크고 굵어요
+- 챕터 54 웹 페이지의 뼈대 (HTML 1): 고쳤는데 파일에 없어요, 탭에 ●
+- 챕터 54 웹 페이지의 뼈대 (HTML 1): `ERR_CONNECTION_REFUSED`, 127.0.0.1에서 연결을 거부했습니다
+- 챕터 54 웹 페이지의 뼈대 (HTML 1): F5를 누르면 Select debugger 목록이 떠요
+- 챕터 54 웹 페이지의 뼈대 (HTML 1): `There are multiple formatters for 'HTML' files. One of them should be configured as default formatter.`
+- 챕터 54 웹 페이지의 뼈대 (HTML 1): 저장해도 들여쓰기가 그대로예요
+- 챕터 55 HTML 2: 글자 태그: 엔터를 쳤는데 줄이 안 바뀌어요
+- 챕터 55 HTML 2: 글자 태그: 뒤의 글까지 전부 굵어졌어요
+- 챕터 55 HTML 2: 글자 태그: 저장해도 줄이 정리되지 않아요
+- 챕터 55 HTML 2: 글자 태그: `SyntaxError: Unexpected closing tag "p".`
+- 챕터 55 HTML 2: 글자 태그: `SyntaxError: Unexpected closing tag "strong".`
+- 챕터 55 HTML 2: 글자 태그: `SyntaxError: Unknown entity "nsbp"`
+- 챕터 55 HTML 2: 글자 태그: `<h1>`이라고 쓴 글이 사라지고 뒤가 커졌어요
+- 챕터 55 HTML 2: 글자 태그: 제목 크기가 마음에 안 들어요
+- 챕터 56 HTML 3: 링크와 이미지: 보이는 것
+- 챕터 56 HTML 3: 링크와 이미지: 그림 자리에 깨진 표시와 alt 글
+- 챕터 56 HTML 3: 링크와 이미지: `File not found` 페이지
+- 챕터 56 HTML 3: 링크와 이미지: 내 컴퓨터에선 보이는데 올리면 깨져요
+- 챕터 56 HTML 3: 링크와 이미지: 주소에 `%20`이 보여요
+- 챕터 56 HTML 3: 링크와 이미지: Console에 `net::ERR_UNKNOWN_URL_SCHEME`
+- 챕터 56 HTML 3: 링크와 이미지: `blog` 안 페이지에서만 깨져요
+- 챕터 56 HTML 3: 링크와 이미지: 아래 글이 모두 파란 밑줄
+- 챕터 56 HTML 3: 링크와 이미지: `#contact`를 눌러도 안 움직여요
+- 챕터 56 HTML 3: 링크와 이미지: 그림이 찌그러져요
+- 챕터 57 HTML 4: 목록과 표: 화면
+- 챕터 57 HTML 4: 목록과 표: 점과 들여쓰기가 없어요
+- 챕터 57 HTML 4: 목록과 표: 한 줄만 점이 없어요
+- 챕터 57 HTML 4: 목록과 표: 칸이 비거나 오른쪽에 튀어나와요
+- 챕터 57 HTML 4: 목록과 표: 글자가 표 위에 혼자 있어요
+- 챕터 57 HTML 4: 목록과 표: 칸이 한 칸씩 밀렸어요
+- 챕터 57 HTML 4: 목록과 표: 표에 선이 없어요
+- 챕터 58 HTML 5: 입력 폼: radio 두 개가 동시에 골라져요
+- 챕터 58 HTML 5: 입력 폼: "이메일" 글자를 눌러도 칸이 안 골라져요
+- 챕터 58 HTML 5: 입력 폼: 적은 값이 주소에 안 보여요
+- 챕터 58 HTML 5: 입력 폼: checkbox를 골랐는데 `like=on`이 실려요
+- 챕터 58 HTML 5: 입력 폼: 보내기를 눌러도 주소가 그대로예요
+- 챕터 58 HTML 5: 입력 폼: `이 입력란을 작성하세요.`
+- 챕터 58 HTML 5: 입력 폼: `값은 10 이하여야 합니다.`
+- 챕터 58 HTML 5: 입력 폼: 말풍선이 영어로 나와요
+- 챕터 58 HTML 5: 입력 폼: 주소의 한글이 `%ED%95%98...`로 보여요
+- 챕터 59 HTML 6: 의미 있는 태그로 페이지 완성하기: 화면이 하나도 안 바뀌어요
+- 챕터 59 HTML 6: 의미 있는 태그로 페이지 완성하기: `Error: A document must not include more than one visible “main” element.`
+- 챕터 59 HTML 6: 의미 있는 태그로 페이지 완성하기: `Error: Duplicate ID “contact”.`
+- 챕터 59 HTML 6: 의미 있는 태그로 페이지 완성하기: `Warning: Section lacks heading. ...`
+- 챕터 59 HTML 6: 의미 있는 태그로 페이지 완성하기: `Error: No “p” element in scope but a “p” end tag seen.`
+- 챕터 59 HTML 6: 의미 있는 태그로 페이지 완성하기: `Error: Bad value “my skills” for attribute “id” ...`
+- 챕터 59 HTML 6: 의미 있는 태그로 페이지 완성하기: `Warning: Consider adding a “lang” attribute ...`
+- 챕터 59 HTML 6: 의미 있는 태그로 페이지 완성하기: 저장해도 Prettier가 줄을 안 맞춰요
+- 챕터 60 CSS 1: 글자와 색: 아무것도 안 바뀌어요
+- 챕터 60 CSS 1: 글자와 색: 규칙 하나만 안 먹어요
+- 챕터 60 CSS 1: 글자와 색: `.hello` 규칙이 안 먹어요
+- 챕터 60 CSS 1: 글자와 색: 색 철자를 틀렸는데 오류가 없어요
+- 챕터 60 CSS 1: 글자와 색: 글자 색이 내 규칙과 달라요
+- 챕터 61 CSS 2: 박스 모델로 여백과 테두리 주기: 글자가 창 가장자리에 붙어요
+- 챕터 61 CSS 2: 박스 모델로 여백과 테두리 주기: width를 줬는데 더 넓어요
+- 챕터 61 CSS 2: 박스 모델로 여백과 테두리 주기: `span`에 `margin-top`이 안 먹어요
+- 챕터 61 CSS 2: 박스 모델로 여백과 테두리 주기: 위아래 상자 사이가 좁아요
+- 챕터 61 CSS 2: 박스 모델로 여백과 테두리 주기: 테두리가 안 보여요
+- 챕터 61 CSS 2: 박스 모델로 여백과 테두리 주기: `margin: 0 auto`가 안 먹어요
+- 챕터 61 CSS 2: 박스 모델로 여백과 테두리 주기: 규칙을 저장해도 안 바뀌어요

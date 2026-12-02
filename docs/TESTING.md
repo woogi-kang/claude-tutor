@@ -49,6 +49,10 @@
 | I1 | install.ps1 한국어 안내가 깨지지 않음 | test_ps1 | PowerShell 둘 |
 | J1 | 실제 Claude Code: 폴더를 믿는 창, `/level` 고르기, 상태줄, 차단 | tmux로 직접, `instructor/selftest.sh` | 리눅스. 맥과 윈도우 실기기는 강사용 점검 |
 | J2 | 스킬의 `!명령`과 `allowed-tools`에 `$HOME` 같은 변수 없음(있으면 Claude Code가 "requires approval"로 막아요) | test_kit | 세 OS |
+| L1 | 공부 기록: memo 쓰기와 읽기, 칸 자르기(LC_ALL=C 포함), 비밀값 가림, 90일 정리, 오답 번호, 복습 노트 이어 붙이기, 업데이트와 다시 설치에도 그대로, 지울 때 홈으로 옮기기 | test_kit | 세 OS |
+| L2 | bash_guard: memo 정해진 모양만 통과, 키트 지우기·집중 끄기·기록 지우기·단계 올리기는 Claude가 못 함 | test_kit | 세 OS |
+| L3 | 폴더 설치: 모든 학습 명령이 폴더 경로를 부름, `.claude/.gitignore`, 기록은 폴더 안에 남김 | test_kit | 세 OS |
+| L4 | 실제 Claude Code: `/explain` `/error` 기록, `/quiz` 오답 적기, `/wrapup` Level1(작업 폴더 파일 없음)·Level3(사본 만듦) | `claude -p --continue`로 직접, selftest | 리눅스, 강사용 점검 |
 | K1 | 강사용 점검이 실제 HOME에 설치했다가 바이트까지 되돌림 | `selftest.sh --no-live`, `selftest.ps1 -NoLive` | 세 OS, PowerShell 5.1 |
 
 ## 돌리는 법

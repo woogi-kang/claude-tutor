@@ -41,6 +41,22 @@ if [ -f "$TUTOR_DIR/created_files" ]; then
 fi
 
 PROJ="$(cat "$TUTOR_DIR/project" 2>/dev/null)"
+# 공부 기록(오답노트, 복습 노트, 학습 기록)은 지우기 전에 남길지 물어요. --yes 로 지울 때도 남겨요.
+MEM="$TUTOR_DIR/memory"
+# 학습 기록(log.tsv)만 있으면 남기지 않아요. 오답노트나 복습 노트가 있을 때 묻고, 남길 때는 log.tsv 도 같이 옮겨요.
+if [ -s "$MEM/wrong.md" ] || [ -n "$(ls -A "$MEM/recap" 2>/dev/null)" ]; then
+  keep=1
+  if [ "$YES" -ne 1 ]; then
+    printf '공부 기록(오답노트, 복습 노트)을 남길까요? [Y/n] '
+    read -r ans < /dev/tty 2>/dev/null || ans=y
+    case "$ans" in n|N) keep=0;; esac
+  fi
+  if [ "$keep" -eq 1 ]; then
+    if [ -n "$PROJ" ]; then dest="$PROJ/claude-tutor-notes-$(date +%Y%m%d)"; else dest="$HOME/claude-tutor-notes-$(date +%Y%m%d)"; fi
+    [ -e "$dest" ] && dest="$dest-$(date +%H%M%S)"
+    mkdir -p "$dest" && cp -R "$MEM/." "$dest/" && rm -f "$dest/.gitignore" && echo "공부 기록을 남겨 뒀어요: $dest"
+  fi
+fi
 if [ "$KEEP" -eq 1 ]; then
   find "$TUTOR_DIR" -mindepth 1 -maxdepth 1 ! -name backup -exec rm -rf {} +
 else

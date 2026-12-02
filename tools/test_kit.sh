@@ -27,7 +27,7 @@ t "settings 가 level-1 프로필" cmp -s "$HOME/.claude/settings.json" "$HOME/.
 t "원래 settings 백업" grep -rq '"theme":"dark"' "$HOME/.claude/tutor/backup"
 t "원래 CLAUDE.md 백업" grep -rq '내 규칙' "$HOME/.claude/tutor/backup"
 t "CLAUDE.md 가 튜터 규칙" grep -q 'claude-tutor' "$HOME/.claude/CLAUDE.md"
-t "skills 6개" eq "$(ls $HOME/.claude/skills | wc -l | tr -d ' ')" 6
+t "skills 8개" eq "$(ls $HOME/.claude/skills | wc -l | tr -d ' ')" 8
 t "PATH 줄이 .bashrc 에" grep -q 'claude-tutor begin' "$HOME/.bashrc"
 t "status 에 Level1" bash -c "bash $CT status | grep -q 'Level1'"
 t "check 통과" bash "$CT" check
@@ -160,14 +160,85 @@ t "폴더: check 통과" bash "$PT/bin/claude-tutor" check
 t "폴더: hook 이 폴더 단계를 읽음" eq "$(printf '{"prompt":"로그인 화면 만들어줘"}' | bash "$PT/hooks/prompt_gate.sh" >/dev/null 2>&1; echo $?)" 2
 bash "$PT/bin/claude-tutor" level 2 --code TEST2 >/dev/null
 t "폴더: 단계 바꾸기는 폴더만" eq "$(cat $PT/level):$(cat $HOME/.claude/tutor/level)" 2:1
+t "폴더: .claude/.gitignore 로 키트 설정이 커밋되지 않음" eq "$(cat "$PJ/.claude/.gitignore")" '*'
+t "폴더: 모든 학습 명령이 폴더 기록 명령을 부름" no grep -l -E '~/\.claude|\$HOME/\.claude' "$PJ"/.claude/skills/*/SKILL.md
+t "폴더: /wrapup 이 폴더 memo 를 부름" grep -q "bash $PT/bin/claude-tutor memo" "$PJ/.claude/skills/wrapup/SKILL.md"
+bash "$PT/bin/claude-tutor" memo recap '폴더 기록' >/dev/null
 t "폴더: 띄어 쓴 경로는 거부" no bash "$W/src/install.sh" --yes --project "$W/a b"
 bash "$PT/uninstall.sh" --yes >/dev/null 2>&1
 t "폴더 제거: 원래 settings 복원" grep -q '"mine":1' "$PJ/.claude/settings.json"
 t "폴더 제거: tutor 폴더 없음" no test -d "$PT"
 t "폴더 제거: 다른 파일은 그대로" eq "$(cat $PJ/a.txt)" keep
+t "폴더 제거: .gitignore 도 지움" no test -e "$PJ/.claude/.gitignore"
+t "폴더 제거: 기록은 폴더 안 claude-tutor-notes 로 남김" bash -c 'grep -q "폴더 기록" "$1"/claude-tutor-notes-*/recap/*.md' _ "$PJ"
+t "폴더 제거: 홈에는 기록 폴더를 만들지 않음" no bash -c 'ls -d "$1"/claude-tutor-notes-* 2>/dev/null | grep -q .' _ "$HOME"
 t "폴더 제거: 전역 PATH 줄 남음" grep -q 'claude-tutor begin' "$HOME/.bashrc"
 t "폴더 제거: 전역 설치 그대로" cmp -s "$HOME/.claude/settings.json" "$W/global-settings.json"
 bash "$CT" uninstall --yes >/dev/null 2>&1
+
+# 공부 기록: memo 로만 쓰고, 업데이트는 건드리지 않고, 지울 때는 남겨요.
+bash "$W/src/install.sh" --yes >/dev/null 2>&1
+MEM="$HOME/.claude/tutor/memory"
+t "기록: 설치하면 memory 폴더와 FORMAT 1" eq "$(cat "$MEM/FORMAT")" 1
+t "기록: memory/.gitignore 는 *" eq "$(cat "$MEM/.gitignore")" '*'
+t "기록: errors.md 설치" test -s "$HOME/.claude/tutor/errors.md"
+bash "$CT" memo log quiz 15 '딕셔너리	get' 'password=abc123 3문제 중 2개' >/dev/null
+t "기록: log 한 줄, 칸은 탭 다섯 개" eq "$(awk -F'\t' '{print NF}' "$MEM/log.tsv")" 5
+t "기록: 비밀값은 [가림]" bash -c 'grep -q "password=\[가림\]" "$1" && ! grep -q abc123 "$1"' _ "$MEM/log.tsv"
+t "기록: 칸 안의 탭은 띄어쓰기" grep -q '딕셔너리 get' "$MEM/log.tsv"
+LONG="$(printf '가%.0s' $(seq 1 60))"
+LC_ALL=C bash "$CT" memo log x 1 "$LONG" r >/dev/null
+t "기록: 주제는 40자에서 자름(LC_ALL=C 여도 글자 단위)" eq "$(tail -1 "$MEM/log.tsv" | cut -f4)" "$(printf '가%.0s' $(seq 1 40))"
+printf '2020-01-01T00:00\told\t-\t-\t-\n' | cat - "$MEM/log.tsv" > "$W/l" && cp "$W/l" "$MEM/log.tsv"
+bash "$CT" memo log x 1 a b >/dev/null
+t "기록: 90일 지난 줄은 정리" no grep -q '^2020-01-01' "$MEM/log.tsv"
+t "기록: show log 종류로 거르기" eq "$(bash "$CT" memo show log 오늘 quiz | wc -l | tr -d ' ')" 1
+t "기록: 오답 W001" eq "$(bash "$CT" memo wrong add 15 get 'get 결과는?' '오류' '없는 키면 기본값')" "오답노트에 W001 로 적었어요."
+t "기록: 오답 W002" eq "$(bash "$CT" memo wrong add 15 del 'q2' '모르겠어요' 'del 뒤 키')" "오답노트에 W002 로 적었어요."
+bash "$CT" memo wrong drop W001 >/dev/null
+t "기록: drop 하면 그 항목만 지움" bash -c '! grep -q "^## W001" "$1" && grep -q "^## W002" "$1"' _ "$MEM/wrong.md"
+t "기록: 다음 번호는 W003" eq "$(bash "$CT" memo wrong add 15 x y z w)" "오답노트에 W003 로 적었어요."
+bash "$CT" memo recap '## 배운 것
+- get' >/dev/null
+bash "$CT" memo recap '둘째' >/dev/null
+R="$MEM/recap/$(date +%Y-%m-%d).md"
+t "기록: 복습 노트 첫 줄에 날짜와 단계" grep -q "^# $(date +%Y-%m-%d) 복습 노트 · Level1 견습생" "$R"
+t "기록: 같은 날 두 번이면 이어 붙임" grep -q '^## 두 번째 정리' "$R"
+t "기록: 여러 줄 그대로" grep -q '^- get' "$R"
+bash "$CT" memo recap '[다시 볼 챕터]
+- 15' >/dev/null
+t "기록: [제목] 은 ## 제목으로" grep -q '^## 다시 볼 챕터$' "$R"
+t "기록: 챕터 칸의 '챕터' 글자는 뺌" bash -c 'bash "$1" memo log x "챕터 15" a b >/dev/null; tail -1 "$2" | cut -f3 | grep -qx 15' _ "$CT" "$MEM/log.tsv"
+t "기록: show errors 로 챕터 찾기" bash -c 'bash "$1" memo show errors KeyError | grep -q "챕터 15"' _ "$CT"
+bash "$CT" level 2 --code TEST2 >/dev/null; bash "$CT" level 1 >/dev/null
+t "기록: 단계 바꾸면 log 에 남음" grep -q $'\tlevel\t' "$MEM/log.tsv"
+t "기록: notes 에 오답 수" bash -c 'bash "$1" notes | grep -q "오답노트: 2개"' _ "$CT"
+t "기록: notes --clear 는 답이 없으면 그대로" bash -c 'bash "$1" notes --clear < /dev/null; test -s "$2"' _ "$CT" "$MEM/wrong.md"
+MEMSUM="$(cd "$MEM" && find . -type f | LC_ALL=C sort | xargs cat | cksum)"
+bash "$W/src/install.sh" --yes --update >/dev/null 2>&1
+t "기록: 업데이트해도 그대로" eq "$(cd "$MEM" && find . -type f | LC_ALL=C sort | xargs cat | cksum)" "$MEMSUM"
+bash "$W/src/install.sh" --yes >/dev/null 2>&1
+t "기록: 다시 설치해도 그대로" eq "$(cd "$MEM" && find . -type f | LC_ALL=C sort | xargs cat | cksum)" "$MEMSUM"
+# bash_guard: memo 는 정해진 모양만, 키트 지우기·집중 끄기·단계 올리기는 막기
+t "guard: memo 내용 안의 > ; 는 통과" eq "$(guard "bash ~/.claude/tutor/bin/claude-tutor memo log quiz '15' 'a > b; c' 'ok'")" 0
+t "guard: memo 뒤 > 파일은 막음" eq "$(guard "bash ~/.claude/tutor/bin/claude-tutor memo log x '1' > ~/.claude/settings.json")" 2
+t "guard: memo 뒤 ; rm 은 막음" eq "$(guard "bash ~/.claude/tutor/bin/claude-tutor memo log x '1'; rm -rf ~/.claude")" 2
+t "guard: memo 의 \$( ) 는 막음" eq "$(guard 'bash ~/.claude/tutor/bin/claude-tutor memo log x $(rm a)')" 2
+t "guard: Claude 가 uninstall 못 함" eq "$(guard 'bash ~/.claude/tutor/bin/claude-tutor uninstall --yes')" 2
+t "guard: Claude 가 uninstall.sh 못 함" eq "$(guard 'bash ~/.claude/tutor/uninstall.sh --yes')" 2
+t "guard: Claude 가 focus 0 못 함" eq "$(guard 'claude-tutor focus 0')" 2
+t "guard: Claude 가 notes --clear 못 함" eq "$(guard 'claude-tutor notes --clear')" 2
+t "guard: Claude 가 level 3 못 함" eq "$(guard 'claude-tutor level 3 --code X')" 2
+t "guard: /level 스킬 모양은 통과" eq "$(guard 'bash ~/.claude/tutor/bin/claude-tutor level --skill 1')" 0
+t "guard: 백틱 안의 rm 막음(L1)" eq "$(guard 'echo `rm a`')" 2
+# 지우기: 기록은 ~/claude-tutor-notes-날짜 로 남기고 나머지는 설치 전으로
+bash "$CT" uninstall --yes >/dev/null 2>&1
+NOTES="$(ls -1d "$HOME"/claude-tutor-notes-*/ 2>/dev/null | head -1)"
+t "지우기: 기록을 홈에 남김" test -f "${NOTES}wrong.md"
+t "지우기: 남긴 기록에 복습 노트" test -f "${NOTES}recap/$(date +%Y-%m-%d).md"
+t "지우기: tutor 폴더 없음" no test -d "$HOME/.claude/tutor"
+t "지우기: settings 복원" grep -q '"theme":"dark"' "$HOME/.claude/settings.json"
+rm -rf "$HOME"/claude-tutor-notes-*
 
 # 맥 bash 3.2는 $변수 바로 뒤의 한글이나 │ 같은 글자를 변수 이름으로 읽어서 깨져요. 늘 ${변수}로 감싸요.
 t "변수 바로 뒤에 한글·기호 없음" no perl -ne 'if (/\$[A-Za-z_][A-Za-z_0-9]*[^\x00-\x7F]/) { print "$ARGV:$.: $_"; $f=1 } END { exit($f ? 0 : 1) }' "$ROOT"/kit/bin/* "$ROOT"/kit/hooks/*.sh "$ROOT"/kit/uninstall.sh "$ROOT"/install.sh "$ROOT"/tools/*.sh

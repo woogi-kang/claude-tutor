@@ -38,7 +38,7 @@ eq() { [ "$1" = "$2" ]; }
 sha() { if command -v sha256sum >/dev/null 2>&1; then sha256sum "$@"; else shasum -a 256 "$@"; fi; }
 
 # 키트가 건드리는 곳. 되돌릴 때 이 목록만 원래대로 놓아요. 다른 파일은 건드리지 않아요.
-SKILLS="hint review explain quiz commit-help level"
+SKILLS="hint review explain quiz commit-help level error wrapup"
 TARGETS=".claude/settings.json .claude/CLAUDE.md .claude/output-styles/tutor.md .claude/tutor .zshrc .bashrc .bash_profile .profile"
 for s in $SKILLS; do TARGETS="$TARGETS .claude/skills/$s"; done
 snap() { ( cd "$H" && for p in $TARGETS; do [ -e "$p" ] && find "$p" -type f; done 2>/dev/null | LC_ALL=C sort | while IFS= read -r f; do printf '%s %s\n' "$(sha "$f" | cut -c1-16)" "$f"; done ); }
@@ -71,7 +71,7 @@ fi
 echo ""
 echo "내 PC의 ~/.claude 에 키트를 실제로 깔고 시험한 뒤 원래대로 되돌려요."
 echo "  - 시험하는 동안 켜 둔 Claude Code 창에도 튜터 규칙이 적용되니, 다른 Claude 창은 꺼 주세요."
-[ "$LIVE" = 1 ] && echo "  - 실제 Claude 로 짧은 질문을 8번쯤 보내서 사용량이 조금 들어요."
+[ "$LIVE" = 1 ] && echo "  - 실제 Claude 로 짧은 질문을 10번쯤 보내서 사용량이 조금 들어요."
 echo "  - 중간에 Ctrl+C 로 멈춰도 원래대로 되돌려요."
 if [ "$YES" != 1 ]; then
   printf '진행할까요? [y/N] '; case "$(ask)" in y|Y) ;; *) echo "취소했어요."; rm -rf "$WORK"; rm -f "$REPORT"; exit 0;; esac
@@ -91,6 +91,8 @@ ROLLED=0
 rollback() {
   [ "$ROLLED" = 1 ] && return; ROLLED=1
   rep ""; rep "[5] 원래대로 되돌리기"
+  # 시험하며 쌓인 공부 기록은 홈에 남기지 않게 먼저 지워요(원래 기록은 백업에서 돌아와요).
+  rm -rf "$C/tutor/memory"
   [ -f "$C/tutor/uninstall.sh" ] && bash "$C/tutor/uninstall.sh" --yes >/dev/null 2>&1
   ( cd "$H" && for p in $TARGETS; do rm -rf "./$p"; done )
   ( cd "$BK" && for p in $TARGETS; do [ -e "$p" ] && { mkdir -p "$H/$(dirname "$p")"; cp -Rp "$p" "$H/$p"; }; done )
@@ -201,6 +203,8 @@ if [ "$LIVE" = 1 ]; then
   t "Claude 안 /level 틀린 코드: 그대로 Level2" eq "$(cat "$C/tutor/level")" 2
   cl '/level 1' >/dev/null
   t "Claude 안 /level 1: 코드 없이 내림" eq "$(cat "$C/tutor/level")" 1
+  cl '/explain 리스트' >/dev/null
+  t "Claude: /explain 이 공부 기록(학습 기록)을 남김" grep -q "$(printf '\texplain\t')" "$C/tutor/memory/log.tsv"
 else
   if [ -n "$NOCLAUDE" ]; then rep "  건너뜀  실제 Claude 확인: ${NOCLAUDE}"; else rep "  실제 Claude 시험은 건너뛰었어요(--no-live)."; fi
 fi

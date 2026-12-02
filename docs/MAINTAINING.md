@@ -7,13 +7,31 @@
 | `kit/CLAUDE.md` | 전역 튜터 규칙. 첫 줄 `<!-- claude-tutor -->`로 키트 파일인지 알아봐요 |
 | `kit/hooks/` | `prompt_gate.sh`(요청 거르기), `bash_guard.sh`(명령 우회 막기), `version_check.sh`(시작 줄) |
 | `kit/levels/` | `level-1.json`~`level-3.json`. `tools/gen_levels.py`가 만들어요 |
-| `kit/skills/` | 학습 명령 5가지 |
+| `kit/skills/` | 학습 명령 7가지와 `/level`. 기록은 `claude-tutor memo`로만 남겨요 |
 | `kit/bin/` | `claude-tutor` 명령, 상태줄 |
 | `learned.md` | 배운 범위. `tools/build_learned.py`가 만들어요 |
+| `errors.md` | 오류와 챕터 찾기표. 교안 챕터 README의 "문제 해결" 표 첫 칸에서 `tools/build_errors.py`가 만들어요. 고치는 방법은 넣지 않아요 |
 | `progress.json` | `chapter`(진도), `seen`(교안에서 마지막으로 본 챕터), `auto_release`(새 챕터가 오면 릴리스까지 할지) |
 | `not_yet.json` | 아직 안 배운 것 목록 |
 | `tools/sync_progress.py` | 교안 `curriculum.json`을 보고 진도와 `learned.md`를 맞춰요. `sync.yml`이 매일 불러요 |
 | `tools/test_kit.sh` | 가짜 HOME에 설치해서 시험해요 |
+
+## 수강생 PC에 남는 파일
+
+| 파일 | 담는 것 | 쓰는 쪽 | 업데이트 | 지우기 |
+| --- | --- | --- | --- | --- |
+| `tutor/memory/log.tsv` | 학습 기록. 시각, 종류, 챕터, 주제, 결과를 탭으로 한 줄씩 | 학습 명령이 `memo log`, 단계 바꾸기 | 그대로 둬요 | 오답노트나 복습 노트가 있으면 같이 옮겨요 |
+| `tutor/memory/wrong.md` | 오답노트. 번호(W001), 문제, 내 답, 짚을 점 | `/quiz`가 `memo wrong add`, 지울 때 `memo wrong drop` | 그대로 둬요 | 물어서 `~/claude-tutor-notes-날짜/`로 옮겨요(`--yes`도 옮겨요) |
+| `tutor/memory/recap/날짜.md` | 복습 노트. 같은 날 두 번이면 이어 붙여요 | `/wrapup`이 `memo recap` | 그대로 둬요 | 위와 같아요 |
+| `tutor/memory/FORMAT`, `.gitignore` | 기록 형식 번호 1, Git 제외 `*` | 설치 | 없을 때만 만들어요 | 지워요 |
+| `tutor/level`, `focus_until`, `VERSION`, `LATEST`, `project`, `created_files` | 단계, 집중 끝 시각, 버전, 폴더 설치 표시, 새로 만든 셸 파일 | 설치, 명령, 시작 hook | 단계는 유지 | 지워요 |
+| `tutor/backup/` | 설치 전 설정, 단계를 바꿀 때마다 settings | 설치, `level` | 하나 더 쌓여요 | 되돌린 뒤 지워요 |
+| `.claude/.gitignore` (폴더 설치만) | `*`. 연습 폴더에서 `git add .`를 쳐도 키트 설정이 커밋되지 않게 | 설치(없을 때만) | 그대로 | 설치가 만든 것만 지워요 |
+
+- 기록 쓰기는 `claude-tutor memo log|wrong|recap`, 읽기는 `memo show wrong|log 오늘|일수 [종류]|recap [날짜]|errors 단어`예요.
+- 칸 길이: 주제 40자, 결과 80자, 문제와 답 200자, 복습 노트 4,000자. 비밀값처럼 보이는 글자는 `[가림]`으로 바꿔요.
+- 학습 기록은 90일 또는 3,000줄을 넘으면 오래된 줄부터 지워요.
+- `bash_guard.sh`는 `memo`를 정해진 모양(키트 명령으로 시작, 내용은 작은따옴표 안, 따옴표 밖에 `; & | < > $` 백틱 `\` 없음)일 때만 통과시켜요. `uninstall`, `focus`, `notes --clear`, `--skill` 없는 `level`은 Claude가 못 쳐요.
 
 ## 자주 하는 일
 

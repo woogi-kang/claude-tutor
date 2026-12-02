@@ -14,7 +14,9 @@ GIT_DENY = [
 # 키트 설정과 프로젝트의 .claude 폴더(hook을 끄는 disableAllHooks 등)는 어느 단계에서도 못 고쳐요.
 CLAUDE_DENY = ["Edit(~/.claude/**)", "Edit(**/.claude/**)"]
 ALLOW = ["Read", "Glob", "Grep", "Bash(ls *)", "Bash(pwd)", "Bash(cat *)",
-         "Bash(git status *)", "Bash(git diff *)", "Bash(git log *)", "Bash(uv run *)"]
+         "Bash(git status *)", "Bash(git diff *)", "Bash(git log *)", "Bash(uv run *)",
+         # 공부 기록 명령. bash_guard 가 정해진 모양만 통과시켜요.
+         "Bash(bash ~/.claude/tutor/bin/claude-tutor memo *)"]
 
 COMMON = {
     "$schema": "https://json.schemastore.org/claude-code-settings.json",

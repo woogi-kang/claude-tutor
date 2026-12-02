@@ -57,7 +57,8 @@
       "Bash(git status *)",
       "Bash(git diff *)",
       "Bash(git log *)",
-      "Bash(uv run *)"
+      "Bash(uv run *)",
+      "Bash(bash ~/.claude/tutor/bin/claude-tutor memo *)"
     ],
     "deny": [
       "Edit(**)",
