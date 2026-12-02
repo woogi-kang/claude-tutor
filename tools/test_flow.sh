@@ -42,7 +42,7 @@ t "답이 없으면 설치 취소, 파일 그대로" eq "$(snap "$HOME")" "$BEFO
 
 # 4. 설치
 OUT="$(bash "$R1/install.sh" --yes 2>&1)"
-t "설치 끝 안내에 Level1" bash -c "printf '%s' \"\$1\" | grep -q '0.1.0 · Level1'" _ "$OUT"
+t "설치 끝 안내에 Level1" bash -c "printf '%s' \"\$1\" | grep -q '0.1.0 - Level1'" _ "$OUT"
 t "check 통과" bash "$CT" check
 t "VERSION 0.1.0" eq "$(cat "$HOME/.claude/tutor/VERSION")" 0.1.0
 t "내 스킬 mine 은 그대로" grep -q '내 스킬' "$HOME/.claude/skills/mine/SKILL.md"

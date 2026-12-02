@@ -37,7 +37,7 @@ irm https://github.com/woogi-kang/claude-tutor/releases/latest/download/install.
 
 Claude Code가 없으면 맥은 brew, 윈도우는 winget으로 설치할지 먼저 묻습니다. Enter를 누르면 설치합니다. 맥에 brew가 없다면 [Homebrew](https://brew.sh)를 먼저 설치합니다.
 
-`진행할까요? [y/N]`가 나오면 `y`를 입력합니다. 설치가 끝나면 새 터미널을 열고 `claude`를 실행합니다. Claude Code를 처음 설치했다면 화면 안내대로 로그인합니다. 맨 위에 다음 줄이 보이면 설치가 끝났습니다.
+설치 중 메시지는 Windows 콘솔에서도 깨지지 않도록 영어로 나옵니다. `Continue? [y/N]`가 나오면 `y`를 입력합니다. 설치가 끝나면 새 터미널을 열고 `claude`를 실행합니다. Claude Code를 처음 설치했다면 화면 안내대로 로그인합니다. 맨 위에 다음 줄이 보이면 설치가 끝났습니다.
 
 ```
 claude-tutor 0.1.0 · Level1 견습생
@@ -149,9 +149,9 @@ Claude 입력창이 아니라 터미널에서 실행합니다.
 
 | 증상 | 해결 |
 | --- | --- |
-| `claude 명령을 못 찾았어요` | 맥은 `brew install --cask claude-code`, 윈도우는 `winget install --id Anthropic.ClaudeCode -e`로 Claude Code를 설치하고 새 터미널에서 다시 실행합니다 |
+| `claude command not found` | 맥은 `brew install --cask claude-code`, 윈도우는 `winget install --id Anthropic.ClaudeCode -e`로 Claude Code를 설치하고 새 터미널에서 다시 실행합니다 |
 | PowerShell에서 스크립트를 실행할 수 없다는 메시지가 나옴 | Git Bash에서 `curl` 명령으로 설치합니다 |
-| `Git Bash를 찾지 못했어요` | `winget install --id Git.Git -e`로 Git을 설치하고 새 창에서 다시 실행합니다 |
+| `Git Bash not found` | `winget install --id Git.Git -e`로 Git을 설치하고 새 창에서 다시 실행합니다 |
 | 설치 뒤 `claude-tutor: command not found` | 새 터미널을 엽니다. Git Bash에서는 `source ~/.bashrc`를 실행합니다 |
 | 시작 줄이나 상태줄이 보이지 않음 | Claude를 `/exit`로 종료하고 다시 실행합니다 |
 | 한글 글자 사이가 벌어져 보임 | 한글이 들어 있는 고정폭 글꼴(예: D2Coding)로 터미널 글꼴을 바꿉니다 |

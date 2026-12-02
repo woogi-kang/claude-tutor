@@ -248,6 +248,10 @@ t "스킬 ! 명령에 \$변수 없음(\$ARGUMENTS 만)" no perl -ne 'if ((/^!`/ 
 
 if [ -n "$PY" ]; then t "install.ps1 이 ASCII 전용이고 최신" "$PY" "$ROOT/tools/build_ps1.py" --check
 else t "install.ps1 이 ASCII 전용(파이썬이 없어 최신인지는 건너뜀)" no perl -ne '$c=1 if /[^\x00-\x7F]/; END { exit($c ? 0 : 1) }' "$ROOT/install.ps1"; fi
+# 설치, 업데이트, 제거 스크립트는 메시지가 영어이고 파일이 ASCII 전용이어야 해요(윈도우 콘솔은 한글이 깨질 수 있어요).
+for f in install.sh install.ps1 kit/uninstall.sh instructor/selftest.ps1; do
+  t "$f 이 ASCII 전용" no perl -ne '$c=1 if /[^\x00-\x7F]/; END { exit($c ? 0 : 1) }' "$ROOT/$f"
+done
 
 t "Level1 은 입력 추천 끔" grep -q '"promptSuggestionEnabled": false' "$ROOT/kit/levels/level-1.json"
 t "Level2 는 입력 추천 끔" grep -q '"promptSuggestionEnabled": false' "$ROOT/kit/levels/level-2.json"

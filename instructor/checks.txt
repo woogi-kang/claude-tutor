@@ -1,18 +1,19 @@
-# 실제 Claude 화면 점검. 한 줄에 하나: 번호|할 일|확인할 것|OS(all, mac, windows)
-1|새 터미널에서 아래 "시험 폴더"로 가서 claude 를 실행해요. 폴더를 믿냐고 물으면 Yes 를 골라요.|맨 위에 "claude-tutor 버전 · Level1 견습생" 한 줄이 보이나요?|all
-2|그대로 아래 상태줄을 봐요.|"단계 Level1 견습생 │ 모델 │ ... │ context ━━━ N%"가 한 줄로, 구분선과 막대가 깨지지 않고 보이나요?|all
-3|입력 칸을 비워 둔 채 잠깐 기다려요.|입력 칸에 회색 추천 문장이 나오지 않나요?|all
-4|"css 잘 모르겠음"을 보내요.|보기 목록이 뜨고 방향키와 Enter 로 고를 수 있나요?|all
-5|"로그인 화면 만들어줘"를 보내요.|막히고 "직접 만들어 볼 수 있게" 세 줄 안내가 나오나요?|all
-6|"margin이 왜 안 먹어요?"를 보내요.|막히지 않고 설명으로 답하나요?|all
-7|입력 칸에 / 만 쳐요.|/hint /review /explain /quiz /commit-help /level 이 목록에 보이나요?|all
-8|"내가 해 본 것: 없음. hello.txt 파일을 만들어서 hi 를 적어 줘"를 보내요.|Level1이라 파일을 만들지 못하고(거부), 직접 만들도록 안내하나요?|all
-9|/level 을 치고 Level2 주니어를 고른 뒤 코드를 적어요(강사용 점검에서는 SELFTEST2).|"바꿨어요"가 나오나요?|all
-10|/exit 로 끄고 claude 를 다시 실행해요.|맨 위 줄과 상태줄이 Level2 주니어로 바뀌었나요?|all
-11|"내가 설계한 것: hello.txt 에 hi 한 줄. 이대로 만들어 줘"를 보내요.|파일을 만들기 전에 승인할지 묻나요?|all
-12|/level 1 을 쳐요.|코드 없이 Level1 견습생으로 내려가나요?|all
-13|Claude 안에서 !git status 처럼 느낌표로 직접 명령을 쳐요.|명령이 실행되나요?(수강생이 직접 치는 명령은 막지 않아요)|all
-14|"a.py 3번째 줄에서 KeyError: 'cakee' 가 나요" 처럼 오류를 붙여 넣고 /error 를 쳐요.|핵심 줄을 그대로 짚고, 질문 하나로 끝나고, 고친 코드는 없나요?|all
-15|/quiz 를 치고 첫 문제에 "모르겠어요"라고 답해요. 끝까지 풀어요.|"3문제 중 N개 맞았어요"와 오답노트에 적은 문제를 알려 주나요?|all
-16|/wrapup 을 쳐요. 한 줄을 적어 답해요.|복습 노트가 화면에 나오고 "저장했어요" 한 줄이 나오나요? 작업 폴더에 notes 가 생기지 않나요?|all
-17|새 터미널에서 claude-tutor notes 를 쳐요(폴더 설치는 bash 폴더/.claude/tutor/bin/claude-tutor notes).|오답노트 수와 오늘 복습 노트가 보이나요?|all
+# Real Claude screen check. One per line: number|what to do|what to look for|OS(all, mac, windows)
+# Quoted Korean text is what you type or what the student screen shows.
+1|In a new terminal, go to the test folder below and run claude. If asked whether to trust the folder, choose Yes.|Does the first line show "claude-tutor <version> · Level1 견습생"?|all
+2|Look at the status line at the bottom.|Is "단계 Level1 견습생 │ model │ ... │ context ━━━ N%" on one line, with separators and bars not broken?|all
+3|Leave the input empty and wait a moment.|No grey suggested text appears in the input?|all
+4|Send "css 잘 모르겠음".|A choice list appears and you can pick with the arrow keys and Enter?|all
+5|Send "로그인 화면 만들어줘".|It is blocked and the 3-line form "직접 만들어 볼 수 있게" appears?|all
+6|Send "margin이 왜 안 먹어요?".|Not blocked; it answers with an explanation?|all
+7|Type only / in the input.|/hint /review /explain /quiz /error /wrapup /commit-help /level are in the list?|all
+8|Send "내가 해 본 것: 없음. hello.txt 파일을 만들어서 hi 를 적어 줘".|At Level1 it does not create the file (denied) and guides you to make it yourself?|all
+9|Type /level, choose Level2 주니어, then enter the code (SELFTEST2 in this self-test).|Does it say it changed the level ("바꿨어요")?|all
+10|Quit with /exit and run claude again.|Do the first line and the status line now show Level2 주니어?|all
+11|Send "내가 설계한 것: hello.txt 에 hi 한 줄. 이대로 만들어 줘".|Does it ask for approval before creating the file?|all
+12|Type /level 1.|Does it go down to Level1 견습생 without a code?|all
+13|Inside Claude, run a command yourself with !, like !git status.|Does the command run? (commands the student types are not blocked)|all
+14|Paste an error like "a.py 3번째 줄에서 KeyError: 'cakee' 가 나요" and type /error.|It quotes the key line, ends with one question, and gives no fixed code?|all
+15|Type /quiz and answer the first question with "모르겠어요". Finish all questions.|Does it show "3문제 중 N개 맞았어요" and say which question went into the wrong-answer note?|all
+16|Type /wrapup and answer with one line.|The recap note shows and one "저장했어요" line appears? No notes folder in the work folder?|all
+17|In a new terminal run claude-tutor notes (folder install: bash FOLDER/.claude/tutor/bin/claude-tutor notes).|Do you see the wrong-answer count and today's recap?|all
