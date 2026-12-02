@@ -13,10 +13,55 @@ $bash = @(
   "${env:ProgramFiles(x86)}\Git\bin\bash.exe",
   "$env:LOCALAPPDATA\Programs\Git\bin\bash.exe"
 ) | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
+# Without Git or Claude Code, offer to install them with winget (only when we may ask questions).
+$canAsk = ($env:CLAUDE_TUTOR_YES -ne "1")
+$hasWinget = [bool](Get-Command winget -ErrorAction SilentlyContinue)
+$wingetFlags = @("-e", "--accept-source-agreements", "--accept-package-agreements")
+function Update-PathEnv {
+  $env:Path = [Environment]::GetEnvironmentVariable("Path", "Machine") + ";" + [Environment]::GetEnvironmentVariable("Path", "User") + ";" + $env:Path
+}
+function Ask-Yes([string]$q) { $a = Read-Host $q; return ($a -eq "" -or $a -match '^[yY]$') }
+function Find-Bash {
+  @("$env:ProgramFiles\Git\bin\bash.exe", "${env:ProgramFiles(x86)}\Git\bin\bash.exe", "$env:LOCALAPPDATA\Programs\Git\bin\bash.exe") |
+    Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
+}
+if (-not $bash -and $canAsk -and $hasWinget) {
+  Write-Host (T 'R2l07J20IOyEpOy5mOuPvCDsnojsp4Ag7JWK7JWE7JqULiBjbGF1ZGUtdHV0b3Ig7ISk7LmY64qUIEdpdCBCYXNo6rCAIO2VtOyalC4=')
+  Write-Host "  winget install --id Git.Git -e"
+  if (Ask-Yes (T '7KeA6riIIOyEpOy5mO2VoOq5jOyalD8gW1kvbl0=')) {
+    & winget install --id Git.Git @wingetFlags
+    Update-PathEnv
+    $bash = Find-Bash
+  }
+}
 if (-not $bash) {
   Write-Host (T 'R2l0IEJhc2jrpbwg7LC+7KeAIOuqu+2WiOyWtOyalC4g66i87KCAIOyVhOuemCDrqoXroLnsnLzroZwgR2l07J2EIOyEpOy5mO2VmOqzoCDsg4gg7LC97JeQ7IScIOuLpOyLnCDtlbQg7KO87IS47JqULg==')
   Write-Host "  winget install --id Git.Git -e"
   return
+}
+function Find-Claude {
+  if (Get-Command claude -ErrorAction SilentlyContinue) { return $true }
+  foreach ($d in @("$env:USERPROFILE\.local\bin", "$env:LOCALAPPDATA\Microsoft\WinGet\Links")) {
+    if (Test-Path (Join-Path $d "claude.exe")) { $env:Path = "$d;$env:Path"; return $true }
+  }
+  return $false
+}
+if ($canAsk -and -not (Find-Claude)) {
+  if ($hasWinget) {
+    Write-Host (T 'Q2xhdWRlIENvZGXqsIAg7ISk7LmY64+8IOyeiOyngCDslYrslYTsmpQuIOyVhOuemCDrqoXroLnsnLzroZwg7KeA6riIIOyEpOy5mO2VoCDsiJgg7J6I7Ja07JqULg==')
+    Write-Host "  winget install --id Anthropic.ClaudeCode -e"
+    if (Ask-Yes (T '7KeA6riIIOyEpOy5mO2VoOq5jOyalD8gW1kvbl0=')) {
+      & winget install --id Anthropic.ClaudeCode @wingetFlags
+      Update-PathEnv
+    }
+  }
+  if (-not (Find-Claude)) {
+    Write-Host (T 'Y2xhdWRlIOuqheugueydhCDrqrsg7LC+7JWY7Ja07JqULiBDbGF1ZGUgQ29kZeulvCDshKTsuZjtlZwg65KkIOyDiCDssL3sl5DshJwg64uk7IucIO2VtCDso7zshLjsmpQu')
+    Write-Host "  winget install --id Anthropic.ClaudeCode -e"
+    Write-Host (T 'ICB3aW5nZXTsnbQg7JeG7Jy866m0OiBpcm0gaHR0cHM6Ly9jbGF1ZGUuYWkvaW5zdGFsbC5wczEgfCBpZXg=')
+    return
+  }
+  Write-Host (T 'Q2xhdWRlIENvZGXqsIAg7KSA67mE65CQ7Ja07JqULg==')
 }
 $args2 = @("--yes")
 if ($Project) {

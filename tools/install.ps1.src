@@ -13,10 +13,55 @@ $bash = @(
   "${env:ProgramFiles(x86)}\Git\bin\bash.exe",
   "$env:LOCALAPPDATA\Programs\Git\bin\bash.exe"
 ) | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
+# Without Git or Claude Code, offer to install them with winget (only when we may ask questions).
+$canAsk = ($env:CLAUDE_TUTOR_YES -ne "1")
+$hasWinget = [bool](Get-Command winget -ErrorAction SilentlyContinue)
+$wingetFlags = @("-e", "--accept-source-agreements", "--accept-package-agreements")
+function Update-PathEnv {
+  $env:Path = [Environment]::GetEnvironmentVariable("Path", "Machine") + ";" + [Environment]::GetEnvironmentVariable("Path", "User") + ";" + $env:Path
+}
+function Ask-Yes([string]$q) { $a = Read-Host $q; return ($a -eq "" -or $a -match '^[yY]$') }
+function Find-Bash {
+  @("$env:ProgramFiles\Git\bin\bash.exe", "${env:ProgramFiles(x86)}\Git\bin\bash.exe", "$env:LOCALAPPDATA\Programs\Git\bin\bash.exe") |
+    Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
+}
+if (-not $bash -and $canAsk -and $hasWinget) {
+  Write-Host K"Git이 설치돼 있지 않아요. claude-tutor 설치는 Git Bash가 해요."
+  Write-Host "  winget install --id Git.Git -e"
+  if (Ask-Yes K"지금 설치할까요? [Y/n]") {
+    & winget install --id Git.Git @wingetFlags
+    Update-PathEnv
+    $bash = Find-Bash
+  }
+}
 if (-not $bash) {
   Write-Host K"Git Bash를 찾지 못했어요. 먼저 아래 명령으로 Git을 설치하고 새 창에서 다시 해 주세요."
   Write-Host "  winget install --id Git.Git -e"
   return
+}
+function Find-Claude {
+  if (Get-Command claude -ErrorAction SilentlyContinue) { return $true }
+  foreach ($d in @("$env:USERPROFILE\.local\bin", "$env:LOCALAPPDATA\Microsoft\WinGet\Links")) {
+    if (Test-Path (Join-Path $d "claude.exe")) { $env:Path = "$d;$env:Path"; return $true }
+  }
+  return $false
+}
+if ($canAsk -and -not (Find-Claude)) {
+  if ($hasWinget) {
+    Write-Host K"Claude Code가 설치돼 있지 않아요. 아래 명령으로 지금 설치할 수 있어요."
+    Write-Host "  winget install --id Anthropic.ClaudeCode -e"
+    if (Ask-Yes K"지금 설치할까요? [Y/n]") {
+      & winget install --id Anthropic.ClaudeCode @wingetFlags
+      Update-PathEnv
+    }
+  }
+  if (-not (Find-Claude)) {
+    Write-Host K"claude 명령을 못 찾았어요. Claude Code를 설치한 뒤 새 창에서 다시 해 주세요."
+    Write-Host "  winget install --id Anthropic.ClaudeCode -e"
+    Write-Host K"  winget이 없으면: irm https://claude.ai/install.ps1 | iex"
+    return
+  }
+  Write-Host K"Claude Code가 준비됐어요."
 }
 $args2 = @("--yes")
 if ($Project) {

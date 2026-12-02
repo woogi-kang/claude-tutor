@@ -33,6 +33,8 @@
    ```
 
    `claude auth status` 결과에 `"loggedIn": true`가 보이면 준비된 상태입니다.
+
+   Claude Code가 없다면 맥은 `brew install --cask claude-code`, 윈도우는 `winget install --id Anthropic.ClaudeCode -e`로 설치하고 `claude`를 실행해 로그인합니다. 학습자용 설치 스크립트는 이 설치를 직접 물어보고 진행합니다.
 2. 맥은 기본 터미널을 씁니다. Windows는 Git이 설치되어 있어야 합니다. Git이 없다면 `winget install --id Git.Git -e`로 설치합니다.
 3. 켜 둔 Claude Code 창을 모두 닫습니다. 시험하는 동안에는 그 창에도 튜터 규칙이 적용됩니다.
 

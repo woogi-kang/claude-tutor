@@ -31,7 +31,45 @@ die() { say "설치를 멈췄어요: $*"; exit 1; }
 sha() { if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1" | cut -d' ' -f1; else shasum -a 256 "$1" | cut -d' ' -f1; fi; }
 
 # 1. 환경 확인
-command -v claude >/dev/null 2>&1 || die "claude 명령을 못 찾았어요. Claude Code를 먼저 설치하고 로그인해 주세요."
+# Claude Code가 없으면 맥은 brew, 윈도우는 winget 으로 설치할지 물어요.
+# 방금 설치했다면 아직 로그인 전이라 끝에 알려 줘요(claude auth status 는 ~/.claude 에 파일을 만들어서 부르지 않아요).
+NEEDLOGIN=0
+OSK="$(uname -s)"
+find_claude() {
+  command -v claude >/dev/null 2>&1 && return 0
+  local la="${LOCALAPPDATA:-}" d
+  [ -n "$la" ] && command -v cygpath >/dev/null 2>&1 && la="$(cygpath -u "$la")"
+  for d in "$HOME/.local/bin" /opt/homebrew/bin /usr/local/bin ${la:+"$la/Microsoft/WinGet/Links"}; do
+    if [ -x "$d/claude" ] || [ -x "$d/claude.exe" ]; then PATH="$d:$PATH"; export PATH; return 0; fi
+  done
+  return 1
+}
+if ! find_claude; then
+  ICMD=""
+  case "$OSK" in
+    Darwin) command -v brew >/dev/null 2>&1 && ICMD="brew install --cask claude-code";;
+    MINGW*|MSYS*|CYGWIN*) command -v winget >/dev/null 2>&1 && ICMD="winget install --id Anthropic.ClaudeCode -e --accept-source-agreements --accept-package-agreements";;
+  esac
+  if [ -n "$ICMD" ] && [ "$YES" != "1" ]; then
+    say "Claude Code가 설치돼 있지 않아요. 아래 명령으로 지금 설치할 수 있어요."
+    say "  $ICMD"
+    printf '지금 설치할까요? [Y/n] '
+    read -r ans < /dev/tty 2>/dev/null || ans=n
+    case "$ans" in ""|y|Y) $ICMD || die "Claude Code 설치에 실패했어요. 위 메시지를 확인해 주세요.";; *) die "Claude Code를 먼저 설치한 뒤 다시 실행해 주세요.";; esac
+    find_claude || die "Claude Code는 설치했지만 claude 명령을 아직 못 찾았어요. 새 터미널을 열고 설치 명령을 다시 실행해 주세요."
+    say "Claude Code를 설치했어요."; NEEDLOGIN=1
+  else
+    case "$OSK" in
+      Darwin) die "claude 명령을 못 찾았어요. 먼저 Claude Code를 설치해 주세요.
+  Homebrew가 있으면: brew install --cask claude-code
+  없으면: curl -fsSL https://claude.ai/install.sh | bash";;
+      MINGW*|MSYS*|CYGWIN*) die "claude 명령을 못 찾았어요. 먼저 Claude Code를 설치해 주세요.
+  winget install --id Anthropic.ClaudeCode -e
+  winget이 없으면 PowerShell에서: irm https://claude.ai/install.ps1 | iex";;
+      *) die "claude 명령을 못 찾았어요. 먼저 Claude Code를 설치해 주세요: curl -fsSL https://claude.ai/install.sh | bash";;
+    esac
+  fi
+fi
 for c in grep sed awk cp; do command -v "$c" >/dev/null 2>&1 || die "$c 가 없어요. Git Bash나 맥 터미널에서 실행해 주세요."; done
 
 # 2. 키트 파일 위치 찾기 (로컬 폴더, 환경변수, 릴리스 내려받기 순서)
@@ -166,3 +204,4 @@ if [ -n "$PROJECT" ]; then
 else
   say "설치를 마쳤어요. 새 터미널에서 claude 를 실행하면 맨 위에 claude-tutor $VERSION · Level$LEVEL 줄이 보여요."
 fi
+if [ "$NEEDLOGIN" = 1 ]; then say "Claude Code에 아직 로그인하지 않았어요. claude 를 처음 실행하면 나오는 안내대로 로그인해 주세요."; fi
