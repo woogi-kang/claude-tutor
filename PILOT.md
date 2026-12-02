@@ -12,7 +12,9 @@
 ## Claude 화면
 
 - [ ] `claude`를 실행하면 맨 위에 `claude-tutor 0.1.0 · Level1` 한 줄이 보이는지
-- [ ] 아래 상태줄에 `Level1 · 모델 · 브랜치 · ctx · 5h · 7d`가 보이는지(팀 요금제에서 5h, 7d 칸이 나오는지)
+- [ ] 아래 상태줄에 `단계 Level1 │ 모델 │ 브랜치 │ context │ 남은 주간 한도`가 한 줄로, 구분선과 막대가 깨지지 않고 보이는지(팀 요금제에서 한도 칸이 나오는지)
+- [ ] "css 잘 모르겠음"을 보내면 보기 목록이 뜨고 방향키로 고를 수 있는지
+- [ ] Level1에서 입력 칸에 회색 추천 문장이 안 나오는지(`/config`의 Prompt suggestions가 off)
 - [ ] "로그인 화면 만들어줘"가 막히고 세 줄 안내가 나오는지
 - [ ] "margin이 왜 안 먹어요?"는 그대로 답하는지
 - [ ] `/hint`, `/review 파일`, `/explain`, `/quiz 파일`, `/commit-help`가 목록에 보이고 동작하는지
@@ -21,11 +23,18 @@
 - [ ] 윈도우에서 PowerShell 도구가 켜진 경우 `git commit`이 막히는지
 - [ ] VS Code 확장에서도 같은 규칙이 적용되는지
 
+## 폴더 설치 (강사 시험용)
+
+- [ ] 맥에서 `bash install.sh --project ~/tutor-test` 뒤 전역 `~/.claude`와 `~/.zshrc`가 그대로인지
+- [ ] 윈도우 PowerShell에서 `.\install.ps1 -Project C:\tutor-test`의 한글 안내가 깨지지 않는지
+- [ ] `uninstall.sh`로 지운 뒤 폴더 안 원래 파일만 돌아오는지
+
 ## 단계
 
 - [ ] 수업에서 알려 준 코드로 `claude-tutor level 2 --code 코드`, Claude를 다시 켠 뒤 시작 줄이 `Level2`인지
 - [ ] Level2에서 파일을 고칠 때마다 승인 질문이 나오는지
 - [ ] `claude-tutor level 1`로 내린 뒤 다시 Level1 규칙인지
+- [ ] Level3에서 입력 칸 회색 추천이 다시 켜지는지
 
 ## 막힌 문장 모으기
 

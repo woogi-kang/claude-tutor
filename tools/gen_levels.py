@@ -37,6 +37,8 @@ def make(level):
     else:
         perms.update(defaultMode="acceptEdits", allow=ALLOW, deny=CLAUDE_DENY + GIT_DENY)
     d = dict(COMMON)
+    # 입력 칸에 회색으로 뜨는 다음 입력 추천은 답을 미리 보여 줄 수 있어서 Level1~2에서 꺼요.
+    d["promptSuggestionEnabled"] = level == 3
     d["permissions"] = perms
     return d
 

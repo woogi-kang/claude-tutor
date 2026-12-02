@@ -167,6 +167,10 @@ t "변수 바로 뒤에 한글·기호 없음" no grep -nP '\$[A-Za-z_][A-Za-z_0
 
 t "install.ps1 이 ASCII 전용이고 최신" python3 "$ROOT/tools/build_ps1.py" --check
 
+t "Level1 은 입력 추천 끔" grep -q '"promptSuggestionEnabled": false' "$ROOT/kit/levels/level-1.json"
+t "Level2 는 입력 추천 끔" grep -q '"promptSuggestionEnabled": false' "$ROOT/kit/levels/level-2.json"
+t "Level3 은 입력 추천 켬" grep -q '"promptSuggestionEnabled": true' "$ROOT/kit/levels/level-3.json"
+
 # 설정 파일 문법
 for f in "$ROOT"/kit/levels/*.json "$ROOT"/progress.json "$ROOT"/not_yet.json; do
   t "JSON 문법 $(basename $f)" python3 -c "import json,sys;json.load(open('$f'))"

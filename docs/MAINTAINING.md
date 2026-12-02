@@ -59,3 +59,18 @@
 ## install.ps1 고치기
 
 `install.ps1`은 직접 고치지 않아요. `tools/install.ps1.src`를 고친 뒤 `python3 tools/build_ps1.py`를 입력해요. 한글 문장은 `K"..."`로 적으면 Base64로 바뀌어 ASCII 전용 파일이 돼요. Windows PowerShell 5.1이 BOM 없는 파일을 CP949로 읽어 한글이 깨지는 것을 막으려는 거예요.
+
+## 셸 스크립트 주의
+
+- 맥 기본 bash는 3.2예요. `$변수` 바로 뒤에 한글이나 `│` 같은 글자를 붙이면 변수 이름으로 읽혀 글자가 깨져요. 늘 `${변수}`로 감싸요. `tools/test_kit.sh`가 이 모양을 찾아내요.
+- sed는 맥(BSD)과 리눅스(GNU)에서 모두 도는 `-E` 문법만 써요. `\|`는 맥에서 안 돼요.
+
+## 상태줄
+
+- Claude Code가 넘기는 JSON에서 `context_window.used_percentage`와 `rate_limits.five_hour`, `rate_limits.seven_day`의 `used_percentage`를 읽어요. `context_window` 안에 `current_usage { }`가 한 겹 더 있어요.
+- 요금제에 따라 `five_hour`나 `rate_limits` 전체가 빠져요. 빠진 칸은 그리지 않아요.
+- 사용 한도는 `100 - used_percentage`로 남은 만큼 보여요.
+
+## 입력 칸 추천
+
+`promptSuggestionEnabled`를 Level1~2는 `false`, Level3은 `true`로 둬요. `tools/gen_levels.py`에서 정해요.

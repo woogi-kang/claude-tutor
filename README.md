@@ -32,6 +32,8 @@
 | 코드에 오류가 있을 때 | Claude가 파일을 고쳐요 | 어디를 보면 되는지 힌트만 주고, 수정은 직접 해요 |
 | 커밋할 때 | Claude가 메시지를 쓰고 커밋해요 | 메시지 작성과 커밋 모두 직접 해요. "커밋 메시지 써 줘"에는 `/commit-help`를 안내해요 |
 | 아직 안 배운 문법 | 가리지 않고 써요 | 배운 문법으로만 예시를 들고, 필요하면 "아직 안 배운 문법"이라고 알려 줘요 |
+| "CSS 잘 모르겠어요"처럼 막연할 때 | 긴 설명을 바로 시작해요 | 어디가 막혔는지 보기 목록을 띄워요. 방향키와 Enter로 바로 골라요 |
+| 입력 칸의 회색 추천 문장 | 다음에 칠 말을 미리 보여 줘요 | Level1~2에서는 꺼요. 퀴즈 답이 미리 보이지 않게 해요 |
 
 **만들어 달라는 요청** (Level1): `.card 를 가운데 정렬하는 CSS 만들어줘`
 
@@ -56,6 +58,19 @@
 그 박스의 padding 값을 0으로 바꿨다가, 되돌린 뒤 이번엔 margin을 40px로 바꿔 보세요.
 두 번 각각 화면에서 무엇이 달라졌나요?
 ```
+
+**막연한 질문**: `css 잘 모르겠음`
+
+```
+CSS에서 지금 어디가 제일 막히나요?
+❯ 1. 처음부터 모르겠어요
+  2. 선택자(class 등)
+  3. 박스 모델
+  4. 배치(flex·grid)
+  5. Type something.
+```
+
+방향키로 고르고 Enter를 누르면 돼요. 맞는 보기가 없으면 `Type something.`을 골라 직접 적어요. 보기를 띄울 수 없는 화면에서는 번호 목록으로 나오고, 번호만 보내도 이어 가요.
 
 ## 설치
 
@@ -124,7 +139,7 @@ bash install.sh --project ~/tutor-test
 - 키트 파일은 `~/tutor-test/.claude/` 안에만 생겨요. 셸 설정(PATH)도 고치지 않아요.
 - 그 폴더에서 `claude`를 처음 실행하면 폴더를 믿을지 묻는 창이 떠요. 믿는다고 골라야 hook과 상태줄이 켜져요.
 - 전역 `~/.claude/CLAUDE.md`와 전역 설정도 같이 읽혀요. 튜터 규칙과 섞일 수 있어요.
-- 키트 명령은 `bash ~/tutor-test/.claude/tutor/bin/claude-tutor status`처럼 경로를 적어 입력해요.
+- 키트 명령은 `bash ~/tutor-test/.claude/tutor/bin/claude-tutor status`처럼 경로를 적어 입력해요. `level`, `update`도 같은 방법으로 쓰고, 그 폴더 설정만 바뀌어요.
 - 지울 때는 `bash ~/tutor-test/.claude/tutor/uninstall.sh`를 입력해요. 폴더 안 원래 파일은 되돌리고 전역 설치는 그대로 둬요.
 - 폴더 경로에 띄어쓰기가 있으면 설치하지 않아요.
 
@@ -134,7 +149,7 @@ Windows PowerShell에서는 받은 키트 폴더에서 아래처럼 입력해요
 .\install.ps1 -Project C:\tutor-test
 ```
 
-지울 때는 Git Bash에서 `bash /c/tutor-test/.claude/tutor/uninstall.sh`를 입력해요.
+키트 폴더 안에서 실행하면 그 폴더의 `install.sh`로 설치해요. 지울 때는 Git Bash에서 `bash /c/tutor-test/.claude/tutor/uninstall.sh`를 입력해요.
 
 스크립트 내용을 먼저 확인하고 싶다면 내려받아 읽어 본 뒤 실행해요.
 
@@ -360,6 +375,7 @@ stateDiagram-v2
 | 코드 제안 | 비슷한 짧은 예시만 | 내가 설계를 먼저 설명하면 20줄 안팎 | 제한 없음 |
 | 파일 만들기와 수정 | 안 해요 | 내가 설계를 말한 뒤, 승인할 때마다 | 작업 폴더 안에서 자유롭게 |
 | "만들어줘" 요청 | 세 줄 양식 안내 | "전부", "통째로" 같은 요청만 양식 안내 | 그대로 처리 |
+| 입력 칸 회색 추천 | 꺼요 | 꺼요 | 켜요 |
 | 커밋과 푸시 | 직접 해요 | 직접 해요 | 직접 해요 |
 
 ```bash
@@ -402,6 +418,9 @@ Claude 입력창이 아니라 터미널에서 입력해요.
 | `curl: (60) SSL certificate problem` | 학교나 회사 네트워크가 연결을 막고 있어요. 릴리스 페이지에서 `claude-tutor.tar.gz`를 내려받아 압축을 풀고 `bash install.sh`를 입력해요 |
 | 설치 뒤 `claude-tutor: command not found` | 새 터미널을 열어요. Git Bash에서는 `source ~/.bashrc`를 입력해요 |
 | 시작 줄이나 상태줄이 안 보여요 | Claude를 `/exit`로 종료하고 다시 실행해요 |
+| 상태줄에 context와 남은 한도가 안 보여요 | 첫 답이 온 뒤에 나와요. 남은 한도는 요금제에 따라 Claude Code가 보내지 않을 수 있어요 |
+| 한글 글자 사이가 벌어져 보여요 | 터미널 글꼴에 한글이 없어서 그래요. 한글이 있는 고정폭 글꼴(예: D2Coding)로 바꿔요 |
+| 폴더 설치 뒤 hook과 상태줄이 안 켜져요 | 그 폴더에서 처음 `claude`를 켤 때 폴더를 믿는다고 골라야 해요 |
 | 안내 앞에 `UserPromptSubmit operation blocked by hook:` 영어 줄이 붙어요 | Claude Code가 붙이는 줄이에요. 그 아래 한국어 안내를 따라 하면 돼요 |
 | 평범한 질문인데 양식이 나와요 | 그 문장을 질문방에 알려 주세요 |
 | 그 밖의 문제 | `claude-tutor check` 결과를 질문방에 붙여 넣어요 |
