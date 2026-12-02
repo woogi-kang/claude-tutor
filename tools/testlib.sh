@@ -10,3 +10,5 @@ strip_ansi() { perl -pe 's/\e\[[0-9;]*m//g'; }
 json_file_ok() { "$PY" -c 'import json,sys;json.load(sys.stdin)' < "$1"; }
 json_str_ok() { printf '%s' "$1" | "$PY" -c 'import json,sys;json.load(sys.stdin)'; }
 tmo() { local s="$1"; shift; if command -v timeout >/dev/null 2>&1; then timeout "$s" "$@"; else perl -e 'alarm shift; exec @ARGV' "$s" "$@"; fi; }
+# curl 에 줄 file:// 주소. 윈도우 curl 은 /tmp/... 같은 Git Bash 경로를 몰라서 C:/... 로 바꿔요.
+fileurl() { if command -v cygpath >/dev/null 2>&1; then printf 'file:///%s' "$(cygpath -m "$1")"; else printf 'file://%s' "$1"; fi; }

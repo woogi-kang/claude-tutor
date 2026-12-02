@@ -113,11 +113,11 @@ SLR="$(echo '{"model":{"display_name":"Fable 5.2"},"context_window":{"total_inpu
 t "상태줄 겹친 칸에서도 context 5%" bash -c "echo '$SLR' | grep -q 'context ━━━━━━━━━━ 5%'"
 t "상태줄 5시간 한도가 없으면 남은 주간 81% 보임" bash -c "echo '$SLR' | grep -q '남은 주간 한도 ━━━━━━━━━━ 81%'"
 echo "9.9.9" > "$W/LATEST"
-VC="$(TUTOR_LATEST_URL="file://$W/LATEST" bash "$HOME/.claude/tutor/hooks/version_check.sh")"
+VC="$(TUTOR_LATEST_URL="$(fileurl "$W/LATEST")" bash "$HOME/.claude/tutor/hooks/version_check.sh")"
 t "시작 안내에 Level1" bash -c "echo '$VC' | grep -q 'Level1'"
 t "낮은 버전이면 업데이트 안내" bash -c "echo '$VC' | grep -q '새 버전 9.9.9'"
 cp "$HOME/.claude/tutor/VERSION" "$W/VER.bak"; echo "2026.12.1.2" > "$HOME/.claude/tutor/VERSION"; echo "0.1.0" > "$W/LATEST"
-VCD="$(TUTOR_LATEST_URL="file://$W/LATEST" bash "$HOME/.claude/tutor/hooks/version_check.sh")"
+VCD="$(TUTOR_LATEST_URL="$(fileurl "$W/LATEST")" bash "$HOME/.claude/tutor/hooks/version_check.sh")"
 t "날짜 버전에서 0.1.0 으로도 업데이트 안내" bash -c "echo '$VCD' | grep -q '새 버전 0.1.0'"
 cp "$W/VER.bak" "$HOME/.claude/tutor/VERSION"
 VC2="$(TUTOR_LATEST_URL="http://127.0.0.1:9/x" bash "$HOME/.claude/tutor/hooks/version_check.sh")"
@@ -170,7 +170,7 @@ t "폴더 제거: 전역 설치 그대로" cmp -s "$HOME/.claude/settings.json" 
 bash "$CT" uninstall --yes >/dev/null 2>&1
 
 # 맥 bash 3.2는 $변수 바로 뒤의 한글이나 │ 같은 글자를 변수 이름으로 읽어서 깨져요. 늘 ${변수}로 감싸요.
-t "변수 바로 뒤에 한글·기호 없음" no perl -ne 'if (/\$[A-Za-z_][A-Za-z_0-9]*[^\x00-\x7F]/) { print "$ARGV:$.: $_"; $f=1 } END { exit($f ? 0 : 1) }' "$ROOT"/kit/bin/* "$ROOT"/kit/hooks/*.sh "$ROOT"/kit/uninstall.sh "$ROOT"/install.sh
+t "변수 바로 뒤에 한글·기호 없음" no perl -ne 'if (/\$[A-Za-z_][A-Za-z_0-9]*[^\x00-\x7F]/) { print "$ARGV:$.: $_"; $f=1 } END { exit($f ? 0 : 1) }' "$ROOT"/kit/bin/* "$ROOT"/kit/hooks/*.sh "$ROOT"/kit/uninstall.sh "$ROOT"/install.sh "$ROOT"/tools/*.sh
 
 t "install.ps1 이 ASCII 전용이고 최신" "$PY" "$ROOT/tools/build_ps1.py" --check
 

@@ -78,7 +78,7 @@ cp -R "$W/src" "$W/src2"; echo "# 새 버전 표시" >> "$W/src2/kit/CLAUDE.md"
 ( cd "$W/src2" && bash tools/release.sh 0.1.1 >/dev/null 2>&1 )
 mkdir -p "$W/rel2" && tar xzf "$W/src2/dist/claude-tutor.tar.gz" -C "$W/rel2"
 echo "0.1.1" > "$W/LATEST"
-VC="$(TUTOR_LATEST_URL="file://$W/LATEST" bash "$HOME/.claude/tutor/hooks/version_check.sh")"
+VC="$(TUTOR_LATEST_URL="$(fileurl "$W/LATEST")" bash "$HOME/.claude/tutor/hooks/version_check.sh")"
 t "옛 버전이면 시작 줄에 업데이트 안내" bash -c "printf '%s' \"\$1\" | grep -q '새 버전 0.1.1'" _ "$VC"
 t "check 가 최신 버전을 알려 줘요" bash -c "bash '$CT' check | grep -q '최신 0.1.1'"
 CLAUDE_TUTOR_SRC="$W/rel2/claude-tutor" bash "$CT" update >/dev/null 2>&1
@@ -86,7 +86,7 @@ t "업데이트 뒤 VERSION 0.1.1" eq "$(cat "$HOME/.claude/tutor/VERSION")" 0.1
 t "업데이트 뒤 Level2 유지" eq "$(cat "$HOME/.claude/tutor/level")" 2
 t "업데이트 뒤 settings 는 Level2" cmp -s "$HOME/.claude/settings.json" "$HOME/.claude/tutor/levels/level-2.json"
 t "업데이트 뒤 새 CLAUDE.md" grep -q '새 버전 표시' "$HOME/.claude/CLAUDE.md"
-VC="$(TUTOR_LATEST_URL="file://$W/LATEST" bash "$HOME/.claude/tutor/hooks/version_check.sh")"
+VC="$(TUTOR_LATEST_URL="$(fileurl "$W/LATEST")" bash "$HOME/.claude/tutor/hooks/version_check.sh")"
 t "최신이면 업데이트 안내 없음" no bash -c "printf '%s' \"\$1\" | grep -q '새 버전'" _ "$VC"
 t "업데이트 뒤 check 통과" bash "$CT" check
 

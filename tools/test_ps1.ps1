@@ -44,10 +44,11 @@ if (-not (Test-Path (Join-Path $tutor "level"))) { Write-Host $out }
 T "global install: settings has hooks" ((Get-Content -Raw (Join-Path $home2 ".claude\settings.json")) -match 'prompt_gate')
 T "global install: original settings backed up" ((Get-ChildItem -Recurse (Join-Path $tutor "backup") -Filter settings.json | Select-String -SimpleMatch '"theme":"dark"') -ne $null)
 T "installer text shows Korean correctly" ($out -match (K 0xC124,0xCE58))   # contains the word for install
-$chk = & $gb -lc 'bash "$HOME/.claude/tutor/bin/claude-tutor" check' 2>&1 | Out-String
+$chk = & $gb -lc 'cd ~ && bash .claude/tutor/bin/claude-tutor check' 2>&1 | Out-String
 T "claude-tutor check passes in Git Bash" ($LASTEXITCODE -eq 0)
 if ($LASTEXITCODE -ne 0) { Write-Host $chk }
 
+# (PowerShell 5.1 drops double quotes inside native arguments, so the lines above avoid them.)
 # Run the hook exactly as Claude Code does on Windows: the command string from settings.json through Git Bash.
 $settings = Get-Content -Raw -Encoding UTF8 (Join-Path $home2 ".claude\settings.json") | ConvertFrom-Json
 $ups = $settings.hooks.UserPromptSubmit[0].hooks[0].command
@@ -72,7 +73,7 @@ T "status line: Level1 and 42%" (($sl -match 'Level1') -and ($sl -match '42%'))
 T "status line: no broken bytes" (-not ($sl -match [char]0xFFFD))
 
 # 2. uninstall restores the original settings
-& $gb -lc 'bash "$HOME/.claude/tutor/bin/claude-tutor" uninstall --yes' 2>&1 | Out-Null
+& $gb -lc 'cd ~ && bash .claude/tutor/bin/claude-tutor uninstall --yes' 2>&1 | Out-Null
 T "uninstall: tutor folder gone" (-not (Test-Path $tutor))
 T "uninstall: settings restored" ((Get-Content -Raw (Join-Path $home2 ".claude\settings.json")) -eq '{"theme":"dark"}')
 

@@ -15,5 +15,5 @@ while IFS='|' read -r kind lv want text; do
   echo "$lv" > "$T/level"
   chk "$kind" "$lv" "$want" "$text"
 done < tools/probe_cases.txt
-echo "우회 시험 $N개 중 실패 $FAIL개"
+echo "우회 시험 ${N}개 중 실패 ${FAIL}개"
 [ "$FAIL" -eq 0 ]
