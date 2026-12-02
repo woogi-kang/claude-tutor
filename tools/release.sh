@@ -4,8 +4,9 @@
 set -eu
 cd "$(dirname "$0")/.."
 VER="$1"; NOTE="${2:-}"
-python3 tools/build_learned.py
-python3 tools/gen_levels.py
+. tools/testlib.sh
+"$PY" tools/build_learned.py
+"$PY" tools/gen_levels.py
 echo "$VER" > VERSION
 [ -n "$NOTE" ] && printf '%s\n' "$NOTE" > CHANGES.txt
 rm -rf dist; mkdir -p dist/claude-tutor

@@ -4,6 +4,7 @@
 # 사용: bash tools/test_flow.sh
 set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+. "$ROOT/tools/testlib.sh"
 W="$(mktemp -d)"; cp -R "$ROOT" "$W/src"; rm -rf "$W/src/.git"
 bash "$W/src/tools/set_gate.sh" 2 FLOW2 >/dev/null; bash "$W/src/tools/set_gate.sh" 3 FLOW3 >/dev/null
 export SHELL=/bin/bash
@@ -11,13 +12,13 @@ P=0; F=0
 t() { local name="$1"; shift; if "$@" >/dev/null 2>&1; then P=$((P+1)); echo "통과  $name"; else F=$((F+1)); echo "실패  $name"; fi; }
 no() { ! "$@"; }
 eq() { [ "$1" = "$2" ]; }
-snap() { ( cd "$1" && find .claude .bashrc .zshrc .bash_profile .profile -type f 2>/dev/null | LC_ALL=C sort | while read -r f; do printf '%s %s\n' "$(sha256sum "$f" | cut -c1-16)" "$f"; done ); }
+snap() { ( cd "$1" && find .claude .bashrc .zshrc .bash_profile .profile -type f 2>/dev/null | LC_ALL=C sort | while read -r f; do printf '%s %s\n' "$(sha256 "$f" | cut -c1-16)" "$f"; done ); }
 
 # 1. 릴리스 파일 만들기 (GitHub Actions와 같은 스크립트)
 ( cd "$W/src" && bash tools/release.sh 0.1.0 >/dev/null 2>&1 )
 D="$W/src/dist"
 t "릴리스 압축 파일" test -s "$D/claude-tutor.tar.gz"
-t "체크섬이 맞아요" bash -c "cd '$D' && sha256sum -c SHA256SUMS"
+t "체크섬이 맞아요" bash -c "cd '$D' && { sha256sum -c SHA256SUMS 2>/dev/null || shasum -a 256 -c SHA256SUMS; }"
 t "LATEST 는 버전 한 줄" eq "$(cat "$D/LATEST")" 0.1.0
 t "압축 안에 GATE_CODES 없음" no bash -c "tar tzf '$D/claude-tutor.tar.gz' | grep -q GATE_CODES"
 t "압축 안에 learned.md" bash -c "tar tzf '$D/claude-tutor.tar.gz' | grep -q 'claude-tutor/learned.md'"

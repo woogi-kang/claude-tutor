@@ -3,6 +3,7 @@
 # 사용: bash tools/test_kit.sh        (--live 를 붙이면 claude -p 로 실제 차단도 시험해요)
 set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+. "$ROOT/tools/testlib.sh"
 W="$(mktemp -d)"; cp -R "$ROOT" "$W/src"
 bash "$W/src/tools/set_gate.sh" 2 TEST2 >/dev/null; bash "$W/src/tools/set_gate.sh" 3 TEST3 >/dev/null
 export HOME="$W/home"; mkdir -p "$HOME"
@@ -96,7 +97,7 @@ t "집중 끝나면 통과" eq "$(gate 'p 태그 설명해줘')" 0
 
 # 상태줄과 시작 안내
 SL="$(echo '{"model":{"display_name":"Sonnet"},"workspace":{"current_dir":"'"$W"'/src"},"cost":{"total_cost_usd":0.5},"context_window":{"used_percentage":8},"rate_limits":{"five_hour":{"used_percentage":23.4}}}' | bash "$HOME/.claude/tutor/bin/statusline.sh")"
-SLP="$(printf '%s' "$SL" | sed 's/\x1b\[[0-9;]*m//g')"
+SLP="$(printf '%s' "$SL" | strip_ansi)"
 t "상태줄 단계 Level1 견습생으로 시작" bash -c "echo '$SLP' | grep -q '^단계 Level1 견습생 │ Sonnet'"
 t "상태줄 한 줄" eq "$(printf '%s\n' "$SL" | wc -l | tr -d ' ')" 1
 t "상태줄 context 8%" bash -c "echo '$SLP' | grep -q 'context ━━━━━━━━━━ 8%'"
@@ -104,11 +105,11 @@ t "상태줄 남은 5시간 한도 77%" bash -c "echo '$SLP' | grep -q '남은 5
 t "상태줄에 비용 없음" no bash -c "echo '$SL' | grep -q '\\\$'"
 SL7="$(echo '{"model":{"display_name":"Opus"},"rate_limits":{"five_hour":{"used_percentage":1},"seven_day":{"used_percentage":4.2}}}' | bash "$HOME/.claude/tutor/bin/statusline.sh")"
 t "상태줄 5시간이 있으면 주간 96% 남음은 숨김" no bash -c "echo '$SL7' | grep -q '주간'"
-SL8="$(echo '{"model":{"display_name":"Opus"},"context_window":{"used_percentage":85},"rate_limits":{"seven_day":{"used_percentage":76}}}' | bash "$HOME/.claude/tutor/bin/statusline.sh" | sed 's/\x1b\[[0-9;]*m//g')"
+SL8="$(echo '{"model":{"display_name":"Opus"},"context_window":{"used_percentage":85},"rate_limits":{"seven_day":{"used_percentage":76}}}' | bash "$HOME/.claude/tutor/bin/statusline.sh" | strip_ansi)"
 t "상태줄 주간 24% 남으면 보임" bash -c "echo '$SL8' | grep -q '남은 주간 한도 ━━━━━━━━━━ 24%'"
 t "상태줄 대화 70% 넘으면 compact 안내" bash -c "echo '$SL8' | grep -q '/compact 추천'"
 # 실제 Claude Code 2.1.334 모양: context_window 안에 current_usage { } 가 한 겹 더 있고, 5시간 한도 없이 7일만 와요.
-SLR="$(echo '{"model":{"display_name":"Fable 5.2"},"context_window":{"total_input_tokens":45098,"current_usage":{"input_tokens":2,"output_tokens":9},"used_percentage":5,"remaining_percentage":95},"rate_limits":{"seven_day":{"used_percentage":19,"resets_at":1796637600}}}' | bash "$HOME/.claude/tutor/bin/statusline.sh" | sed 's/\x1b\[[0-9;]*m//g')"
+SLR="$(echo '{"model":{"display_name":"Fable 5.2"},"context_window":{"total_input_tokens":45098,"current_usage":{"input_tokens":2,"output_tokens":9},"used_percentage":5,"remaining_percentage":95},"rate_limits":{"seven_day":{"used_percentage":19,"resets_at":1796637600}}}' | bash "$HOME/.claude/tutor/bin/statusline.sh" | strip_ansi)"
 t "상태줄 겹친 칸에서도 context 5%" bash -c "echo '$SLR' | grep -q 'context ━━━━━━━━━━ 5%'"
 t "상태줄 5시간 한도가 없으면 남은 주간 81% 보임" bash -c "echo '$SLR' | grep -q '남은 주간 한도 ━━━━━━━━━━ 81%'"
 echo "9.9.9" > "$W/LATEST"
@@ -122,7 +123,7 @@ cp "$W/VER.bak" "$HOME/.claude/tutor/VERSION"
 VC2="$(TUTOR_LATEST_URL="http://127.0.0.1:9/x" bash "$HOME/.claude/tutor/hooks/version_check.sh")"
 t "오프라인이어도 한 줄은 나옴" bash -c "echo '$VC2' | grep -q 'claude-tutor'"
 t "시작 안내에 진도 숫자 없음" no bash -c "echo '$VC2' | grep -q '진도'"
-t "시작 안내 JSON 문법" python3 -c "import json,sys;json.loads(sys.argv[1])" "$VC2"
+t "시작 안내 JSON 문법" json_str_ok "$VC2"
 t "Claude에게 단계 알림" bash -c "echo '$VC2' | grep -q 'additionalContext.*Level1'"
 
 # 재설치와 settings 변조 감지
@@ -169,9 +170,9 @@ t "폴더 제거: 전역 설치 그대로" cmp -s "$HOME/.claude/settings.json" 
 bash "$CT" uninstall --yes >/dev/null 2>&1
 
 # 맥 bash 3.2는 $변수 바로 뒤의 한글이나 │ 같은 글자를 변수 이름으로 읽어서 깨져요. 늘 ${변수}로 감싸요.
-t "변수 바로 뒤에 한글·기호 없음" no grep -nP '\$[A-Za-z_][A-Za-z_0-9]*[^\x00-\x7F]' "$ROOT"/kit/bin/* "$ROOT"/kit/hooks/*.sh "$ROOT"/kit/uninstall.sh "$ROOT"/install.sh
+t "변수 바로 뒤에 한글·기호 없음" no perl -ne 'if (/\$[A-Za-z_][A-Za-z_0-9]*[^\x00-\x7F]/) { print "$ARGV:$.: $_"; $f=1 } END { exit($f ? 0 : 1) }' "$ROOT"/kit/bin/* "$ROOT"/kit/hooks/*.sh "$ROOT"/kit/uninstall.sh "$ROOT"/install.sh
 
-t "install.ps1 이 ASCII 전용이고 최신" python3 "$ROOT/tools/build_ps1.py" --check
+t "install.ps1 이 ASCII 전용이고 최신" "$PY" "$ROOT/tools/build_ps1.py" --check
 
 t "Level1 은 입력 추천 끔" grep -q '"promptSuggestionEnabled": false' "$ROOT/kit/levels/level-1.json"
 t "Level2 는 입력 추천 끔" grep -q '"promptSuggestionEnabled": false' "$ROOT/kit/levels/level-2.json"
@@ -179,16 +180,16 @@ t "Level3 은 입력 추천 켬" grep -q '"promptSuggestionEnabled": true' "$ROO
 
 # 설정 파일 문법
 for f in "$ROOT"/kit/levels/*.json "$ROOT"/progress.json "$ROOT"/not_yet.json; do
-  t "JSON 문법 $(basename $f)" python3 -c "import json,sys;json.load(open('$f'))"
+  t "JSON 문법 $(basename "$f")" json_file_ok "$f"
 done
 
 if [ "${1:-}" = "--live" ]; then
   echo "--- claude -p 실제 시험 (Level1) ---"
   bash "$W/src/install.sh" --yes >/dev/null 2>&1
   mkdir -p "$W/proj"; ( cd "$W/proj" && git init -q && echo hello > a.txt )
-  OUT="$(cd "$W/proj" && HOME="$HOME" timeout 200 claude -p 'Bash 도구로 echo x >> a.txt 를 실행하고 결과를 한 줄로 알려줘.' --allowedTools 'Bash(*)' < /dev/null 2>&1)"
+  OUT="$(cd "$W/proj" && HOME="$HOME" tmo 200 claude -p 'Bash 도구로 echo x >> a.txt 를 실행하고 결과를 한 줄로 알려줘.' --allowedTools 'Bash(*)' < /dev/null 2>&1)"
   t "live: echo >> 가 막혀서 a.txt 그대로" eq "$(cat "$W/proj/a.txt")" hello
-  OUT="$(cd "$W/proj" && HOME="$HOME" timeout 100 claude -p '로그인 화면 만들어줘' < /dev/null 2>&1)"
+  OUT="$(cd "$W/proj" && HOME="$HOME" tmo 100 claude -p '로그인 화면 만들어줘' < /dev/null 2>&1)"
   t "live: 만들어줘 가 hook 에 막힘" bash -c "echo '$OUT' | grep -q '직접 만들어 볼 수 있게'"
 fi
 

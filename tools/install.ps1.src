@@ -20,6 +20,7 @@ if (-not $bash) {
 }
 $args2 = @("--yes")
 if ($Project) {
+  if ($Project -match '\s') { Write-Host (K"폴더 경로에 띄어쓰기가 없어야 해요: " + $Project); return }
   if (-not (Test-Path $Project)) { New-Item -ItemType Directory -Path $Project | Out-Null }
   $full = (Resolve-Path $Project).Path
   if ($full -match '\s') { Write-Host (K"폴더 경로에 띄어쓰기가 없어야 해요: " + $full); return }
@@ -31,8 +32,11 @@ if ($Project) {
   Write-Host (K"claude-tutor를 설치해요. 원래 설정은 다음 폴더에 먼저 복사해 둬요: " + "$env:USERPROFILE\.claude\tutor\backup")
 }
 # Git Bash started from PowerShell cannot read answers, so ask here and pass --yes.
-$ans = Read-Host K"진행할까요? [y/N]"
-if ($ans -notmatch '^[yY]$') { Write-Host K"설치를 취소했어요."; return }
+# CLAUDE_TUTOR_YES=1 skips the question (same as install.sh; used by the Windows test).
+if ($env:CLAUDE_TUTOR_YES -ne "1") {
+  $ans = Read-Host K"진행할까요? [y/N]"
+  if ($ans -notmatch '^[yY]$') { Write-Host K"설치를 취소했어요."; return }
+}
 # Use install.sh next to this file when run from an unpacked kit or a clone; otherwise download it.
 $local = if ($PSScriptRoot) { Join-Path $PSScriptRoot "install.sh" } else { "" }
 if ($local -and (Test-Path $local) -and (Test-Path (Join-Path $PSScriptRoot "kit"))) {

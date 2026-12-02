@@ -20,6 +20,7 @@ if (-not $bash) {
 }
 $args2 = @("--yes")
 if ($Project) {
+  if ($Project -match '\s') { Write-Host ((T '7Y+0642UIOqyveuhnOyXkCDrnYTslrTsk7DquLDqsIAg7JeG7Ja07JW8IO2VtOyalDog') + $Project); return }
   if (-not (Test-Path $Project)) { New-Item -ItemType Directory -Path $Project | Out-Null }
   $full = (Resolve-Path $Project).Path
   if ($full -match '\s') { Write-Host ((T '7Y+0642UIOqyveuhnOyXkCDrnYTslrTsk7DquLDqsIAg7JeG7Ja07JW8IO2VtOyalDog') + $full); return }
@@ -31,8 +32,11 @@ if ($Project) {
   Write-Host ((T 'Y2xhdWRlLXR1dG9y66W8IOyEpOy5mO2VtOyalC4g7JuQ656YIOyEpOygleydgCDri6TsnYwg7Y+0642U7JeQIOuovOyggCDrs7XsgqztlbQg65Gs7JqUOiA=') + "$env:USERPROFILE\.claude\tutor\backup")
 }
 # Git Bash started from PowerShell cannot read answers, so ask here and pass --yes.
-$ans = Read-Host (T '7KeE7ZaJ7ZWg6rmM7JqUPyBbeS9OXQ==')
-if ($ans -notmatch '^[yY]$') { Write-Host (T '7ISk7LmY66W8IOy3qOyGjO2WiOyWtOyalC4='); return }
+# CLAUDE_TUTOR_YES=1 skips the question (same as install.sh; used by the Windows test).
+if ($env:CLAUDE_TUTOR_YES -ne "1") {
+  $ans = Read-Host (T '7KeE7ZaJ7ZWg6rmM7JqUPyBbeS9OXQ==')
+  if ($ans -notmatch '^[yY]$') { Write-Host (T '7ISk7LmY66W8IOy3qOyGjO2WiOyWtOyalC4='); return }
+}
 # Use install.sh next to this file when run from an unpacked kit or a clone; otherwise download it.
 $local = if ($PSScriptRoot) { Join-Path $PSScriptRoot "install.sh" } else { "" }
 if ($local -and (Test-Path $local) -and (Test-Path (Join-Path $PSScriptRoot "kit"))) {

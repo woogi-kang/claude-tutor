@@ -14,7 +14,8 @@ fi
 BK="$TUTOR_DIR/backup"
 # 새것부터 옛것 순서로 복사하면 가장 오래된 백업(설치 전 원본)이 마지막에 이겨요.
 if [ -d "$BK" ]; then
-  for d in $(ls -1d "$BK"/*/ 2>/dev/null | sort -r); do
+  # 경로에 띄어쓰기가 있어도(윈도우 사용자 이름 "Kim Minsu") 한 줄씩 읽어요.
+  ls -1d "$BK"/*/ 2>/dev/null | sort -r | while IFS= read -r d; do
     [ -d "$d" ] && cp -R "$d". "$CLAUDE_HOME/" 2>/dev/null
   done
   oldest="$(ls -1d "$BK"/*/ 2>/dev/null | sort | head -1)"

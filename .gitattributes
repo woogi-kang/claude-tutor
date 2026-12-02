@@ -1,0 +1,4 @@
+# 윈도우에서 받아도 셸 스크립트와 설정은 LF 그대로 둬요. CRLF 가 되면 Git Bash 가 스크립트를 못 읽어요.
+* text=auto eol=lf
+# install.ps1 은 tools/build_ps1.py 가 CRLF 로 만든 바이트 그대로 둬요.
+install.ps1 -text
