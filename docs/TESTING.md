@@ -73,7 +73,7 @@ pwsh -NoProfile -File tools\test_ps1.ps1
 
 ## 강사용 점검
 
-강사가 실제 PC에서 위 시험 전체와 실제 Claude Code 확인을 한 번에 돌려요. 내 `~/.claude`에 깔았다가 원래대로 되돌려요. 명령은 README의 "강사용 점검"에 있어요.
+강사가 실제 PC에서 위 시험 전체와 실제 Claude Code 확인을 한 번에 돌려요. 내 `~/.claude`에 깔았다가 원래대로 되돌려요. 명령과 순서는 [instructor/README.md](../instructor/README.md)에 있어요.
 
 | 단계 | 하는 일 |
 | --- | --- |
