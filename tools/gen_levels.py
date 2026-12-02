@@ -20,6 +20,8 @@ ALLOW = ["Read", "Glob", "Grep", "Bash(ls *)", "Bash(pwd)", "Bash(cat *)",
 
 COMMON = {
     "$schema": "https://json.schemastore.org/claude-code-settings.json",
+    # 수업 기본 모델. 폴더 설정이라 개인 설정보다 앞서요. 수강생이 /model 로 바꿔도 다음 실행은 다시 sonnet 이에요.
+    "model": "sonnet",
     "outputStyle": "tutor",
     "statusLine": {"type": "command", "command": "bash ~/.claude/tutor/bin/statusline.sh", "refreshInterval": 30},
     "hooks": {

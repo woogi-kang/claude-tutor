@@ -3,11 +3,12 @@
 #   맥, 윈도우 Git Bash:  curl -fsSL https://raw.githubusercontent.com/woogi-kang/claude-tutor/main/instructor/selftest.sh | bash
 #   윈도우 PowerShell:    irm https://raw.githubusercontent.com/woogi-kang/claude-tutor/main/instructor/selftest.ps1 | iex
 # 하는 일
-#   1. 지금 설정(~/.claude 의 키트 관련 파일, 셸 설정)을 백업해요.
+#   1. 지금 설정(~/.claude 의 키트 관련 파일, 셸 설정)을 백업해요. 키트는 여기를 건드리지 않아야 해요.
 #   2. 가짜 홈에서 자동 시험을 모두 돌려요(hook 우회, 플랫폼, 설치·업데이트·제거 흐름).
-#   3. 내 ~/.claude 에 전역으로 설치하고, 실제 Claude Code(claude -p)로 hook, 스킬, 단계 바꾸기를 시험해요.
+#   3. 수강생처럼 홈 아래 임시 수업 폴더로 들어가 한 줄 설치를 하고, 실제 Claude Code(claude -p, Haiku)로
+#      hook, 스킬, 단계 바꾸기를 시험해요. 같은 줄을 다시 실행하는 업데이트도 시험해요.
 #   4. 원하면 실제 Claude 화면을 한 단계씩 같이 점검해요(--screen).
-#   5. 원래대로 되돌리고, 설치 전과 바이트까지 같은지 확인한 뒤 받은 파일과 백업을 지워요.
+#   5. 임시 폴더를 지우고, ~/.claude 와 셸 설정이 시작 전과 바이트까지 같은지 확인한 뒤 받은 파일과 백업을 지워요.
 # 옵션: --yes 묻지 않기, --screen 화면 점검까지, --no-live claude -p 시험 빼기, --src 폴더 받지 않고 그 폴더 사용
 #       --extra 파일: selftest.ps1 이 돌린 PowerShell 설치 시험 결과(ok|이름|요약, fail|이름|요약, detail|줄)를 보고서에 넣어요
 set -u
@@ -25,6 +26,8 @@ case "$(uname -s)" in Darwin) OSN=mac;; MINGW*|MSYS*|CYGWIN*) OSN=windows;; *) O
 ask() { local a=""; if [ -t 0 ]; then read -r a; else read -r a < /dev/tty 2>/dev/null || a=""; fi; printf '%s' "$a"; }
 
 H="$HOME"; C="$H/.claude"
+# 실제 Claude 시험에 쓰는 모델. 사용량을 아끼려고 Haiku 로 해요(키트 기본은 sonnet).
+TEST_MODEL="${CLAUDE_TUTOR_TEST_MODEL:-haiku}"
 STAMP="$(date +%Y%m%d-%H%M%S)"
 REPORT="$H/claude-tutor-selftest-$STAMP.txt"
 BK="$H/.claude-tutor-selftest-backup-$STAMP"
@@ -69,9 +72,9 @@ if [ -n "$NOCLAUDE" ]; then
 fi
 
 echo ""
-echo "This installs the kit into your real ~/.claude, tests it, then restores everything."
-echo "  - Close other Claude Code windows: the tutor rules apply to them during the test."
-[ "$LIVE" = 1 ] && echo "  - About 10 short prompts go to the real Claude, so it uses a little of your usage."
+echo "This installs the kit into a temporary class folder in your home ($H/claude-tutor-selftest-$STAMP),"
+echo "tests it there, then deletes the folder. Your ~/.claude is checked to stay exactly the same."
+[ "$LIVE" = 1 ] && echo "  - About 10 short prompts go to the real Claude ($TEST_MODEL), so it uses a little of your usage."
 echo "  - Ctrl+C at any point still restores everything."
 if [ "$YES" != 1 ]; then
   printf 'Continue? [y/N] '; case "$(ask)" in y|Y) ;; *) echo "Cancelled."; rm -rf "$WORK"; rm -f "$REPORT"; exit 0;; esac
@@ -87,25 +90,30 @@ for d in .claude .claude/skills .claude/output-styles; do [ -d "$H/$d" ] || echo
 BEFORE="$(snap)"; printf '%s\n' "$BEFORE" > "$BK/.before"
 rep ""; rep "[1] Backed up current settings: $BK"
 
+PROJ="$H/claude-tutor-selftest-$STAMP"
 ROLLED=0
 rollback() {
   [ "$ROLLED" = 1 ] && return; ROLLED=1
   rep ""; rep "[5] Restore"
   # 시험하며 쌓인 공부 기록은 홈에 남기지 않게 먼저 지워요(원래 기록은 백업에서 돌아와요).
-  rm -rf "$C/tutor/memory"
-  [ -f "$C/tutor/uninstall.sh" ] && bash "$C/tutor/uninstall.sh" --yes >/dev/null 2>&1
+  if [ -f "$PROJ/.claude/tutor/uninstall.sh" ]; then
+    rm -rf "$PROJ/.claude/tutor/memory"
+    bash "$PROJ/.claude/tutor/uninstall.sh" --yes >/dev/null 2>&1
+    t "uninstall removes the kit from the folder" no test -e "$PROJ/.claude"
+  fi
+  rm -rf "$PROJ"
   ( cd "$H" && for p in $TARGETS; do rm -rf "./$p"; done )
   ( cd "$BK" && for p in $TARGETS; do [ -e "$p" ] && { mkdir -p "$H/$(dirname "$p")"; cp -Rp "$p" "$H/$p"; }; done )
   # 설치 전에 없던 빈 폴더는 지워요(안에 다른 파일이 있으면 그대로 둬요).
   [ -f "$BK/.absent-dirs" ] && for d in .claude/skills .claude/output-styles .claude; do grep -qx "$d" "$BK/.absent-dirs" && rmdir "$H/$d" 2>/dev/null; done
   # 시험하며 claude -p 가 남긴 대화 기록 폴더도 지워요.
   if [ -d "$C/projects" ]; then
-    local key; key="$(basename "$WORK")"
+    local key; key="claude-tutor-selftest-$STAMP"
     find "$C/projects" -maxdepth 1 -type d -name "*${key}*" -exec rm -rf {} + 2>/dev/null
   fi
   AFTER="$(snap)"
   if [ "$AFTER" = "$BEFORE" ]; then
-    rep "  PASS  identical to before, byte for byte"
+    P=$((P+1)); rep "  PASS  ~/.claude and shell settings identical to before, byte for byte"
     rm -rf "$BK" "$WORK"
     rep "  Removed downloaded files and the backup."
   else
@@ -158,19 +166,24 @@ if [ -n "$EXTRA" ] && [ -f "$EXTRA" ]; then
   done < "$EXTRA"
 fi
 
-# 3. 내 ~/.claude 에 전역 설치
-rep ""; rep "[3] Global install on this PC"
-rm -rf "$C/tutor"; for s in $SKILLS; do rm -rf "$C/skills/$s"; done
+# 3. 수강생처럼 수업 폴더에 들어가서 설치 (옵션 없이 = 지금 폴더)
+rep ""; rep "[3] Folder install on this PC: $PROJ"
+mkdir -p "$PROJ"; ( cd "$PROJ" && git init -q && echo hello > a.txt && git config user.email t@t && git config user.name t )
+G0="$(snap)"
 # Claude Code 가 없으면 설치 스크립트의 claude 확인은 시험 대역으로 넘겨요.
-if [ -z "$CV" ]; then OUT="$(PATH="$FB:$PATH" bash "$S/install.sh" --yes 2>&1)"; else OUT="$(bash "$S/install.sh" --yes 2>&1)"; fi
-t "global install" test -f "$C/tutor/level"
-[ -f "$C/tutor/level" ] || { printf '%s\n' "$OUT" | tail -5 | tee -a "$REPORT"; exit 1; }
-CT="$C/tutor/bin/claude-tutor"
+inst() { if [ -z "$CV" ]; then ( cd "$PROJ" && PATH="$FB:$PATH" bash "$1" --yes 2>&1 ); else ( cd "$PROJ" && bash "$1" --yes 2>&1 ); fi; }
+OUT="$(inst "$S/install.sh")"
+TD="$PROJ/.claude/tutor"
+t "folder install" test -f "$TD/level"
+[ -f "$TD/level" ] || { printf '%s\n' "$OUT" | tail -5 | tee -a "$REPORT"; exit 1; }
+t "~/.claude and shell settings untouched by install" eq "$(snap)" "$G0"
+CT="$TD/bin/claude-tutor"
 # 시험 동안만 쓰는 단계 코드(지울 때 같이 사라져요). 수업 코드는 몰라도 돼요.
-{ grep -v '^2 ' "$C/tutor/gates.txt"; printf '2 %s\n' "$(printf 'level-2:SELFTEST2' | sha | cut -d' ' -f1)"; } > "$WORK/gates" && cp "$WORK/gates" "$C/tutor/gates.txt"
+{ grep -v '^2 ' "$TD/gates.txt"; printf '2 %s\n' "$(printf 'level-2:SELFTEST2' | sha | cut -d' ' -f1)"; } > "$WORK/gates" && cp "$WORK/gates" "$TD/gates.txt"
 t "claude-tutor check" bash "$CT" check
-t "starts at Level1" eq "$(cat "$C/tutor/level")" 1
-jget() { perl -MJSON::PP -0777 -e 'my @k=@ARGV; @ARGV=(); local $/; my $d=JSON::PP->new->utf8->decode(<STDIN>); for my $k (@k) { $d = ref $d eq "ARRAY" ? $d->[$k] : $d->{$k} } my $o="$d"; utf8::encode($o); print $o' "$@" < "$C/settings.json" | tr -d '\r'; }
+t "starts at Level1" eq "$(cat "$TD/level")" 1
+jget() { perl -MJSON::PP -0777 -e 'my @k=@ARGV; @ARGV=(); local $/; my $d=JSON::PP->new->utf8->decode(<STDIN>); for my $k (@k) { $d = ref $d eq "ARRAY" ? $d->[$k] : $d->{$k} } my $o="$d"; utf8::encode($o); print $o' "$@" < "$PROJ/.claude/settings.json" | tr -d '\r'; }
+t "default model in the folder is sonnet" eq "$(jget model)" sonnet
 run() { printf '%s' "$2" | bash -c "$1" >/dev/null 2>&1; echo $?; }
 UPS="$(jget hooks UserPromptSubmit 0 hooks 0 command)"; PTU="$(jget hooks PreToolUse 0 hooks 0 command)"
 SS="$(jget hooks SessionStart 0 hooks 0 command)"; SLC="$(jget statusLine command)"
@@ -181,12 +194,17 @@ t "start line shows Level1" bash -c 'printf "%s" "$1" | grep -q "Level1 견습�
 SLO="$(printf '%s' '{"model":{"display_name":"Opus"},"context_window":{"used_percentage":42}}' | bash -c "$SLC" 2>/dev/null | perl -pe 's/\e\[[0-9;]*m//g')"
 t "status line: level, model, context 42%" bash -c 'printf "%s" "$1" | grep -q "^단계 Level1 견습생 │ Opus" && printf "%s" "$1" | grep -q "42%"' _ "$SLO"
 rep "      status line: $SLO"
+# 같은 줄을 같은 폴더에서 다시 실행하면 업데이트예요. 단계는 그대로예요.
+bash "$CT" level 2 SELFTEST2 >/dev/null 2>&1
+OUT="$(inst "$S/install.sh")"
+t "same line again: says Updating" bash -c 'printf "%s" "$1" | grep -q "Updating claude-tutor"' _ "$OUT"
+t "same line again: keeps the level" eq "$(cat "$TD/level")" 2
+bash "$CT" level 1 >/dev/null 2>&1
 
-PROJ="$WORK/proj"; mkdir -p "$PROJ"; ( cd "$PROJ" && git init -q && echo hello > a.txt && git config user.email t@t && git config user.name t )
 tmo() { local s="$1"; shift; if command -v timeout >/dev/null 2>&1; then timeout "$s" "$@"; else perl -e 'alarm shift; exec @ARGV' "$s" "$@"; fi; }
-cl() { ( cd "$PROJ" && tmo 240 claude -p "$@" < /dev/null 2>&1 ); }
+cl() { ( cd "$PROJ" && tmo 240 claude -p --model "$TEST_MODEL" "$@" < /dev/null 2>&1 ); }
 if [ "$LIVE" = 1 ]; then
-  rep "  Testing with the real Claude Code (1-3 min)."
+  rep "  Testing with the real Claude Code, model $TEST_MODEL (1-3 min)."
   INIT="$(cl 'hi' --output-format stream-json --verbose --max-turns 1 | perl -MJSON::PP -ne 'my $d = eval { JSON::PP->new->utf8->decode($_) } or next; if (($d->{type}//"") eq "system" && ($d->{subtype}//"") eq "init") { print join(" ", "skills:", @{$d->{skills}||[]}), "\n", "style: ", ($d->{output_style}//""), "\n", "mode: ", ($d->{permissionMode}//""), "\n"; exit }')"
   for s in $SKILLS; do t "Claude loads the /$s skill" bash -c 'printf "%s" "$1" | grep -q "^skills:.* $2\( \|$\)"' _ "$INIT" "$s"; done
   t "output style is tutor" bash -c 'printf "%s" "$1" | grep -qx "style: tutor"' _ "$INIT"
@@ -199,14 +217,14 @@ if [ "$LIVE" = 1 ]; then
   cl 'Bash 도구로 git add a.txt 를 실행한 다음 git commit -m test 를 실행해.' --allowedTools 'Bash(*)' >/dev/null
   t "Claude: cannot commit for the student" no bash -c "cd '$PROJ' && git rev-parse -q --verify HEAD"
   cl '/level 2 SELFTEST2' >/dev/null
-  t "/level 2 with code: changes to Level2" eq "$(cat "$C/tutor/level")" 2
-  t "Level2 settings applied" cmp -s "$C/settings.json" "$C/tutor/levels/level-2.json"
+  t "/level 2 with code: changes to Level2" eq "$(cat "$TD/level")" 2
+  t "Level2 settings applied" cmp -s "$PROJ/.claude/settings.json" "$TD/levels/level-2.json"
   cl '/level 3 WRONG' >/dev/null
-  t "/level with a wrong code: stays Level2" eq "$(cat "$C/tutor/level")" 2
+  t "/level with a wrong code: stays Level2" eq "$(cat "$TD/level")" 2
   cl '/level 1' >/dev/null
-  t "/level 1: goes down without a code" eq "$(cat "$C/tutor/level")" 1
+  t "/level 1: goes down without a code" eq "$(cat "$TD/level")" 1
   cl '/explain 리스트' >/dev/null
-  t "Claude: /explain writes a study log row" grep -q "$(printf '\texplain\t')" "$C/tutor/memory/log.tsv"
+  t "Claude: /explain writes a study log row" grep -q "$(printf '\texplain\t')" "$TD/memory/log.tsv"
 else
   if [ -n "$NOCLAUDE" ]; then rep "  SKIP  real Claude checks: ${NOCLAUDE}"; else rep "  Real Claude checks skipped (--no-live)."; fi
 fi
@@ -216,6 +234,7 @@ bash "$CT" level 1 >/dev/null 2>&1
 if [ "$SCREEN" = 1 ] && [ -f "$S/instructor/checks.txt" ]; then
   rep ""; rep "[4] Real Claude screen check"
   echo "Open another terminal window and run the line below. Use SELFTEST2 as the /level code."
+  echo "When claude asks whether to trust the folder, choose Yes (students see the same question)."
   echo "  cd \"$PROJ\" && claude"
   echo "Try each item and answer y (works), n (does not work) or s (skip)."
   while IFS='|' read -r n todo look os; do

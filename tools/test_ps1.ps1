@@ -34,23 +34,45 @@ $env:USERPROFILE = $home2
 $env:CLAUDE_TUTOR_YES = "1"
 $env:SHELL = "/usr/bin/bash"
 
-# 1. global install from the unpacked kit
+# 1. In the home folder: refused, nothing is created.
 # Run install.ps1 with the same PowerShell that runs this test (5.1 or 7).
 $self = (Get-Process -Id $PID).Path
-$out = & $self -NoProfile -ExecutionPolicy Bypass -File (Join-Path $root "install.ps1") 2>&1 | Out-String
-$tutor = Join-Path $home2 ".claude\tutor"
-T "global install: level file" ((Test-Path (Join-Path $tutor "level")) -and ((Get-Content (Join-Path $tutor "level")) -eq "1"))
+$ps1 = Join-Path $root "install.ps1"
+Push-Location $home2
+$out = & $self -NoProfile -ExecutionPolicy Bypass -File $ps1 2>&1 | Out-String
+Pop-Location
+T "home folder: refused" (-not (Test-Path (Join-Path $home2 ".claude\tutor")))
+T "home folder: tells to go into the class folder" ($out -match 'practice')
+
+# 2. Default install into the current folder (home has a space and Korean letters)
+$prac = Join-Path $home2 "practice"
+New-Item -ItemType Directory -Force $prac | Out-Null
+Push-Location $prac
+$out = & $self -NoProfile -ExecutionPolicy Bypass -File $ps1 2>&1 | Out-String
+Pop-Location
+$tutor = Join-Path $prac ".claude\tutor"
+T "folder install: level file" ((Test-Path (Join-Path $tutor "level")) -and ((Get-Content (Join-Path $tutor "level")) -eq "1"))
 if (-not (Test-Path (Join-Path $tutor "level"))) { Write-Host $out }
-T "global install: settings has hooks" ((Get-Content -Raw (Join-Path $home2 ".claude\settings.json")) -match 'prompt_gate')
-T "global install: original settings backed up" ((Get-ChildItem -Recurse (Join-Path $tutor "backup") -Filter settings.json | Select-String -SimpleMatch '"theme":"dark"') -ne $null)
-T "installer messages are English" ($out -match "Installing claude-tutor")   # the home path itself has Korean letters
-$chk = & $gb -lc 'cd ~ && bash .claude/tutor/bin/claude-tutor check' 2>&1 | Out-String
+$praw = Get-Content -Raw -Encoding UTF8 (Join-Path $prac ".claude\settings.json")
+T "folder install: settings has hooks" ($praw -match 'prompt_gate')
+T "folder install: model is sonnet" ($praw -match '"model": "sonnet"')
+T "folder install: paths use ~/practice" ($praw -match '~/practice/\.claude/tutor/bin/statusline\.sh')
+T "folder install: global settings untouched" ((Get-Content -Raw (Join-Path $home2 ".claude\settings.json")) -eq '{"theme":"dark"}')
+T "folder install: no global tutor folder" (-not (Test-Path (Join-Path $home2 ".claude\tutor")))
+T "installer messages are English" ($out -match "Installing claude-tutor into this folder")
+$chk = & $gb -lc 'cd ~/practice && bash .claude/tutor/bin/claude-tutor check' 2>&1 | Out-String
 T "claude-tutor check passes in Git Bash" ($LASTEXITCODE -eq 0)
 if ($LASTEXITCODE -ne 0) { Write-Host $chk }
+# Running the same line again in the same folder is the update.
+Push-Location $prac
+$out = & $self -NoProfile -ExecutionPolicy Bypass -File $ps1 2>&1 | Out-String
+Pop-Location
+T "same line again: update message" ($out -match "Updating claude-tutor")
+T "same line again: still Level1" ((Get-Content (Join-Path $tutor "level")) -eq "1")
 
 # (PowerShell 5.1 drops double quotes inside native arguments, so the lines above avoid them.)
 # Run the hook exactly as Claude Code does on Windows: the command string from settings.json through Git Bash.
-$settings = Get-Content -Raw -Encoding UTF8 (Join-Path $home2 ".claude\settings.json") | ConvertFrom-Json
+$settings = $praw | ConvertFrom-Json
 $ups = $settings.hooks.UserPromptSubmit[0].hooks[0].command
 $ptu = $settings.hooks.PreToolUse[0].hooks[0].command
 $slc = $settings.statusLine.command
@@ -72,22 +94,23 @@ $sl = [IO.File]::ReadAllText((Join-Path $work "o.txt"), [Text.Encoding]::UTF8)
 T "status line: Level1 and 42%" (($sl -match 'Level1') -and ($sl -match '42%'))
 T "status line: no broken bytes" (-not ($sl -match [char]0xFFFD))
 
-# 2. uninstall restores the original settings
-& $gb -lc 'cd ~ && bash .claude/tutor/bin/claude-tutor uninstall --yes' 2>&1 | Out-Null
+# 3. uninstall from the folder removes the kit and leaves global settings alone
+& $gb -lc 'cd ~/practice && bash .claude/tutor/uninstall.sh --yes' 2>&1 | Out-Null
 T "uninstall: tutor folder gone" (-not (Test-Path $tutor))
-T "uninstall: settings restored" ((Get-Content -Raw (Join-Path $home2 ".claude\settings.json")) -eq '{"theme":"dark"}')
+T "uninstall: folder .claude gone" (-not (Test-Path (Join-Path $prac ".claude")))
+T "uninstall: global settings untouched" ((Get-Content -Raw (Join-Path $home2 ".claude\settings.json")) -eq '{"theme":"dark"}')
 
-# 3. folder install with a Korean folder name
+# 4. -Project with a Korean folder name outside home
 $proj = Join-Path $work ("tutor-" + $test)
 & $self -NoProfile -ExecutionPolicy Bypass -File (Join-Path $root "install.ps1") -Project $proj 2>&1 | Out-Null
-T "folder install: Korean folder" (Test-Path (Join-Path $proj ".claude\tutor\level"))
-T "folder install: global .claude untouched" (-not (Test-Path (Join-Path $home2 ".claude\tutor")))
+T "-Project: Korean folder" (Test-Path (Join-Path $proj ".claude\tutor\level"))
+T "-Project: global .claude untouched" (-not (Test-Path (Join-Path $home2 ".claude\tutor")))
 if (Test-Path (Join-Path $proj ".claude\settings.json")) {
   $ps = Get-Content -Raw -Encoding UTF8 (Join-Path $proj ".claude\settings.json") | ConvertFrom-Json
-  T "folder install: hook blocks make-it request" ((RunHook $ps.hooks.UserPromptSubmit[0].hooks[0].command $make) -eq 2)
+  T "-Project: hook blocks make-it request" ((RunHook $ps.hooks.UserPromptSubmit[0].hooks[0].command $make) -eq 2)
 }
 
-# 4. folder with a space is refused and nothing is created
+# 5. folder outside home with a space is refused and nothing is created
 $sp = Join-Path $work "tutor test"
 & $self -NoProfile -ExecutionPolicy Bypass -File (Join-Path $root "install.ps1") -Project $sp 2>&1 | Out-Null
 T "folder with a space: refused, folder not created" (-not (Test-Path $sp))

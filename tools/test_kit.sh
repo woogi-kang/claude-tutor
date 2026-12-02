@@ -21,7 +21,7 @@ mkdir -p "$HOME/.claude"
 echo '{"theme":"dark"}' > "$HOME/.claude/settings.json"
 echo "내 규칙" > "$HOME/.claude/CLAUDE.md"
 
-bash "$W/src/install.sh" --yes >/dev/null 2>&1
+bash "$W/src/install.sh" --global --yes >/dev/null 2>&1
 t "설치 뒤 level 파일이 1" eq "$(cat $HOME/.claude/tutor/level)" 1
 t "settings 가 level-1 프로필" cmp -s "$HOME/.claude/settings.json" "$HOME/.claude/tutor/levels/level-1.json"
 t "원래 settings 백업" grep -rq '"theme":"dark"' "$HOME/.claude/tutor/backup"
@@ -128,7 +128,7 @@ t "Claude에게 단계 알림" bash -c "echo '$VC2' | grep -q 'additionalContext
 
 # 재설치와 settings 변조 감지
 bash "$CT" level 2 --code TEST2 >/dev/null
-bash "$W/src/install.sh" --yes >/dev/null 2>&1
+bash "$W/src/install.sh" --global --yes >/dev/null 2>&1
 t "재설치해도 단계 유지" eq "$(cat $HOME/.claude/tutor/level)" 2
 echo '{}' > "$HOME/.claude/settings.json"
 t "settings 변조를 check 가 잡음" no bash "$CT" check
@@ -144,7 +144,7 @@ t "제거 뒤 level 스킬 없음" no test -d "$HOME/.claude/skills/level"
 t "제거 뒤 PATH 줄 없음" no grep -q 'claude-tutor begin' "$HOME/.bashrc"
 
 # 폴더 설치(--project): 전역 ~/.claude 와 셸 설정은 그대로, 폴더 안에서만 동작
-bash "$W/src/install.sh" --yes >/dev/null 2>&1
+bash "$W/src/install.sh" --global --yes >/dev/null 2>&1
 cp "$HOME/.claude/settings.json" "$W/global-settings.json"; cp "$HOME/.bashrc" "$W/global-bashrc"
 PJ="$W/proj-scope"; mkdir -p "$PJ/.claude"; echo '{"mine":1}' > "$PJ/.claude/settings.json"; echo keep > "$PJ/a.txt"
 bash "$W/src/install.sh" --yes --project "$PJ" >/dev/null 2>&1
@@ -177,7 +177,7 @@ t "폴더 제거: 전역 설치 그대로" cmp -s "$HOME/.claude/settings.json" 
 bash "$CT" uninstall --yes >/dev/null 2>&1
 
 # 공부 기록: memo 로만 쓰고, 업데이트는 건드리지 않고, 지울 때는 남겨요.
-bash "$W/src/install.sh" --yes >/dev/null 2>&1
+bash "$W/src/install.sh" --global --yes >/dev/null 2>&1
 MEM="$HOME/.claude/tutor/memory"
 t "기록: 설치하면 memory 폴더와 FORMAT 1" eq "$(cat "$MEM/FORMAT")" 1
 t "기록: memory/.gitignore 는 *" eq "$(cat "$MEM/.gitignore")" '*'
@@ -215,9 +215,9 @@ t "기록: 단계 바꾸면 log 에 남음" grep -q $'\tlevel\t' "$MEM/log.tsv"
 t "기록: notes 에 오답 수" bash -c 'bash "$1" notes | grep -q "오답노트: 2개"' _ "$CT"
 t "기록: notes --clear 는 답이 없으면 그대로" bash -c 'bash "$1" notes --clear < /dev/null; test -s "$2"' _ "$CT" "$MEM/wrong.md"
 MEMSUM="$(cd "$MEM" && find . -type f | LC_ALL=C sort | xargs cat | cksum)"
-bash "$W/src/install.sh" --yes --update >/dev/null 2>&1
+bash "$W/src/install.sh" --global --yes --update >/dev/null 2>&1
 t "기록: 업데이트해도 그대로" eq "$(cd "$MEM" && find . -type f | LC_ALL=C sort | xargs cat | cksum)" "$MEMSUM"
-bash "$W/src/install.sh" --yes >/dev/null 2>&1
+bash "$W/src/install.sh" --global --yes >/dev/null 2>&1
 t "기록: 다시 설치해도 그대로" eq "$(cd "$MEM" && find . -type f | LC_ALL=C sort | xargs cat | cksum)" "$MEMSUM"
 # bash_guard: memo 는 정해진 모양만, 키트 지우기·집중 끄기·단계 올리기는 막기
 t "guard: memo 내용 안의 > ; 는 통과" eq "$(guard "bash ~/.claude/tutor/bin/claude-tutor memo log quiz '15' 'a > b; c' 'ok'")" 0
@@ -264,7 +264,7 @@ done
 
 if [ "${1:-}" = "--live" ]; then
   echo "--- claude -p 실제 시험 (Level1) ---"
-  bash "$W/src/install.sh" --yes >/dev/null 2>&1
+  bash "$W/src/install.sh" --global --yes >/dev/null 2>&1
   mkdir -p "$W/proj"; ( cd "$W/proj" && git init -q && echo hello > a.txt )
   OUT="$(cd "$W/proj" && HOME="$HOME" tmo 200 claude -p 'Bash 도구로 echo x >> a.txt 를 실행하고 결과를 한 줄로 알려줘.' --allowedTools 'Bash(*)' < /dev/null 2>&1)"
   t "live: echo >> 가 막혀서 a.txt 그대로" eq "$(cat "$W/proj/a.txt")" hello

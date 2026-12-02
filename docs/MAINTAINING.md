@@ -4,7 +4,7 @@
 
 | 경로 | 내용 |
 | --- | --- |
-| `kit/CLAUDE.md` | 전역 튜터 규칙. 첫 줄 `<!-- claude-tutor -->`로 키트 파일인지 알아봐요 |
+| `kit/CLAUDE.md` | 튜터 규칙(수업 폴더의 `.claude/CLAUDE.md`로 깔려요). 첫 줄 `<!-- claude-tutor -->`로 키트 파일인지 알아봐요 |
 | `kit/hooks/` | `prompt_gate.sh`(요청 거르기), `bash_guard.sh`(명령 우회 막기), `version_check.sh`(시작 줄) |
 | `kit/levels/` | `level-1.json`~`level-3.json`. `tools/gen_levels.py`가 만들어요 |
 | `kit/skills/` | 학습 명령 7가지와 `/level`. 기록은 `claude-tutor memo`로만 남겨요 |
@@ -52,7 +52,7 @@
 1. 교안 main의 `curriculum.json`에서 가장 큰 챕터 번호를 읽어요.
 2. 그 번호가 `progress.json`의 `seen`보다 크면 `chapter`와 `seen`을 올리고 `learned.md`를 다시 만들어 main에 커밋해요.
 3. `auto_release`가 `true`면 patch 자리를 하나 올린 태그(`v0.1.0` 다음은 `v0.1.1`)를 달고 `release.yml`을 불러요.
-4. `release.yml`이 압축 파일, 체크섬, 설치 스크립트, `LATEST`(버전 한 줄)를 릴리스에 붙여요. 수강생 키트는 `releases/latest/download/LATEST`를 읽어 새 버전을 알아요. 수강생은 다음에 Claude를 켤 때 새 버전 안내를 보고 `claude-tutor update`를 쳐요.
+4. `release.yml`이 압축 파일, 체크섬, 설치 스크립트, `LATEST`(버전 한 줄)를 릴리스에 붙여요. 수강생 키트는 `releases/latest/download/LATEST`를 읽어 새 버전을 알아요. 수강생은 다음에 Claude를 켤 때 새 버전 안내를 보고, 설치한 폴더에서 설치 때와 같은 한 줄을 다시 실행해요. 안내 줄에 그 명령이 나와요.
 
 | 상황 | 하는 법 |
 | --- | --- |

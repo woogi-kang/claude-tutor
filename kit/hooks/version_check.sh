@@ -10,8 +10,14 @@ LATEST="$(curl -fsSL --max-time 3 "$URL" 2>/dev/null | head -1 | tr -cd '0-9.')"
 [ -n "$LATEST" ] && echo "$LATEST" > "$TUTOR_DIR/LATEST"
 case "$LEVEL" in 1) LN="견습생";; 2) LN="주니어";; 3) LN="개발자";; esac
 MSG="claude-tutor $VER · Level${LEVEL} ${LN}"
+# 업데이트는 설치한 폴더에서 설치 때와 같은 한 줄을 다시 실행하는 거예요. 단계와 공부 기록은 그대로예요.
+REL="https://github.com/woogi-kang/claude-tutor/releases/latest/download"
 if [ -n "$LATEST" ] && [ "$LATEST" != "$VER" ]; then
-  MSG="$MSG · 새 버전 $LATEST 이 나왔어요. 터미널에서 claude-tutor update 를 입력해 주세요."
+  case "$(uname -s)" in
+    MINGW*|MSYS*|CYGWIN*) HOW="PowerShell: irm $REL/install.ps1 | iex   Git Bash: curl -fsSL $REL/install.sh | bash";;
+    *) HOW="curl -fsSL $REL/install.sh | bash";;
+  esac
+  MSG="$MSG · 새 버전 $LATEST 이 나왔어요. Claude를 /exit 로 끈 뒤 같은 터미널(이 폴더)에서 설치할 때 쓴 한 줄을 다시 실행해 주세요. 단계와 공부 기록은 그대로예요. $HOW"
 fi
 CTX="지금 튜터 단계는 Level${LEVEL}(${LN}) 이에요. 전역 CLAUDE.md의 Level$LEVEL 규칙을 따라요."
 printf '{"systemMessage":"%s","hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"%s"}}\n' "$MSG" "$CTX"

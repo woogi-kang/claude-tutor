@@ -7,7 +7,8 @@ claude-tutor는 Claude Code를 정답을 대신 써 주는 도구가 아니라 *
 | --- | --- |
 | 지원 환경 | macOS 터미널, Windows Git Bash, Windows PowerShell (Windows는 Git 설치 필요) |
 | 필요한 것 | Claude Code (없으면 설치 중에 함께 설치) |
-| 바뀌는 곳 | 내 PC의 `~/.claude` 폴더 (원래 설정은 백업) |
+| 바뀌는 곳 | 설치 명령을 실행한 폴더의 `.claude` 폴더만. 전역 `~/.claude`와 셸 설정은 그대로 |
+| 기본 모델 | Sonnet (그 폴더에서 켤 때) |
 | 외부로 보내는 정보 | 없음 (새 버전 확인만 함) |
 
 ## 목차
@@ -23,31 +24,58 @@ claude-tutor는 Claude Code를 정답을 대신 써 주는 도구가 아니라 *
 
 ## 설치
 
-macOS 터미널이나 Windows Git Bash에서 실행합니다.
+키트는 **설치 명령을 실행한 폴더**에만 설치됩니다. 이미 다른 폴더에서 Claude를 쓰고 있어도 그 설정은 바뀌지 않습니다. 그래서 반드시 수업 폴더로 먼저 이동한 뒤 설치합니다.
+
+1. 수업 폴더로 이동합니다. 폴더가 없으면 만듭니다. 폴더 이름에는 띄어쓰기를 넣지 않습니다.
+
+   ```bash
+   mkdir -p ~/practice
+   cd ~/practice
+   ```
+
+2. 그 자리에서 설치 명령을 실행합니다. macOS 터미널이나 Windows Git Bash에서는 아래 줄입니다.
+
+   ```bash
+   curl -fsSL https://github.com/woogi-kang/claude-tutor/releases/latest/download/install.sh | bash
+   ```
+
+   Windows PowerShell에서는 `mkdir ~\practice -Force; cd ~\practice`로 이동한 뒤 아래 줄을 실행합니다. 실제 설치는 Git Bash가 하므로 Git이 먼저 설치되어 있어야 합니다.
+
+   ```powershell
+   irm https://github.com/woogi-kang/claude-tutor/releases/latest/download/install.ps1 | iex
+   ```
+
+3. `Continue? [y/N]`가 나오면 `y`를 입력합니다. 설치 중 메시지는 Windows 콘솔에서도 깨지지 않도록 영어로 나옵니다.
+4. 같은 폴더에서 `claude`를 실행합니다. 이 폴더를 신뢰하는지 묻는 창이 뜨면 **Yes**를 고릅니다. Claude Code를 처음 설치했다면 화면 안내대로 로그인합니다.
+5. 맨 위에 다음 줄이 보이면 설치가 끝났습니다.
+
+   ```
+   claude-tutor 0.1.0 · Level1 견습생
+   ```
+
+홈 폴더(`~`)에서 바로 실행하면 설치하지 않고 수업 폴더로 이동하라는 안내만 나옵니다. Claude Code가 없으면 맥은 brew, 윈도우는 winget으로 설치할지 먼저 묻습니다. Enter를 누르면 설치합니다. 맥에 brew가 없다면 [Homebrew](https://brew.sh)를 먼저 설치합니다.
+
+### 꼭 알아 둘 점
+
+| 상황 | 내용 |
+| --- | --- |
+| 다른 폴더에서 `claude`를 켰을 때 | 튜터가 켜지지 않은 일반 Claude입니다. 실습은 항상 설치한 폴더에서 `claude`를 켭니다. 하위 폴더가 아니라 그 폴더에서 켭니다 |
+| 폴더 신뢰 창에서 No를 골랐을 때 | 차단 규칙, 학습 명령, 상태줄이 제대로 동작하지 않습니다. `/exit`로 종료하고 다시 켜서 Yes를 고릅니다 |
+| 원래 쓰던 전역 `~/.claude/CLAUDE.md`가 있을 때 | 그 내용도 함께 읽힙니다. 튜터 규칙과 섞일 수 있으니 이상한 답이 나오면 질문방에 알려 주십시오 |
+| 모델 | 이 폴더에서는 Sonnet으로 시작합니다. 수업 중에 `/model`로 바꿀 수는 있지만, 다음에 켜면 다시 Sonnet으로 시작합니다 |
+| 다른 수업 폴더도 쓰고 싶을 때 | 그 폴더로 이동해서 같은 설치 명령을 한 번 더 실행합니다. 단계와 공부 기록은 폴더마다 따로 남습니다 |
+| `git add .`로 커밋할 때 | 키트 파일은 `.claude/.gitignore`로 빠지므로 커밋되지 않습니다 |
+
+### 업데이트
+
+수업 전에 업데이트합니다. 새 버전이 나오면 Claude를 켤 때 맨 위 줄에 알려 줍니다. Claude를 `/exit`로 종료하고, **설치한 폴더에서 설치 때와 같은 명령을 다시 실행**하면 업데이트됩니다. 단계와 공부 기록은 그대로 남습니다.
 
 ```bash
+cd ~/practice
 curl -fsSL https://github.com/woogi-kang/claude-tutor/releases/latest/download/install.sh | bash
 ```
 
-Windows PowerShell에서는 아래 줄을 실행합니다. 실제 설치는 Git Bash가 하므로 Git이 먼저 설치되어 있어야 합니다.
-
-```powershell
-irm https://github.com/woogi-kang/claude-tutor/releases/latest/download/install.ps1 | iex
-```
-
-Claude Code가 없으면 맥은 brew, 윈도우는 winget으로 설치할지 먼저 묻습니다. Enter를 누르면 설치합니다. 맥에 brew가 없다면 [Homebrew](https://brew.sh)를 먼저 설치합니다.
-
-설치 중 메시지는 Windows 콘솔에서도 깨지지 않도록 영어로 나옵니다. `Continue? [y/N]`가 나오면 `y`를 입력합니다. 설치가 끝나면 새 터미널을 열고 `claude`를 실행합니다. Claude Code를 처음 설치했다면 화면 안내대로 로그인합니다. 맨 위에 다음 줄이 보이면 설치가 끝났습니다.
-
-```
-claude-tutor 0.1.0 · Level1 견습생
-```
-
-수업 전에는 업데이트합니다. 새 버전이 나오면 Claude를 실행할 때 알려 줍니다. 업데이트해도 단계는 그대로입니다.
-
-```bash
-claude-tutor update
-```
+Windows PowerShell에서는 `cd ~\practice`로 이동한 뒤 설치 때의 `irm ... | iex` 줄을 다시 실행합니다. 설치한 폴더의 하위 폴더에서 실행하면 새로 설치하지 않고 어느 폴더에서 실행해야 하는지 알려 줍니다.
 
 ## 무엇이 달라지나
 
@@ -124,25 +152,24 @@ style.css의 선언을 한 줄씩 짚으면서 속성, :, 값, ; 네 가지가 �
 
 ## 터미널 명령
 
-Claude 입력창이 아니라 터미널에서 실행합니다.
+키트 명령은 따로 설치되지 않습니다. 설치한 폴더에서 아래처럼 경로를 적어 실행합니다. 맥 터미널이나 Git Bash에서 실행합니다.
 
 | 명령 | 하는 일 |
 | --- | --- |
-| `claude-tutor status` | 버전과 단계를 한 줄로 표시. 강사가 확인을 요청할 때 보여 줌 |
-| `claude-tutor check` | 설치 상태를 자세히 확인 |
-| `claude-tutor level 2 --code 코드` | 단계 올리기 |
-| `claude-tutor level 1` | 단계 내리기 |
-| `claude-tutor focus 15` | 15분 동안 Claude에게 질문을 보낼 수 없음. `focus 0`으로 끝냄 |
-| `claude-tutor notes` | 오답노트 수와 최근 복습 노트 표시 |
-| `claude-tutor update` | 최신 버전으로 업데이트 |
-| `claude-tutor uninstall` | 원래 설정으로 되돌리고 키트 제거 |
+| `bash .claude/tutor/bin/claude-tutor status` | 버전과 단계를 한 줄로 표시. 강사가 확인을 요청할 때 보여 줌 |
+| `bash .claude/tutor/bin/claude-tutor check` | 설치 상태를 자세히 확인 |
+| `bash .claude/tutor/bin/claude-tutor focus 15` | 15분 동안 Claude에게 질문을 보낼 수 없음. `focus 0`으로 끝냄 |
+| `bash .claude/tutor/bin/claude-tutor notes` | 오답노트 수와 최근 복습 노트 표시 |
+| `bash .claude/tutor/uninstall.sh` | 키트 제거 |
+
+단계 바꾸기는 Claude 안의 `/level`로, 업데이트는 설치 명령을 다시 실행하는 것으로 합니다.
 
 ## 공부 기록
 
-`/quiz`에서 틀린 문제는 오답노트에, `/wrapup` 결과는 복습 노트에 날짜별로 남습니다. 기록은 내 PC의 `~/.claude/tutor/memory`에만 저장되고 어디로도 보내지 않습니다.
+`/quiz`에서 틀린 문제는 오답노트에, `/wrapup` 결과는 복습 노트에 날짜별로 남습니다. 기록은 설치한 폴더의 `.claude/tutor/memory`에만 저장되고 어디로도 보내지 않습니다.
 
 - 오답노트에는 정답 대신 다시 짚을 점만 적습니다.
-- 기록을 보려면 터미널에서 `claude-tutor notes`를 실행하거나, VS Code로 `code ~/.claude/tutor/memory`를 엽니다.
+- 기록은 VS Code에서 `.claude/tutor/memory` 폴더를 열어 봅니다.
 - 업데이트해도 기록은 그대로 남습니다.
 
 ## 문제 해결
@@ -152,20 +179,24 @@ Claude 입력창이 아니라 터미널에서 실행합니다.
 | `claude command not found` | 맥은 `brew install --cask claude-code`, 윈도우는 `winget install --id Anthropic.ClaudeCode -e`로 Claude Code를 설치하고 새 터미널에서 다시 실행합니다 |
 | PowerShell에서 스크립트를 실행할 수 없다는 메시지가 나옴 | Git Bash에서 `curl` 명령으로 설치합니다 |
 | `Git Bash not found` | `winget install --id Git.Git -e`로 Git을 설치하고 새 창에서 다시 실행합니다 |
-| 설치 뒤 `claude-tutor: command not found` | 새 터미널을 엽니다. Git Bash에서는 `source ~/.bashrc`를 실행합니다 |
-| 시작 줄이나 상태줄이 보이지 않음 | Claude를 `/exit`로 종료하고 다시 실행합니다 |
+| `Install stopped: you are in your home folder` | 수업 폴더를 만들고 그 안으로 이동한 뒤 다시 실행합니다 |
+| `the folder name must not contain spaces` | 띄어쓰기 없는 이름으로 폴더를 만들어 다시 설치합니다 |
+| `already installed in ...` | 안내에 나온 폴더로 이동해서 다시 실행합니다 |
+| 시작 줄이나 상태줄이 보이지 않음 | 설치한 폴더에서 켰는지 확인합니다(`pwd`). 맞다면 `/exit`로 종료하고 다시 켜서 폴더 신뢰 창에서 Yes를 고릅니다 |
 | 한글 글자 사이가 벌어져 보임 | 한글이 들어 있는 고정폭 글꼴(예: D2Coding)로 터미널 글꼴을 바꿉니다 |
 | 평범한 질문인데 양식이 나옴 | 그 문장을 질문방에 알려 주십시오 |
-| 그 밖의 문제 | `claude-tutor check` 결과를 질문방에 붙여 넣습니다 |
+| 그 밖의 문제 | 설치한 폴더에서 `bash .claude/tutor/bin/claude-tutor check`를 실행하고 결과를 질문방에 붙여 넣습니다 |
 
 ## 지우기
 
+설치한 폴더에서 맥 터미널이나 Git Bash로 실행합니다.
+
 ```bash
-claude-tutor uninstall
+bash .claude/tutor/uninstall.sh
 ```
 
-`~/.claude`의 설정을 설치 전 상태로 되돌리고 키트를 지웁니다. 원래 쓰던 다른 스킬과 설정 파일은 건드리지 않습니다. 오답노트나 복습 노트가 있으면 남길지 먼저 묻고, 남기면 `~/claude-tutor-notes-날짜/`로 옮깁니다.
+그 폴더의 `.claude` 안 키트 파일을 지우고, 설치 전에 있던 파일은 되돌립니다. 전역 `~/.claude`는 처음부터 건드리지 않았으므로 그대로입니다. 오답노트나 복습 노트가 있으면 남길지 먼저 묻고, 남기면 그 폴더의 `claude-tutor-notes-날짜/`로 옮깁니다.
 
 ## 강사와 매니저용
 
-키트 점검 방법, 폴더 하나에만 설치하기, 키트 구조와 동작 방식은 [instructor/README.md](instructor/README.md)에 있습니다. 키트 관리와 릴리스는 [docs/MAINTAINING.md](docs/MAINTAINING.md)를 참고하십시오.
+키트 점검 방법, 다른 폴더에 설치하기, 키트 구조와 동작 방식은 [instructor/README.md](instructor/README.md)에 있습니다. 키트 관리와 릴리스는 [docs/MAINTAINING.md](docs/MAINTAINING.md)를 참고하십시오.

@@ -2,13 +2,13 @@
 
 강사와 매니저가 알아 둘 내용을 모았습니다. 학습자용 안내는 [README](../README.md)에 있습니다.
 
-수업 전에는 자기 PC에서 키트 전체를 점검합니다. 명령 한 줄로 키트를 실제로 설치하고, hook과 상태줄, 학습 명령, `/level`을 확인한 뒤 설치 전 상태로 되돌립니다. 내려받은 파일과 백업도 마지막에 지웁니다.
+수업 전에는 자기 PC에서 키트 전체를 점검합니다. 학습자와 같은 방법으로 홈 아래 임시 수업 폴더에 들어가 키트를 설치하고, hook과 상태줄, 학습 명령, `/level`, 업데이트를 확인한 뒤 그 폴더를 지웁니다. 전역 `~/.claude`와 셸 설정이 처음과 바이트까지 같은지도 확인합니다.
 
 | 항목 | 내용 |
 | --- | --- |
 | 걸리는 시간 | 5분 안팎. 화면 점검까지 하면 15분 안팎 |
-| 바뀌는 곳 | 시험하는 동안만 `~/.claude`와 셸 설정. 끝나면 원래대로 돌아감 |
-| 사용량 | 실제 Claude Code에 짧은 질문을 10번쯤 보냄 |
+| 바뀌는 곳 | 시험하는 동안만 임시 폴더 `~/claude-tutor-selftest-날짜-시각`과 `~/.claude.json`의 그 폴더 신뢰 기록. 끝나면 둘 다 지움 |
+| 사용량 | 실제 Claude Code에 Haiku 모델로 짧은 질문을 10번쯤 보냄 |
 | 결과 | 홈 폴더의 `claude-tutor-selftest-날짜-시각.txt` |
 
 ## 목차
@@ -19,7 +19,7 @@
 4. [화면 점검](#화면-점검)
 5. [결과 파일 읽기](#결과-파일-읽기)
 6. [되돌리기](#되돌리기)
-7. [폴더 하나에만 설치하기](#폴더-하나에만-설치하기)
+7. [다른 폴더에 설치하기](#다른-폴더에-설치하기)
 8. [키트 구조와 동작 방식](#키트-구조와-동작-방식)
 9. [자주 묻는 것](#자주-묻는-것)
 
@@ -36,7 +36,7 @@
 
    Claude Code가 없다면 맥은 `brew install --cask claude-code`, 윈도우는 `winget install --id Anthropic.ClaudeCode -e`로 설치하고 `claude`를 실행해 로그인합니다. 학습자용 설치 스크립트는 이 설치를 직접 물어보고 진행합니다.
 2. 맥은 기본 터미널을 씁니다. Windows는 Git이 설치되어 있어야 합니다. Git이 없다면 `winget install --id Git.Git -e`로 설치합니다.
-3. 켜 둔 Claude Code 창을 모두 닫습니다. 시험하는 동안에는 그 창에도 튜터 규칙이 적용됩니다.
+3. 켜 둔 Claude Code 창을 모두 닫습니다. 시험 중에 `~/.claude.json`에 신뢰 기록을 더했다가 지우는데, 다른 창도 같은 파일에 씁니다.
 
 Claude Code가 없거나 로그인이 안 되어 있어도 점검은 실행됩니다. 이 경우 실제 Claude 확인과 화면 점검은 빼고, 자동 시험과 설치, 되돌리기만 합니다. 결과 파일 맨 아래에 그 이유가 적힙니다.
 
@@ -83,15 +83,15 @@ flowchart TD
     B -->|정상| C
     B2 --> C["[1] 지금 설정 백업"]
     C --> D["[2] 가짜 홈에서 자동 시험<br/>hook 우회, 플랫폼, 설치부터 제거까지"]
-    D --> E["[3] 내 PC에 전역 설치<br/>hook, 시작 줄, 상태줄 확인"]
+    D --> E["[3] 임시 수업 폴더에 설치<br/>hook, 시작 줄, 상태줄, 업데이트 확인"]
     E --> F{"Claude 확인을 하나요?"}
-    F -->|예| G["실제 Claude Code로<br/>차단, 스킬, /level 확인"]
+    F -->|예| G["실제 Claude Code(Haiku)로<br/>차단, 스킬, /level 확인"]
     F -->|아니요| H
     G --> H{"화면 점검을 하나요?"}
     H -->|예| I["[4] 새 창에서 직접 확인<br/>y, n, s로 답하기"]
     H -->|아니요| J
-    I --> J["[5] 원래대로 되돌리기"]
-    J --> K{"설치 전과<br/>바이트까지 같은가요?"}
+    I --> J["[5] 키트 제거, 임시 폴더 삭제"]
+    J --> K{"~/.claude가 시작 전과<br/>바이트까지 같은가요?"}
     K -->|같음| L["받은 파일과 백업 삭제"]
     K -->|다름| M["백업을 남기고 실패로 기록"]
     L --> N["결과 파일 저장"]
@@ -100,12 +100,12 @@ flowchart TD
 
 | 단계 | 하는 일 |
 | --- | --- |
-| [1] 백업 | 키트가 건드리는 파일만 홈 폴더의 `.claude-tutor-selftest-backup-날짜-시각`에 복사합니다. 대상은 `~/.claude`의 `settings.json`, `CLAUDE.md`, `output-styles/tutor.md`, `tutor/`, 학습 명령 8개 폴더, 그리고 셸 설정 `.zshrc`, `.bashrc`, `.bash_profile`, `.profile`입니다 |
+| [1] 백업 | 키트가 건드리면 안 되는 파일을 홈 폴더의 `.claude-tutor-selftest-backup-날짜-시각`에 복사해 둡니다. 대상은 `~/.claude`의 `settings.json`, `CLAUDE.md`, `output-styles/tutor.md`, `tutor/`, 학습 명령 8개 폴더, 그리고 셸 설정 `.zshrc`, `.bashrc`, `.bash_profile`, `.profile`입니다 |
 | [2] 자동 시험 | 키트를 임시 폴더에 내려받아, 실제 홈이 아닌 가짜 홈에서 시험 다섯 묶음을 돌립니다. hook 우회 시험(일반, `LC_ALL=C`), 맥과 Windows 차이, 키트 파일 검사, 설치부터 업데이트와 제거까지의 흐름입니다. 2~5분 걸립니다 |
 | [2-1] PowerShell | PowerShell로 실행했을 때만 나옵니다. Windows PowerShell 5.1과 PowerShell 7에서 `install.ps1`을 시험한 결과입니다 |
-| [3] 실제 설치 | 내 `~/.claude`에 키트를 전역으로 설치합니다. 시작 줄, 상태줄, 요청 hook, 명령 hook이 동작하는지 확인합니다. 이어서 실제 Claude Code에 질문을 보내 스킬 8개 인식, 말투 설정, "만들어줘" 차단, 파일 수정과 커밋 차단, `/level` 올리고 내리기, 공부 기록 저장을 확인합니다. 1~3분 걸립니다 |
+| [3] 실제 설치 | 홈 아래 임시 폴더 `~/claude-tutor-selftest-날짜-시각`으로 들어가 학습자와 같은 명령으로 설치합니다. 전역 설정이 그대로인지, 기본 모델이 sonnet인지, 시작 줄, 상태줄, 요청 hook, 명령 hook이 동작하는지, 같은 명령을 다시 실행하면 단계를 지킨 채 업데이트되는지 확인합니다. 이어서 그 폴더를 신뢰한 상태로 실제 Claude Code에 Haiku 모델로 질문을 보내 스킬 8개 인식, 말투 설정, "만들어줘" 차단, 파일 수정과 커밋 차단, `/level` 올리고 내리기, 공부 기록 저장을 확인합니다. 1~3분 걸립니다 |
 | [4] 화면 점검 | 고른 경우에만 진행합니다. 아래 [화면 점검](#화면-점검)을 참고하십시오 |
-| [5] 되돌리기 | 키트를 지우고 백업한 파일을 제자리에 돌려놓은 뒤, 설치 전과 바이트 단위로 비교합니다 |
+| [5] 되돌리기 | 폴더에서 키트를 지우고 임시 폴더와 신뢰 기록을 지운 뒤, `~/.claude`와 셸 설정을 시작 전과 바이트 단위로 비교합니다 |
 
 시험용 단계 코드는 `SELFTEST2`입니다. 수업에서 쓰는 실제 코드는 몰라도 됩니다. 이 코드는 시험하는 동안에만 있고 되돌릴 때 함께 사라집니다.
 
@@ -125,7 +125,7 @@ flowchart TD
 
 4. 끝나면 새 창의 Claude를 `/exit`로 종료하고, 점검 화면에서 Enter를 누릅니다. 그러면 되돌리기가 시작됩니다.
 
-점검 항목은 17개이고 [checks.txt](checks.txt)에 있습니다. 시작 줄과 상태줄 모양, 보기 목록, "만들어줘" 차단, `/level` 바꾸기, `/error`, `/quiz` 오답노트, `/wrapup`, `claude-tutor notes`를 확인합니다. `/level` 코드를 물으면 `SELFTEST2`를 적습니다.
+점검 항목은 17개이고 [checks.txt](checks.txt)에 있습니다. 시작 줄과 상태줄 모양, 보기 목록, "만들어줘" 차단, `/level` 바꾸기, `/error`, `/quiz` 오답노트, `/wrapup`, 공부 기록 보기를 확인합니다. `/level` 코드를 물으면 `SELFTEST2`를 적습니다.
 
 ## 결과 파일 읽기
 
@@ -140,11 +140,12 @@ Claude Code: 2.1.334 (Claude Code)
 [2] Automatic tests in a fake home (2-5 min)
   PASS  hook bypass tests (108 bypass cases, 0 failed)
   ...
-[3] Global install on this PC
-  PASS  global install
+[3] Folder install on this PC: /Users/me/claude-tutor-selftest-20261202-140501
+  PASS  folder install
+  PASS  ~/.claude and shell settings untouched by install
   ...
 [5] Restore
-  PASS  identical to before, byte for byte
+  PASS  ~/.claude and shell settings identical to before, byte for byte
   Removed downloaded files and the backup.
 
 Result: all passed (40).
@@ -173,26 +174,28 @@ Result: all passed (40).
 점검은 시작할 때의 상태로 돌아가는 것을 전제로 만들었습니다.
 
 - 정상 종료, 실패, `Ctrl+C` 중단 모두 되돌리기를 실행합니다.
-- 이미 키트를 설치해 쓰고 있었다면 그 설치와 공부 기록도 그대로 돌아옵니다.
-- 시험 중에 쌓인 공부 기록과 `claude -p`가 남긴 대화 기록은 지웁니다.
-- 되돌린 뒤 백업 대상 파일을 하나씩 해시로 비교합니다. 설치 전과 모두 같을 때만 백업을 지웁니다.
+- 시험 폴더는 시험할 때마다 새로 만들므로, 이미 다른 폴더에 깔아 둔 키트와 공부 기록은 건드리지 않습니다.
+- 시험 폴더, `~/.claude.json`의 그 폴더 항목, `claude -p`가 남긴 대화 기록은 지웁니다. `~/.claude.json`은 다시 쓰면서 들여쓰기와 키 순서가 바뀔 수 있지만 값은 그대로입니다.
+- 끝난 뒤 백업 대상 파일을 하나씩 해시로 비교합니다. 시작 전과 모두 같을 때만 백업을 지웁니다.
 
 비교 결과가 다르면 `FAIL  differs from before`가 기록되고, 어떤 파일이 다른지 결과 파일에 함께 적힙니다. 이때 백업 폴더 `~/.claude-tutor-selftest-backup-날짜-시각`은 지우지 않고 남깁니다. 백업 폴더 안의 파일은 홈 폴더 기준 경로 그대로 들어 있습니다. 예를 들어 `백업폴더/.claude/settings.json`을 `~/.claude/settings.json`으로 복사하면 원래 파일이 돌아옵니다. 직접 복사하기 전에 결과 파일을 먼저 보내 주십시오.
 
-## 폴더 하나에만 설치하기
+## 다른 폴더에 설치하기
 
-전역 `~/.claude`를 건드리지 않고 연습 폴더 하나에만 설치합니다. 학습자 화면을 미리 써 볼 때 씁니다. 내려받은 키트 폴더에서 실행합니다.
+학습자용 설치 명령은 실행한 폴더에 설치합니다. 내려받은 키트 폴더에서 `--project`를 주면 다른 폴더를 지정할 수 있습니다. 학습자 화면을 미리 써 볼 때 씁니다.
 
 ```bash
 bash install.sh --project ~/tutor-test
 ```
 
-- 키트 파일은 `~/tutor-test/.claude/` 안에만 생깁니다. 셸 설정(PATH)도 고치지 않습니다.
-- 그 폴더에서 `claude`를 처음 실행하면 폴더를 신뢰할지 묻는 창이 뜹니다. 신뢰한다고 골라야 hook과 상태줄이 켜집니다.
-- 전역 `~/.claude/CLAUDE.md`와 전역 설정도 함께 읽히므로 튜터 규칙과 섞일 수 있습니다.
-- 키트 명령은 `bash ~/tutor-test/.claude/tutor/bin/claude-tutor status`처럼 경로를 적어 실행합니다. `level`, `update`도 같은 방법으로 쓰며, 그 폴더 설정만 바뀝니다.
-- 지울 때는 `bash ~/tutor-test/.claude/tutor/uninstall.sh`를 실행합니다. 폴더 안 원래 파일은 되돌리고 전역 설치는 그대로 둡니다.
-- 폴더 경로에 띄어쓰기가 있으면 설치하지 않습니다.
+- 키트 파일은 `~/tutor-test/.claude/` 안에만 생깁니다. 전역 `~/.claude`와 셸 설정(PATH)은 고치지 않습니다.
+- 폴더가 홈 아래에 있으면 설정 파일 안의 경로를 `~/tutor-test/.claude/...` 모양으로 적습니다. 그래서 Windows 사용자 이름에 띄어쓰기가 있어도(`C:\Users\Kim Minsu`) 설치됩니다. 홈 다음부터의 폴더 이름에 띄어쓰기가 있으면 설치하지 않습니다.
+- 홈 폴더 자체, `~/.claude` 안, 이미 키트가 깔린 폴더의 하위 폴더에는 설치하지 않습니다.
+- 그 폴더에서 `claude`를 처음 실행하면 폴더를 신뢰할지 묻는 창이 뜹니다. 신뢰해야 폴더 설정의 허용 목록이 적용되어 `/level`과 공부 기록이 동작합니다.
+- 설정은 `claude`를 켠 폴더 기준입니다. 하위 폴더에서 켜면 스킬은 보여도 말투, hook, 상태줄이 빠집니다(Claude Code 2.1.334에서 확인).
+- 전역 `~/.claude/CLAUDE.md`와 전역 설정도 함께 읽히므로 튜터 규칙과 섞일 수 있습니다. 모델은 폴더 설정의 `"model": "sonnet"`이 앞섭니다.
+- 키트 명령은 `bash ~/tutor-test/.claude/tutor/bin/claude-tutor status`처럼 경로를 적어 실행합니다. 그 폴더 설정만 바뀝니다.
+- 지울 때는 `bash ~/tutor-test/.claude/tutor/uninstall.sh`를 실행합니다. 폴더 안 원래 파일은 되돌립니다.
 
 Windows PowerShell에서는 내려받은 키트 폴더에서 아래처럼 실행합니다. 실제 설치는 Git Bash가 합니다.
 
@@ -200,9 +203,9 @@ Windows PowerShell에서는 내려받은 키트 폴더에서 아래처럼 실행
 .\install.ps1 -Project C:\tutor-test
 ```
 
-키트 폴더 안에서 실행하면 그 폴더의 `install.sh`로 설치합니다. 지울 때는 Git Bash에서 `bash /c/tutor-test/.claude/tutor/uninstall.sh`를 실행합니다.
+예전 방식인 전역 설치(`--global`)는 시험용으로만 남아 있고 안내하지 않습니다.
 
-스크립트 내용을 먼저 확인하려면 내려받아 읽어 본 뒤 실행합니다.
+스크립트 내용을 먼저 확인하려면 내려받아 읽어 본 뒤 수업 폴더에서 실행합니다.
 
 ```bash
 curl -fsSLO https://github.com/woogi-kang/claude-tutor/releases/latest/download/install.sh
@@ -213,12 +216,13 @@ bash install.sh
 
 ### 설치되는 파일
 
-학습자 PC에 설치되는 파일입니다.
+학습자가 설치 명령을 실행한 수업 폴더(예: `~/practice`)에 생기는 파일입니다.
 
 ```
-~/.claude/
+~/practice/.claude/
+├── .gitignore           키트 파일이 커밋되지 않게 함
 ├── CLAUDE.md            튜터 규칙 (원래 파일은 백업)
-├── settings.json        단계별 허용과 차단, 상태줄 (원래 파일은 백업)
+├── settings.json        단계별 허용과 차단, 상태줄, 기본 모델 sonnet (원래 파일은 백업)
 ├── output-styles/
 │   └── tutor.md         짧게 설명하고 질문으로 끝내는 말투
 ├── skills/              학습 명령 7가지와 /level
@@ -277,21 +281,22 @@ flowchart TD
 
 | 기록 | 남기는 명령 | 파일 |
 | --- | --- | --- |
-| 오답노트 | `/quiz`에서 틀렸거나 모르겠다고 한 문제 | `~/.claude/tutor/memory/wrong.md` |
-| 복습 노트 | `/wrapup` | `~/.claude/tutor/memory/recap/날짜.md` |
-| 학습 기록 | 모든 학습 명령과 단계 바꾸기, 한 줄씩 | `~/.claude/tutor/memory/log.tsv` |
+| 오답노트 | `/quiz`에서 틀렸거나 모르겠다고 한 문제 | `.claude/tutor/memory/wrong.md` |
+| 복습 노트 | `/wrapup` | `.claude/tutor/memory/recap/날짜.md` |
+| 학습 기록 | 모든 학습 명령과 단계 바꾸기, 한 줄씩 | `.claude/tutor/memory/log.tsv` |
 
 - `/hint`는 오늘 받은 힌트 번호를, `/review`는 지난번에 나온 고칠 점을, `/wrapup`은 오늘 기록과 오답노트를 읽습니다.
 - 비밀번호나 토큰처럼 보이는 글자는 `[가림]`으로 바꿔 적습니다.
 - Claude는 기록 파일을 직접 고칠 수 없고, 키트 명령으로만 기록합니다.
-- 기록 폴더는 Git에 올라가지 않습니다. 다시 설치할 때 남겨 둔 `~/claude-tutor-notes-날짜/`를 가져올지 묻습니다.
+- 기록 폴더는 Git에 올라가지 않습니다. 키트를 지울 때 기록을 남기면 그 폴더의 `claude-tutor-notes-날짜/`로 옮깁니다.
 
 ## 자주 묻는 것
 
 | 질문 | 답 |
 | --- | --- |
 | 학습자 PC에서 실행해도 되나요? | 됩니다. 다만 강사와 매니저용으로 만든 도구입니다. 학습자에게는 [README의 설치](../README.md#설치)를 안내합니다 |
-| 원래 쓰던 다른 스킬이나 설정은 어떻게 되나요? | 키트가 쓰는 파일만 백업하고 되돌립니다. 다른 스킬과 설정 파일은 건드리지 않습니다 |
+| 원래 쓰던 다른 스킬이나 설정은 어떻게 되나요? | 키트는 수업 폴더의 `.claude`에만 설치되고 전역 `~/.claude`는 건드리지 않습니다. 폴더에 원래 있던 같은 이름의 파일은 백업했다가 지울 때 되돌립니다 |
+| 시험 모델을 바꿀 수 있나요? | `CLAUDE_TUTOR_TEST_MODEL=sonnet`처럼 환경 변수를 주고 실행합니다. 기본은 haiku입니다 |
 | 네트워크가 막혀 내려받기에 실패합니다 | 키트 압축 파일을 따로 받아 풀고, 그 폴더에서 `bash instructor/selftest.sh`를 실행합니다. 이때는 내려받지 않고 그 폴더의 키트를 씁니다 |
 | 사용량을 쓰지 않고 시험하고 싶습니다 | `--no-live`(PowerShell은 `-NoLive`)를 붙입니다. 실제 Claude 확인만 빠집니다 |
 | 같은 내용을 CI에서도 돌리나요? | GitHub Actions가 맥, Linux, Windows에서 `--yes --no-live`로 매번 실행합니다 |
