@@ -51,8 +51,8 @@ t "check 통과" bash "$CT" check
 t "status 에 Level1 견습생" bash -c 'bash "$1" status | grep -q "Level1 견습생"' _ "$CT"
 
 # settings.json 의 명령을 글자 그대로 꺼내 Claude Code 처럼 bash -c 로 실행해요.
-hookcmd() { "$PY" -c 'import json,sys;d=json.load(sys.stdin);print(d["hooks"][sys.argv[1]][0]["hooks"][0]["command"])' "$1" < "$HOME/.claude/settings.json" | tr -d '\r'; }
-slcmd() { "$PY" -c 'import json,sys;print(json.load(sys.stdin)["statusLine"]["command"])' < "$HOME/.claude/settings.json" | tr -d '\r'; }
+hookcmd() { json_get "$HOME/.claude/settings.json" hooks "$1" 0 hooks 0 command; }
+slcmd() { json_get "$HOME/.claude/settings.json" statusLine command; }
 run() { printf '%s' "$2" | bash -c "$1" >/dev/null 2>&1; echo $?; }
 UPS="$(hookcmd UserPromptSubmit)"; PTU="$(hookcmd PreToolUse)"; SS="$(hookcmd SessionStart)"; SLC="$(slcmd)"
 t "settings 의 요청 hook: 만들어줘 막음" eq "$(run "$UPS" '{"prompt":"로그인 화면 만들어줘"}')" 2
@@ -110,9 +110,9 @@ export HOME="$W/home"; mkdir -p "$HOME"
 PJ="$W/연습-폴더"; mkdir -p "$PJ"
 bash "$W/src/install.sh" --yes --project "$PJ" >/dev/null 2>&1
 t "한글 폴더에 폴더 설치" bash "$PJ/.claude/tutor/bin/claude-tutor" check
-UPS="$("$PY" -c 'import json,sys;print(json.load(sys.stdin)["hooks"]["UserPromptSubmit"][0]["hooks"][0]["command"])' < "$PJ/.claude/settings.json" | tr -d '\r')"
+UPS="$(json_get "$PJ/.claude/settings.json" hooks UserPromptSubmit 0 hooks 0 command)"
 t "한글 폴더 hook: 만들어줘 막음" eq "$(run "$UPS" '{"prompt":"로그인 화면 만들어줘"}')" 2
-SLC="$("$PY" -c 'import json,sys;print(json.load(sys.stdin)["statusLine"]["command"])' < "$PJ/.claude/settings.json" | tr -d '\r')"
+SLC="$(json_get "$PJ/.claude/settings.json" statusLine command)"
 t "한글 폴더 상태줄 명령" bash -c 'printf "{}" | bash -c "$1" | grep -q "Level1"' _ "$SLC"
 bash "$PJ/.claude/tutor/uninstall.sh" --yes >/dev/null 2>&1
 t "한글 폴더 제거 뒤 .claude 없음" no test -e "$PJ/.claude"

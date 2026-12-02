@@ -3,11 +3,11 @@ name: level
 description: 튜터 단계를 목록에서 골라 바꿔요. /level 만 치면 단계별 설명을 보고 고르고, /level 2 코드 처럼 바로 바꿀 수도 있어요.
 argument-hint: "[단계] [코드]"
 disable-model-invocation: true
-allowed-tools: Bash(bash "$HOME/.claude/tutor/bin/claude-tutor" level *), AskUserQuestion
+allowed-tools: Bash(bash ~/.claude/tutor/bin/claude-tutor level *), AskUserQuestion
 ---
 # 지금 단계
 
-!`bash "$HOME/.claude/tutor/bin/claude-tutor" level --skill $ARGUMENTS`
+!`bash ~/.claude/tutor/bin/claude-tutor level --skill $ARGUMENTS`
 
 ## 할 일
 
@@ -26,7 +26,7 @@ allowed-tools: Bash(bash "$HOME/.claude/tutor/bin/claude-tutor" level *), AskUse
 
 답을 받으면 아래처럼 해요.
 - "코드를 아직 몰라요"면 "코드는 수업에서 알려 줘요"라고 말하고 끝내요.
-- 그 밖에는 Bash로 `bash "$HOME/.claude/tutor/bin/claude-tutor" level --skill 숫자 --code 코드`를 한 번 실행해요. 내리기면 `--code` 없이 실행해요. 지금과 같은 단계를 골랐으면 실행하지 않고 "이미 그 단계예요"라고 말해요.
+- 그 밖에는 Bash로 `bash ~/.claude/tutor/bin/claude-tutor level --skill 숫자 --code 코드`를 한 번 실행해요. 내리기면 `--code` 없이 실행해요. 지금과 같은 단계를 골랐으면 실행하지 않고 "이미 그 단계예요"라고 말해요.
 - 실행 결과를 한 문장으로 전하고, 바뀌었으면 `/exit` 뒤 다시 실행하라고 덧붙여요.
 
 코드를 짐작하거나 알려 주지 않아요. 이 명령 말고 다른 방법으로 단계를 바꾸지 않아요.

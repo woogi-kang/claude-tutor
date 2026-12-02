@@ -158,6 +158,33 @@ curl -fsSLO https://github.com/woogi-kang/claude-tutor/releases/latest/download/
 bash install.sh
 ```
 
+### 강사용 점검 (깔아 보고 원래대로 되돌리기)
+
+강사가 내 PC에서 키트 전체를 시험할 때 써요. 내 `~/.claude`에 실제로 설치해서 hook, 상태줄, 학습 명령, `/level`까지 확인한 뒤 설치 전 상태로 되돌리고, 받은 파일과 백업까지 지워요.
+
+맥 터미널이나 Windows Git Bash:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/woogi-kang/claude-tutor/main/instructor/selftest.sh | bash
+```
+
+Windows PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/woogi-kang/claude-tutor/main/instructor/selftest.ps1 | iex
+```
+
+1. 키트가 건드리는 파일(`settings.json`, `CLAUDE.md`, 학습 명령 6개, 셸 설정)을 백업해요.
+2. 가짜 홈에서 자동 시험을 돌려요. hook 우회 108가지, 맥과 윈도우 차이, 설치부터 제거까지예요. PowerShell에서는 `install.ps1` 시험도 더해요.
+3. 내 PC에 설치하고 실제 Claude Code로 짧은 질문을 8번쯤 보내 차단과 `/level`을 확인해요. 사용량이 조금 들어요.
+4. 원하면 실제 Claude 화면을 한 단계씩 같이 점검해요. `y`, `n`, `s`로 답해요.
+5. 원래대로 되돌리고 설치 전과 바이트까지 같은지 확인해요. 결과는 홈 폴더의 `claude-tutor-selftest-날짜.txt`에 남아요.
+
+- 시험하는 동안 다른 Claude Code 창은 꺼 두세요. 켜 둔 창에도 튜터 규칙이 적용돼요.
+- 중간에 `Ctrl+C`로 멈춰도 원래대로 되돌려요.
+- 이미 키트를 깔아 쓰고 있었다면 그 설치도 그대로 돌아와요.
+- 결과 파일에 "실패"가 있으면 그 파일을 Claude에게 보내 주세요.
+
 ## 어떻게 동작하나요
 
 ### 전체 구조
@@ -447,3 +474,4 @@ claude-tutor uninstall
 
 - [docs/MAINTAINING.md](docs/MAINTAINING.md): 키트 관리와 릴리스
 - [PILOT.md](PILOT.md): 맥, 윈도우 실기기 점검표
+- [docs/TESTING.md](docs/TESTING.md): 시험 기준과 강사용 점검

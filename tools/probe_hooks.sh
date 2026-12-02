@@ -5,8 +5,8 @@ cd "$(dirname "$0")/.." || exit 1
 . tools/testlib.sh
 T="$(mktemp -d)"; trap 'rm -r "$T"' EXIT
 FAIL=0; N=0
-g() { printf '%s' "$2" | "$PY" -c 'import json,sys;print(json.dumps({"prompt":sys.stdin.read()},ensure_ascii=False))' | TUTOR_DIR="$T" bash kit/hooks/prompt_gate.sh >/dev/null 2>&1; echo $?; }
-b() { printf '%s' "$2" | "$PY" -c 'import json,sys;print(json.dumps({"tool_input":{"command":sys.stdin.read()}}))' | TUTOR_DIR="$T" bash kit/hooks/bash_guard.sh >/dev/null 2>&1; echo $?; }
+g() { printf '%s' "$2" | json_wrap prompt | TUTOR_DIR="$T" bash kit/hooks/prompt_gate.sh >/dev/null 2>&1; echo $?; }
+b() { printf '%s' "$2" | json_wrap command tool_input | TUTOR_DIR="$T" bash kit/hooks/bash_guard.sh >/dev/null 2>&1; echo $?; }
 chk() { N=$((N+1)); local got; got="$($1 x "$4")"; [ "$got" = "$3" ] || { FAIL=$((FAIL+1)); echo "실패 L$2 $1 기대 $3 실제 $got | $4"; }; }
 
 while IFS='|' read -r kind lv want text; do
