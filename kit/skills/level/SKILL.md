@@ -17,9 +17,9 @@ allowed-tools: Bash(bash "$HOME/.claude/tutor/bin/claude-tutor" level *), AskUse
 그 밖에는 AskUserQuestion 한 번으로 두 가지를 물어요.
 
 1. header "단계", 질문 "어느 단계로 바꿀까요?", 보기 세 개. 지금 단계 보기의 label 끝에 " (지금)"을 붙여요.
-   - label "Level1 견습생", description "Claude는 선생님이에요. 설명, 힌트, 리뷰만 하고 파일은 내가 고쳐요."
-   - label "Level2 주니어", description "Claude는 짝꿍이에요. 내가 설계를 먼저 말하면 20줄 안팎으로 같이 짜고, 승인할 때마다 파일을 고쳐요."
-   - label "Level3 개발자", description "Claude는 조수예요. 맡기면 작업 폴더 안의 파일을 고치고, 무엇을 바꿨는지 보고해요."
+   - label "Level1 견습생", description "Claude가 선생님처럼 설명하고 힌트를 줘요. 코드는 내가 직접 쓰고 고쳐요."
+   - label "Level2 주니어", description "Claude가 짝꿍처럼 같이 짜요. 내가 설계를 먼저 말하면 20줄 안팎으로 제안하고, 내가 승인할 때마다 파일을 고쳐요."
+   - label "Level3 개발자", description "Claude가 조수처럼 맡은 일을 해요. 작업 폴더 안의 파일을 고치고, 무엇을 바꿨는지 알려 줘요."
 2. header "코드", 질문 "올릴 때는 수업에서 받은 코드를 Type something 에 적어 주세요. 내릴 때는 첫 번째 보기를 골라요.", 보기 두 개.
    - label "내리기라서 코드 없음", description "지금보다 낮은 단계로 바꿀 때 골라요."
    - label "코드를 아직 몰라요", description "단계를 바꾸지 않고 끝내요."
