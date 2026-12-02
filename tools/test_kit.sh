@@ -97,7 +97,7 @@ t "집중 끝나면 통과" eq "$(gate 'p 태그 설명해줘')" 0
 # 상태줄과 시작 안내
 SL="$(echo '{"model":{"display_name":"Sonnet"},"workspace":{"current_dir":"'"$W"'/src"},"cost":{"total_cost_usd":0.5},"context_window":{"used_percentage":8},"rate_limits":{"five_hour":{"used_percentage":23.4}}}' | bash "$HOME/.claude/tutor/bin/statusline.sh")"
 SLP="$(printf '%s' "$SL" | sed 's/\x1b\[[0-9;]*m//g')"
-t "상태줄 단계 Level1 으로 시작" bash -c "echo '$SLP' | grep -q '^단계 Level1 │ Sonnet'"
+t "상태줄 단계 Level1 견습생으로 시작" bash -c "echo '$SLP' | grep -q '^단계 Level1 견습생 │ Sonnet'"
 t "상태줄 한 줄" eq "$(printf '%s\n' "$SL" | wc -l | tr -d ' ')" 1
 t "상태줄 context 8%" bash -c "echo '$SLP' | grep -q 'context ━━━━━━━━━━ 8%'"
 t "상태줄 남은 5시간 한도 77%" bash -c "echo '$SLP' | grep -q '남은 5시간 한도 ━━━━━━━━━━ 77%'"

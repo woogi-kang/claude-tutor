@@ -8,10 +8,11 @@ LEVEL="$(cat "$TUTOR_DIR/level" 2>/dev/null || echo 1)"
 case "$LEVEL" in 1|2|3) ;; *) LEVEL=1;; esac
 LATEST="$(curl -fsSL --max-time 3 "$URL" 2>/dev/null | head -1 | tr -cd '0-9.')"
 [ -n "$LATEST" ] && echo "$LATEST" > "$TUTOR_DIR/LATEST"
-MSG="claude-tutor $VER · Level$LEVEL"
+case "$LEVEL" in 1) LN="견습생";; 2) LN="주니어";; 3) LN="개발자";; esac
+MSG="claude-tutor $VER · Level${LEVEL} ${LN}"
 if [ -n "$LATEST" ] && [ "$LATEST" != "$VER" ]; then
   MSG="$MSG · 새 버전 $LATEST 이 나왔어요. 터미널에서 claude-tutor update 를 입력해 주세요."
 fi
-CTX="지금 튜터 단계는 Level$LEVEL 이에요. 전역 CLAUDE.md의 Level$LEVEL 규칙을 따라요."
+CTX="지금 튜터 단계는 Level${LEVEL}(${LN}) 이에요. 전역 CLAUDE.md의 Level$LEVEL 규칙을 따라요."
 printf '{"systemMessage":"%s","hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"%s"}}\n' "$MSG" "$CTX"
 exit 0

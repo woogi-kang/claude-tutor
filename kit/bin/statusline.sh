@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 상태줄 한 줄 (bash, grep, sed 만 사용)
-#   단계 Level1 │ Sonnet │ main │ context ━━━━━━━━━━ 32% │ 남은 주간 한도 ━━━━━━━━━━ 81%
+#   단계 Level1 견습생 │ Sonnet │ main │ context ━━━━━━━━━━ 32% │ 남은 주간 한도 ━━━━━━━━━━ 81%
 # 값이 없는 칸은 빼요. context는 쓴 만큼(70%부터 노랑, 90%부터 빨강), 한도는 남은 만큼(30% 이하 노랑, 10% 이하 빨강) 칠해요.
 # 비용($)은 넣지 않아요. 팀 요금제는 쓴 만큼 돈을 내지 않아서 숫자가 오해를 불러요.
 TUTOR_DIR="${TUTOR_DIR:-$HOME/.claude/tutor}"
@@ -21,10 +21,11 @@ H5="$(pct five_hour)"
 D7="$(pct seven_day)"
 
 E=$'\033'; R="$E[0m"; DIM="$E[2m"; BOLD="$E[1m"
+case "$LEVEL" in 1) LN="견습생";; 2) LN="주니어";; 3) LN="개발자";; *) LN="";; esac
 case "$LEVEL" in 1) LC="$E[32m";; 2) LC="$E[34m";; 3) LC="$E[35m";; *) LC="";; esac
 SEP=" ${DIM}│${R} "
 
-LINE1="단계 $BOLD${LC}Level$LEVEL$R"
+LINE1="단계 $BOLD${LC}Level${LEVEL}${LN:+ }${LN}${R}"
 UNTIL="$(cat "$TUTOR_DIR/focus_until" 2>/dev/null)"
 NOW="$(date +%s)"
 if [ -n "$UNTIL" ] && [ "$NOW" -lt "$UNTIL" ] 2>/dev/null; then
