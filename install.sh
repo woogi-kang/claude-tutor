@@ -70,6 +70,7 @@ fi
 
 mkdir -p "$CLAUDE_HOME" "$TUTOR_DIR/backup"
 
+SKILLS="hint review explain quiz commit-help level error wrapup"
 # 4. 백업: 우리 파일이 아닌 것만 복사한다. 처음부터 없던 것은 ABSENT에 적어요.
 TS="$(date +%Y%m%d-%H%M%S)-$$"; BK="$TUTOR_DIR/backup/$TS"; mkdir -p "$BK"; : > "$BK/ABSENT"
 MARK="<!-- claude-tutor -->"
@@ -87,7 +88,9 @@ backup_item settings.json "$ours_settings"
 ours_md=0; grep -q "$MARK" "$CLAUDE_HOME/CLAUDE.md" 2>/dev/null && ours_md=1
 backup_item CLAUDE.md "$ours_md"
 backup_item output-styles/tutor.md 0
-for s in hint review explain quiz commit-help level; do backup_item "skills/$s" 0; done
+for s in $SKILLS; do backup_item "skills/$s" 0; done
+# 폴더 설치: git add . 로 키트 설정이 커밋되지 않게 .claude/.gitignore 를 둬요(없을 때만).
+[ -n "$PROJECT" ] && backup_item .gitignore 0
 [ -s "$BK/ABSENT" ] || rm -f "$BK/ABSENT"; : > "$BK/.keep"
 
 # 5. 파일 깔기
@@ -100,13 +103,28 @@ cp "$SRC/kit/uninstall.sh" "$TUTOR_DIR/uninstall.sh"
 cp "$SRC/install.sh" "$TUTOR_DIR/install.sh" 2>/dev/null
 cp "$SRC/kit/CLAUDE.md" "$CLAUDE_HOME/CLAUDE.md"
 cp "$SRC/kit/output-styles/tutor.md" "$CLAUDE_HOME/output-styles/tutor.md"
-for s in hint review explain quiz commit-help level; do rm -rf "$CLAUDE_HOME/skills/$s"; cp -R "$SRC/kit/skills/$s" "$CLAUDE_HOME/skills/$s"; done
+for s in $SKILLS; do rm -rf "$CLAUDE_HOME/skills/$s"; cp -R "$SRC/kit/skills/$s" "$CLAUDE_HOME/skills/$s"; done
+[ -n "$PROJECT" ] && [ ! -e "$CLAUDE_HOME/.gitignore" ] && echo '*' > "$CLAUDE_HOME/.gitignore"
+# 공부 기록 폴더(오답노트, 복습 노트, 학습 기록). 업데이트와 다시 설치는 안의 파일을 건드리지 않아요.
+mkdir -p "$TUTOR_DIR/memory/recap"
+[ -f "$TUTOR_DIR/memory/FORMAT" ] || echo 1 > "$TUTOR_DIR/memory/FORMAT"
+[ -f "$TUTOR_DIR/memory/.gitignore" ] || echo '*' > "$TUTOR_DIR/memory/.gitignore"
+# 지울 때 남겨 둔 기록이 있고 지금 기록이 비어 있으면 다시 가져올지 물어요.
+if [ -z "$PROJECT" ] && [ "$YES" != "1" ] && [ -z "$(ls -A "$TUTOR_DIR/memory/recap" 2>/dev/null)" ] && [ ! -e "$TUTOR_DIR/memory/wrong.md" ] && [ ! -e "$TUTOR_DIR/memory/log.tsv" ]; then
+  OLDN="$(ls -1d "$HOME"/claude-tutor-notes-*/ 2>/dev/null | sort | tail -1)"
+  if [ -n "$OLDN" ]; then
+    printf '예전 공부 기록이 있어요: %s\n다시 가져올까요? [Y/n] ' "$OLDN"
+    read -r ans < /dev/tty 2>/dev/null || ans=n
+    case "$ans" in n|N) ;; *) cp -R "$OLDN". "$TUTOR_DIR/memory/" && say "공부 기록을 가져왔어요.";; esac
+  fi
+fi
 [ -f "$SRC/learned.md" ] && cp "$SRC/learned.md" "$TUTOR_DIR/learned.md"
+[ -f "$SRC/errors.md" ] && cp "$SRC/errors.md" "$TUTOR_DIR/errors.md"
 echo "$VERSION" > "$TUTOR_DIR/VERSION"
 # 폴더 설치: 키트 파일 안의 ~/.claude 경로를 이 폴더 경로로 바꿔요.
 if [ -n "$PROJECT" ]; then
   echo "$PROJECT" > "$TUTOR_DIR/project"
-  for f in "$TUTOR_DIR"/hooks/*.sh "$TUTOR_DIR"/bin/* "$TUTOR_DIR/uninstall.sh" "$TUTOR_DIR"/levels/*.json "$CLAUDE_HOME/CLAUDE.md" "$CLAUDE_HOME/skills/level/SKILL.md"; do
+  for f in "$TUTOR_DIR"/hooks/*.sh "$TUTOR_DIR"/bin/* "$TUTOR_DIR/uninstall.sh" "$TUTOR_DIR"/levels/*.json "$CLAUDE_HOME/CLAUDE.md" $(for s in $SKILLS; do echo "$CLAUDE_HOME/skills/$s/SKILL.md"; done); do
     [ -f "$f" ] || continue
     sed -e "s|\$HOME/\.claude/tutor|$TUTOR_DIR|g" -e "s|~/\.claude/tutor|$TUTOR_DIR|g" \
         -e "s|\$HOME/\.claude|$CLAUDE_HOME|g" -e "s|전역 CLAUDE\.md|이 폴더의 CLAUDE.md|g" "$f" > "$f.tmp" && mv "$f.tmp" "$f"
