@@ -91,15 +91,13 @@ function kit(root, args) {
 
 async function install(target, yes, isUpdate) {
   const there = fs.existsSync(path.join(target, ".claude", "tutor", "VERSION"));
-  if (!yes) {
-    // install.sh checks the folder (home, spaces, parent install) and stops with a message.
-    // Ask here because Git Bash started from node cannot read the answer on Windows.
-    if (there) say(`Updating claude-tutor ${installedVersion(target)} -> ${VERSION} in: ${target}\n  Your level and study notes are kept.`);
-    else say(`Installing claude-tutor ${VERSION} into this folder: ${target}\n  The tutor is on only when you run claude in this folder. ~/.claude and shell settings are not touched.`);
-    if (!isUpdate) {
-      const a = await ask("Continue? [y/N] ");
-      if (!/^[yY]$/.test(a)) { say("Install cancelled."); return 0; }
-    }
+  // install.sh checks the folder (home, spaces, parent install), prints what it does and stops with a message.
+  // Ask here because Git Bash started from node cannot read the answer on Windows. update never asks.
+  if (!yes && !isUpdate) {
+    if (there) say(`Update claude-tutor ${installedVersion(target)} -> ${VERSION} in: ${target}`);
+    else say(`Install claude-tutor ${VERSION} into this folder: ${target}`);
+    const a = await ask("Continue? [y/N] ");
+    if (!/^[yY]$/.test(a)) { say("Install cancelled."); return 0; }
   }
   const args = ["--yes", "--project", bashPath(target)];
   if (isUpdate || there) args.push("--update");
