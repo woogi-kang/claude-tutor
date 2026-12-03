@@ -48,6 +48,22 @@ t "Level1 은 Edit deny" grep -q '"Edit(\*\*)"' "$HOME/.claude/settings.json"
 t "한 번에 Level3" bash "$CT" level 3 --code TEST3
 t "Level3 는 acceptEdits" grep -q acceptEdits "$HOME/.claude/settings.json"
 t "다시 Level1" bash "$CT" level 1
+# 학습 명령 안내: 질문 모양에 맞는 스킬을 귀띔해요
+route() { printf '{"prompt":"%s"}' "$1" | bash "$HOME/.claude/tutor/hooks/skill_route.sh" 2>/dev/null | sed -n 's/.*이 질문은 \/\([a-z-]*\) 명령.*/\1/p'; }
+t "안내: 오류 붙여 넣기는 error" eq "$(route "NameError: name 'x' is not defined")" error
+t "안내: 오류가 났어요는 error" eq "$(route '실행하니까 오류가 났어요')" error
+t "안내: 오늘은 여기까지는 wrapup" eq "$(route '오늘은 여기까지 할게요')" wrapup
+t "안내: 퀴즈 내줘는 quiz" eq "$(route 'main.py로 퀴즈 내줘')" quiz
+t "안내: 제 코드 봐 주세요는 review" eq "$(route '제 코드 좀 봐 주세요')" review
+t "안내: 막혔어요는 hint" eq "$(route '과제에서 막혔어요')" hint
+t "안내: 이해가 안 돼요는 explain" eq "$(route 'for문이 이해가 안 돼요')" explain
+t "안내: 짧은 개념 질문은 없음" eq "$(route 'padding이 뭐예요?')" ""
+t "안내: 인사는 없음" eq "$(route '안녕하세요')" ""
+t "안내: 오류 처리 질문은 없음" eq "$(route '오류 처리는 언제 배워요?')" ""
+t "안내: 슬래시 명령은 그대로" eq "$(route '/hint 2')" ""
+t "안내: 출력은 올바른 JSON" bash -c "printf '{\"prompt\":\"막혔어요\"}' | bash $HOME/.claude/tutor/hooks/skill_route.sh | python3 -m json.tool"
+t "안내: 스킬 호출 허용 목록" grep -q '"Skill(hint)"' "$HOME/.claude/settings.json"
+t "안내: /level 은 Claude가 못 부름" grep -q 'disable-model-invocation: true' "$HOME/.claude/skills/level/SKILL.md"
 # 단계 잠금: 파일에 숫자만 적어서는 못 올려요
 t "잠금: 정상 Level1 은 검사가 조용함" eq "$(bash "$CT" verify)" ""
 echo 3 > "$HOME/.claude/tutor/level"

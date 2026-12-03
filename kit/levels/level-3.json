@@ -26,6 +26,11 @@
             "type": "command",
             "command": "bash \"$HOME/.claude/tutor/hooks/prompt_gate.sh\"",
             "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "bash \"$HOME/.claude/tutor/hooks/skill_route.sh\"",
+            "timeout": 5
           }
         ]
       }
@@ -60,7 +65,13 @@
       "Bash(uv run *)",
       "Bash(bash ~/.claude/tutor/bin/claude-tutor memo *)",
       "Bash(bash ~/.claude/tutor/bin/claude-tutor viz *)",
-      "Bash(bash ~/.claude/tutor/bin/claude-tutor link)"
+      "Bash(bash ~/.claude/tutor/bin/claude-tutor link)",
+      "Skill(error)",
+      "Skill(explain)",
+      "Skill(hint)",
+      "Skill(quiz)",
+      "Skill(review)",
+      "Skill(wrapup)"
     ],
     "deny": [
       "Edit(~/.claude/**)",

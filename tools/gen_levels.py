@@ -20,7 +20,9 @@ ALLOW = ["Read", "Glob", "Grep", "Bash(ls *)", "Bash(pwd)", "Bash(cat *)",
          # 그림 설명 명령. 키트의 화면 틀에 내용만 넣어 .claude/tutor/viz 에 저장하고 브라우저로 띄워요.
          "Bash(bash ~/.claude/tutor/bin/claude-tutor viz *)",
          # 하위 폴더 연결 명령. 키트 설정을 복사만 해요.
-         "Bash(bash ~/.claude/tutor/bin/claude-tutor link)"]
+         "Bash(bash ~/.claude/tutor/bin/claude-tutor link)",
+         # 질문에 맞는 학습 명령을 Claude가 직접 부를 수 있어요(skill_route.sh 가 귀띔해요). /level 과 /commit-help 는 수강생만 불러요.
+         "Skill(error)", "Skill(explain)", "Skill(hint)", "Skill(quiz)", "Skill(review)", "Skill(wrapup)"]
 
 COMMON = {
     "$schema": "https://json.schemastore.org/claude-code-settings.json",
@@ -30,7 +32,8 @@ COMMON = {
     "statusLine": {"type": "command", "command": "bash ~/.claude/tutor/bin/statusline.sh", "refreshInterval": 30},
     "hooks": {
         "SessionStart": [{"hooks": [{"type": "command", "command": 'bash "$HOME/.claude/tutor/hooks/version_check.sh"', "timeout": 5}]}],
-        "UserPromptSubmit": [{"hooks": [{"type": "command", "command": 'bash "$HOME/.claude/tutor/hooks/prompt_gate.sh"', "timeout": 10}]}],
+        "UserPromptSubmit": [{"hooks": [{"type": "command", "command": 'bash "$HOME/.claude/tutor/hooks/prompt_gate.sh"', "timeout": 10},
+                                   {"type": "command", "command": 'bash "$HOME/.claude/tutor/hooks/skill_route.sh"', "timeout": 5}]}],
         "PreToolUse": [{"matcher": "Bash|PowerShell", "hooks": [{"type": "command", "command": 'bash "$HOME/.claude/tutor/hooks/bash_guard.sh"', "timeout": 10}]}],
     },
 }

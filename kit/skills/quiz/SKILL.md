@@ -1,7 +1,6 @@
 ---
 name: quiz
 description: 내 코드를 이해했는지 문제 3개로 확인하고 틀린 문제는 오답노트에 적는다
-disable-model-invocation: true
 argument-hint: "[파일이나 폴더, 여러 개 가능]"
 allowed-tools: Read, Grep, Glob, Bash(git status *), Bash(git diff *), Bash(bash ~/.claude/tutor/bin/claude-tutor memo *)
 ---
