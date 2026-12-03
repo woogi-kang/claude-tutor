@@ -41,7 +41,7 @@ $o = CT $pr level 2 WRONG
 T "wrong code keeps Level1" ((Get-Content (Join-Path $pr ".claude\tutor\level")).Trim() -eq "1")
 $o = CT $pr doctor
 Write-Host $o
-T "doctor finds Git Bash" ($o -match "bash\s+\S+bash\.exe")
+T "doctor finds Git Bash" ($o -match "bash\s+.*bash\.exe")
 T "doctor passes" ($LASTEXITCODE -eq 0)
 $o = CT $pr update
 T "update keeps install" (Test-Path (Join-Path $pr ".claude\tutor\VERSION"))

@@ -6,7 +6,8 @@ set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 . "$ROOT/tools/testlib.sh"
 command -v npm >/dev/null 2>&1 || { echo "npm 이 없어서 건너뛰어요."; exit 0; }
-W="$(mktemp -d)"; cp -R "$ROOT" "$W/src"; rm -rf "$W/src/.git" "$W/src/node_modules"
+# 맥의 임시 폴더(/var)는 /private/var 로 이어진 바로가기라서, 진짜 경로로 바꿔 써요(node 의 현재 폴더는 진짜 경로예요).
+W="$(cd "$(mktemp -d)" && pwd -P)"; cp -R "$ROOT" "$W/src"; rm -rf "$W/src/.git" "$W/src/node_modules"
 bash "$W/src/tools/set_gate.sh" 2 NPM2 >/dev/null
 P=0; F=0
 t() { local name="$1"; shift; if "$@" >/dev/null 2>&1; then P=$((P+1)); echo "통과  $name"; else F=$((F+1)); echo "실패  $name"; fi; }

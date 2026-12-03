@@ -79,4 +79,6 @@ jobs:
         run: |
           VER="${TAG#v}"
           if npm view "claude-tutor@$VER" version >/dev/null 2>&1; then echo "claude-tutor@$VER 는 이미 npm 에 있어요."; exit 0; fi
+          # 처음 한 번은 강사가 손으로 올려요(tools/npm_first_publish.sh). 그 전에는 건너뛰어요.
+          if ! npm view claude-tutor name >/dev/null 2>&1; then echo "::notice::npm 에 claude-tutor 가 아직 없어요. bash tools/npm_first_publish.sh $VER 로 처음 한 번 올려 주세요."; exit 0; fi
           npm publish --access public
