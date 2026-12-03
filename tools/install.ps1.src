@@ -96,7 +96,19 @@ if ($local -and (Test-Path $local) -and (Test-Path (Join-Path $PSScriptRoot "kit
   & $bash $local @args2
 } else {
   $base = "https://github.com/woogi-kang/claude-tutor/releases/latest/download"
-  $tmp = Join-Path $env:TEMP "claude-tutor-install.sh"
-  Invoke-WebRequest -UseBasicParsing "$base/install.sh" -OutFile $tmp
+  # Save install.sh in TEMP; if TEMP cannot be written, use the class folder. Try the download up to 3 times.
+  $tmp = $null
+  foreach ($dir in @($env:TEMP, $env:USERPROFILE, $full)) {
+    if (-not $dir) { continue }
+    try { $t = Join-Path $dir "claude-tutor-install.sh"; [IO.File]::WriteAllText($t, "test"); $tmp = $t; break } catch {}
+  }
+  if (-not $tmp) { Write-Host "Cannot write a temporary file (tried TEMP, home, this folder). Check free disk space."; return }
+  $ok = $false
+  for ($i = 1; $i -le 3 -and -not $ok; $i++) {
+    try { Invoke-WebRequest -UseBasicParsing "$base/install.sh" -OutFile $tmp; $ok = $true }
+    catch { Write-Host ("  Download failed (" + $_.Exception.Message + "). Trying again..."); Start-Sleep -Seconds (3 * $i) }
+  }
+  if (-not $ok) { Write-Host "Download failed. Check the internet connection and run the same line again."; return }
   & $bash $tmp @args2
+  Remove-Item $tmp -ErrorAction SilentlyContinue
 }

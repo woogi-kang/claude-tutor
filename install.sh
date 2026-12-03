@@ -51,6 +51,10 @@ if [ -n "$PROJECT" ]; then
   case "$REL" in *[[:space:]\"\'\|\&\\]*) echo "Install stopped: the folder name must not contain spaces or quotes: $PROJECT"
     echo "  Make a folder without spaces (for example ~/practice), go into it, and run the same line again."; exit 1;; esac
   mkdir -p "$PROJECT" 2>/dev/null || { echo "Install stopped: cannot make the folder: $PROJECT"; exit 1; }
+  # The class folder can be anywhere (Desktop, Documents, a synced folder). It only has to be writable.
+  ( printf 'ok' > "$PROJECT/.claude-tutor-write-test" ) 2>/dev/null && rm -f "$PROJECT/.claude-tutor-write-test" || {
+    echo "Install stopped: cannot write in this folder: $PROJECT"
+    echo "  Check that the folder is yours and not read-only, or make a new folder (for example ~/practice) and run the same line there."; exit 1; }
   CLAUDE_HOME="$PROJECT/.claude"
 else
   CLAUDE_HOME="${CLAUDE_HOME:-$HOME/.claude}"
@@ -110,11 +114,32 @@ if [ -n "${CLAUDE_TUTOR_SRC:-}" ]; then SRC="$CLAUDE_TUTOR_SRC"
 elif [ -n "$SELF" ] && [ -f "$SELF" ] && [ -d "$(dirname "$SELF")/kit" ]; then SRC="$(cd "$(dirname "$SELF")" && pwd)"
 else
   command -v curl >/dev/null 2>&1 || die "curl is missing. Download the archive from the releases page, unpack it, and run: bash install.sh"
-  TMP="$(mktemp -d)"
+  # A temp folder we can really write to: TMPDIR, /tmp, home, then the class folder.
+  # curl error 23 means the file could not be saved (no permission or no disk space), not a network problem.
+  TMP=""
+  for base in "${TMPDIR:-}" /tmp "$HOME" "${PROJECT:-$PWD}"; do
+    [ -n "$base" ] && [ -d "$base" ] && [ -w "$base" ] || continue
+    d="$(mktemp -d "$base/claude-tutor.XXXXXX" 2>/dev/null)" || continue
+    if ( printf 'ok' > "$d/.write-test" ) 2>/dev/null && [ -s "$d/.write-test" ]; then rm -f "$d/.write-test"; TMP="$d"; break; fi
+    rm -rf "$d" 2>/dev/null
+  done
+  [ -n "$TMP" ] || die "Cannot write a temporary file (tried TMPDIR, /tmp, home). Check free disk space with: df -h ~"
+  trap 'rm -rf "$TMP"' EXIT
   BASE="https://github.com/$REPO/releases/latest/download"
+  # Download with retries. Many students at once can hit slow or dropped connections.
+  fetch() {  # $1 = file name
+    local i rc=0
+    for i in 1 2 3 4; do
+      curl -fsSL --connect-timeout 20 --retry 2 --retry-delay 2 "$BASE/$1" -o "$TMP/$1" && return 0
+      rc=$?
+      if [ "$rc" = 23 ]; then die "Could not save the download to $TMP (no permission or no disk space). Check free space with: df -h ~"; fi
+      [ "$i" -lt 4 ] && { say "  Download of $1 failed (curl error $rc). Trying again ($((i+1))/4)..."; sleep $((i * 3)); }
+    done
+    die "Download failed (curl error $rc). Check the internet connection and run the same line again."
+  }
   say "Downloading the latest version..."
-  curl -fsSL "$BASE/claude-tutor.tar.gz" -o "$TMP/claude-tutor.tar.gz" || die "Download failed. Check the internet connection."
-  curl -fsSL "$BASE/SHA256SUMS" -o "$TMP/SHA256SUMS" || die "Could not download the checksum file."
+  fetch claude-tutor.tar.gz
+  fetch SHA256SUMS
   WANT="$(grep ' claude-tutor.tar.gz$' "$TMP/SHA256SUMS" | cut -d' ' -f1)"
   [ -n "$WANT" ] && [ "$(sha "$TMP/claude-tutor.tar.gz")" = "$WANT" ] || die "Checksum mismatch. Please try again."
   tar xzf "$TMP/claude-tutor.tar.gz" -C "$TMP" || die "Could not unpack the archive."
