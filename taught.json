@@ -16,11 +16,11 @@
     "date": "2026-12-03"
   },
   {
-    "name": "JavaScript 객체와 클래스(class, constructor, new)",
+    "name": "JSON, 직렬화(JSON.stringify)와 역직렬화(JSON.parse)",
     "date": "2026-12-03"
   },
   {
-    "name": "JSON, 직렬화(JSON.stringify)와 역직렬화(JSON.parse)",
+    "name": "JavaScript 객체({ 키: 값 })",
     "date": "2026-12-03"
   }
 ]
