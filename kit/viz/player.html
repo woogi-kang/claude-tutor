@@ -30,9 +30,9 @@ header { width: 100%; max-width: 960px; display: flex; align-items: baseline; ga
 header h1 { font-size: 22px; margin: 0; font-weight: 700; letter-spacing: -0.01em; }
 header .count { margin-left: auto; color: var(--sub); font-size: 15px; font-variant-numeric: tabular-nums; }
 main {
-  width: 100%; max-width: 960px; flex: 1; background: var(--card);
+  width: 100%; max-width: 960px; background: var(--card);
   border: 1px solid var(--line); border-radius: 18px; padding: 32px 36px 28px;
-  display: flex; flex-direction: column; gap: 22px; min-height: 420px;
+  display: flex; flex-direction: column; gap: 22px; min-height: 480px;
 }
 h2 { font-size: 28px; margin: 0; letter-spacing: -0.01em; }
 .row { display: flex; gap: 22px; flex-wrap: wrap; align-items: flex-start; }
@@ -43,7 +43,7 @@ pre {
   font: 17px/1.6 "JetBrains Mono", "D2Coding", "Consolas", "Menlo", monospace;
 }
 pre .ln { display: block; padding: 0 12px; margin: 0 -12px; border-radius: 6px; white-space: pre; }
-pre .ln.changed { animation: changed 1.6s ease-out forwards; }
+pre .ln.changed { border-radius: 0 6px 6px 0; animation: changed 1.6s ease-out forwards; }
 @keyframes changed { 0% { background: var(--new-soft); box-shadow: inset 3px 0 0 var(--new); } 100% { background: transparent; box-shadow: inset 3px 0 0 var(--new); } }
 pre.code { border-left: 4px solid var(--accent); }
 .tag { font-size: 13px; color: var(--sub); margin: 0 0 6px 2px; font-weight: 600; }
