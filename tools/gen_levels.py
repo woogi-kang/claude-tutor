@@ -40,7 +40,8 @@ COMMON = {
 
 
 def make(level):
-    perms = {"defaultMode": "default", "disableBypassPermissionsMode": "disable"}
+    # 하위 폴더(01_frontend 등)에서 켜도 수업 폴더의 배운 범위(learned.md)와 공부 기록을 물어보지 않고 읽어요.
+    perms = {"defaultMode": "default", "disableBypassPermissionsMode": "disable", "additionalDirectories": ["~/.claude/tutor"]}
     if level == 1:
         perms.update(disableAutoMode="disable", allow=ALLOW, deny=["Edit(**)"] + GIT_DENY)
     elif level == 2:
