@@ -216,3 +216,7 @@ bash .claude/tutor/uninstall.sh
 ## 강사와 매니저용
 
 키트 점검 방법, 다른 폴더에 설치하기, 키트 구조와 동작 방식은 [instructor/README.md](instructor/README.md)에 있습니다. 키트 관리와 릴리스는 [docs/MAINTAINING.md](docs/MAINTAINING.md)를 참고하십시오.
+
+## 라이선스
+
+[MIT 라이선스](LICENSE)로 공개합니다. 저작권 표시와 라이선스 문구를 남기면 누구나 자유롭게 쓰고, 고치고, 다시 배포할 수 있습니다. © 2026 메모리즈(강태욱)

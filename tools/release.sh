@@ -10,7 +10,7 @@ if [ -n "$PY" ]; then "$PY" tools/build_learned.py; "$PY" tools/build_errors.py 
 echo "$VER" > VERSION
 [ -n "$NOTE" ] && printf '%s\n' "$NOTE" > CHANGES.txt
 rm -rf dist; mkdir -p dist/claude-tutor
-cp -R kit install.sh VERSION learned.md errors.md progress.json dist/claude-tutor/
+cp -R kit install.sh VERSION LICENSE learned.md errors.md progress.json dist/claude-tutor/
 [ -f CHANGES.txt ] && cp CHANGES.txt dist/claude-tutor/
 ( cd dist && tar czf claude-tutor.tar.gz claude-tutor )
 cp install.sh install.ps1 dist/
