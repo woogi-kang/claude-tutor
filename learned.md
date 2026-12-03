@@ -1,4 +1,4 @@
-# 배운 범위 (챕터 01~70, 2026-12-02 기준)
+# 배운 범위 (챕터 01~70, 2026-12-03 기준)
 
 챕터 번호를 말할 때는 줄 맨 앞 '챕터 N'의 숫자를 그대로 써요.
 
@@ -70,10 +70,18 @@
 - 챕터 69 JS 4: 함수 (웹): function total(price, qty) { } return qty = 1 (price, qty) => price * qty setTimeout(sayDone, 2000)
 - 챕터 70 JS 5: 배열과 객체로 값 묶어 쓰기 (웹): menus[0] menus.length menus.push("녹차") menus.includes("라떼") prices.map((p) => p + 500) prices.filter((p) => p >= 5000) latte.price Object.entries(latte) console.table(cart)
 
+## 수업에서 배운 것 (교안 챕터는 아직 없음)
+- JavaScript 함수 표현식(const f = function () { }), 화살표 함수와 콜백 함수 더 쓰기 (2026-12-03 수업)
+- JavaScript 호이스팅(function 선언을 위에서 부르기, var와 let, const의 차이) (2026-12-03 수업)
+- JavaScript 삼항 연산자 조건 ? A : B (2026-12-03 수업)
+- JavaScript 배열의 다양한 기능(메서드 모음) (2026-12-03 수업)
+- JavaScript 객체와 클래스(class, constructor, new) (2026-12-03 수업)
+- JSON, 직렬화(JSON.stringify)와 역직렬화(JSON.parse) (2026-12-03 수업)
+
 ## 아직 안 배운 것 (배우는 챕터)
 - flex와 grid (미정)
 - 반응형 화면(미디어 쿼리) (미정)
-- JavaScript 클래스, this, Promise와 async, DOM과 이벤트 자세히 (미정)
+- JavaScript this 자세히(콜백 안의 this 등), Promise와 async, DOM과 이벤트 자세히 (미정)
 - try/except 예외 처리 (미정)
 - 타입 힌트 (미정)
 - 제너레이터와 yield (미정)

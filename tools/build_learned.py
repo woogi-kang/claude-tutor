@@ -38,6 +38,11 @@ def main():
         num = c["dir"].split("-")[0]
         cmds = re.sub(r"\s+", " ", c.get("commands", "")).replace("`", "").strip()
         lines.append(f"- 챕터 {num} {c['title']} ({c['track']}): {cmds}" if cmds else f"- 챕터 {num} {c['title']} ({c['track']})")
+    taught_path = ROOT / "taught.json"
+    taught = json.loads(taught_path.read_text(encoding="utf-8")) if taught_path.exists() else []
+    if taught:
+        lines += ["", "## 수업에서 배운 것 (교안 챕터는 아직 없음)"]
+        lines += [f"- {t['name']} ({t['date']} 수업)" for t in taught]
     lines += ["", "## 아직 안 배운 것 (배우는 챕터)"]
     for n in not_yet:
         ch = n.get("chapter")
