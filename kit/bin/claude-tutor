@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# claude-tutor: status, check, level, focus, notes, memo, update, uninstall
+# claude-tutor: status, check, level, focus, notes, memo, viz, update, uninstall
 TUTOR_DIR="${TUTOR_DIR:-$HOME/.claude/tutor}"
 CLAUDE_HOME="${CLAUDE_HOME:-$HOME/.claude}"
 REPO="${CLAUDE_TUTOR_REPO:-woogi-kang/claude-tutor}"
@@ -235,6 +235,59 @@ cmd_notes() {
   echo "VS Code 로 보기: code \"$MEM\""
 }
 
+# ---- 그림 설명 (tutor/viz) ----
+# Claude가 줄마다 칸 하나로 그림 내용을 넘기면 키트의 화면 틀(viz-player.html)에 넣어 브라우저로 띄워요.
+# 줄 모양: '제목: ...' '장: ...' '말: ...' '그림: ...' '코드: ...' '칸: 이름=값 | 이름=값'
+VIZ="$TUTOR_DIR/viz"
+viz_skips_today() { local n; n="$(grep -c "^$(today)\$" "$VIZ/skips" 2>/dev/null)"; echo "${n:-0}"; }
+viz_open() {
+  local f="$1" w
+  [ "${CLAUDE_TUTOR_NO_OPEN:-0}" = 1 ] && return 1
+  case "$(uname -s)" in
+    Darwin) command -v open >/dev/null 2>&1 && open "$f" >/dev/null 2>&1 && return 0;;
+    MINGW*|MSYS*|CYGWIN*)
+      w="$f"; command -v cygpath >/dev/null 2>&1 && w="$(cygpath -w "$f")"
+      cmd.exe //c start "" "$w" >/dev/null 2>&1 && return 0;;
+    *)
+      if [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ] && command -v xdg-open >/dev/null 2>&1; then
+        ( xdg-open "$f" >/dev/null 2>&1 & ) ; return 0
+      fi;;
+  esac
+  return 1
+}
+cmd_viz() {
+  case "${1:-}" in
+    --skip)
+      mkdir -p "$VIZ" || return 1
+      today >> "$VIZ/skips"; tail -n 20 "$VIZ/skips" > "$VIZ/skips.tmp" && mv "$VIZ/skips.tmp" "$VIZ/skips"
+      echo "오늘 그림 보기를 넘긴 횟수: $(viz_skips_today)"; return 0;;
+    --status) echo "오늘 그림 보기를 넘긴 횟수: $(viz_skips_today)"; return 0;;
+    ''|--help)
+      echo "사용법: claude-tutor viz '제목: ...' '장: ...' '그림: ...' '말: ...'   (줄마다 작은따옴표 칸 하나)"
+      echo "줄 종류: 제목 장 말 그림 코드 칸(이름=값 | 이름=값), [[글자]] 는 노란 강조"; return 1;;
+  esac
+  local tpl="$TUTOR_DIR/viz-player.html" f
+  [ -f "$tpl" ] || { echo "그림 화면 틀을 못 찾았어요. 설치할 때 쓴 한 줄을 다시 실행해 주세요."; return 1; }
+  mkdir -p "$VIZ" || return 1
+  [ -f "$VIZ/.gitignore" ] || echo '*' > "$VIZ/.gitignore"
+  f="$VIZ/viz-$(date +%Y%m%d-%H%M%S).html"
+  [ -e "$f" ] && f="${f%.html}-$$.html"
+  # 칸마다 한 줄: \r 지우고, 칸 안 줄바꿈은 줄 나눔으로 두고, 글자 수와 줄 수를 자르고, HTML 특수 글자를 바꿔요.
+  perl -CSA -e 'use utf8;
+    my $tpl = shift @ARGV; my @l;
+    for my $a (@ARGV) { $a =~ s/\r//g; push @l, split(/\n/, $a, -1); }
+    @l = map { length($_) > 200 ? substr($_, 0, 200) : $_ } @l;
+    splice(@l, 400) if @l > 400;
+    my $t = join("\n", @l); $t =~ s/&/&amp;/g; $t =~ s/</&lt;/g; $t =~ s/>/&gt;/g;
+    open(my $fh, "<:encoding(UTF-8)", $tpl) or die; local $/; my $h = <$fh>; close $fh;
+    $h =~ s{/\*VIZ_SRC\*/}{$t};
+    binmode STDOUT, ":encoding(UTF-8)"; print $h;' "$tpl" "$@" > "$f" || { echo "그림 파일을 만들지 못했어요."; return 1; }
+  # 오래된 그림은 30개만 남겨요.
+  ls -1 "$VIZ"/viz-*.html 2>/dev/null | sort -r | tail -n +31 | while IFS= read -r o; do rm -f "$o"; done
+  if viz_open "$f"; then echo "브라우저에 그림을 띄웠어요: $f"
+  else echo "브라우저를 열지 못했어요. 이 파일을 브라우저로 직접 열어 주세요: $f"; fi
+}
+
 cmd_uninstall() { bash "$TUTOR_DIR/uninstall.sh" "$@"; }
 
 cmd_help() {
@@ -245,6 +298,7 @@ claude-tutor 명령
   level [N]          단계 보기, 바꾸기 (올리기는 --code 코드)
   focus 분           그 시간 동안 AI에게 질문을 못 보내요
   notes              오답노트, 복습 노트 보기 (--clear 지우기)
+  viz                Claude가 만든 그림 설명을 브라우저로 띄워요 (Claude가 써요)
   update             최신 버전으로 업데이트 (설치한 한 줄을 다시 실행해도 같아요)
   uninstall          원래 설정으로 되돌리고 지우기
 EOF
@@ -260,6 +314,7 @@ case "${1:-help}" in
   focus) shift; cmd_focus "$@";;
   notes) shift; cmd_notes "$@";;
   memo) shift; cmd_memo "$@";;
+  viz) shift; cmd_viz "$@";;
   update) cmd_update;;
   uninstall) shift; cmd_uninstall "$@";;
   *) cmd_help;;

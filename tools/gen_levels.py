@@ -16,7 +16,9 @@ CLAUDE_DENY = ["Edit(~/.claude/**)", "Edit(**/.claude/**)"]
 ALLOW = ["Read", "Glob", "Grep", "Bash(ls *)", "Bash(pwd)", "Bash(cat *)",
          "Bash(git status *)", "Bash(git diff *)", "Bash(git log *)", "Bash(uv run *)",
          # 공부 기록 명령. bash_guard 가 정해진 모양만 통과시켜요.
-         "Bash(bash ~/.claude/tutor/bin/claude-tutor memo *)"]
+         "Bash(bash ~/.claude/tutor/bin/claude-tutor memo *)",
+         # 그림 설명 명령. 키트의 화면 틀에 내용만 넣어 .claude/tutor/viz 에 저장하고 브라우저로 띄워요.
+         "Bash(bash ~/.claude/tutor/bin/claude-tutor viz *)"]
 
 COMMON = {
     "$schema": "https://json.schemastore.org/claude-code-settings.json",
