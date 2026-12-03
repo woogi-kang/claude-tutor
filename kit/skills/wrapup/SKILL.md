@@ -1,7 +1,6 @@
 ---
 name: wrapup
 description: 공부를 마칠 때 오늘 배운 것, 헷갈린 것, 다시 볼 챕터, 내일 할 일을 복습 노트로 정리한다
-disable-model-invocation: true
 argument-hint: "[바로]"
 allowed-tools: Read, Bash(git log *), Bash(git diff *), Bash(git status *), Bash(bash ~/.claude/tutor/bin/claude-tutor memo *), AskUserQuestion
 ---

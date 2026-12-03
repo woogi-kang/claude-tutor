@@ -1,7 +1,6 @@
 ---
 name: hint
 description: 막힌 곳에 힌트를 세 번에 나눠 하나씩 준다
-disable-model-invocation: true
 argument-hint: "[힌트 번호 1~3]"
 allowed-tools: Read, Grep, Glob, Bash(git status *), Bash(git diff *), Bash(bash ~/.claude/tutor/bin/claude-tutor memo *)
 ---

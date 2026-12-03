@@ -1,7 +1,6 @@
 ---
 name: review
 description: 수강생이 쓴 코드를 읽고 잘한 점, 고칠 점, 질문을 준다
-disable-model-invocation: true
 argument-hint: "[파일이나 폴더, 여러 개 가능]"
 allowed-tools: Read, Grep, Glob, Bash(git status *), Bash(git diff *), Bash(bash ~/.claude/tutor/bin/claude-tutor memo *)
 ---

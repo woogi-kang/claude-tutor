@@ -1,7 +1,6 @@
 ---
 name: explain
 description: 코드와 개념을 쉬운 말로 설명하고 채팅 안 그림으로 보여 준다. 원하면 브라우저 그림도 띄운다
-disable-model-invocation: true
 argument-hint: "[설명할 코드나 개념]"
 allowed-tools: Read, Grep, Glob, Bash(bash ~/.claude/tutor/bin/claude-tutor memo *), Bash(bash ~/.claude/tutor/bin/claude-tutor viz *)
 ---
