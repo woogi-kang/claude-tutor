@@ -14,6 +14,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write # npm 올리기(신뢰할 수 있는 게시)에 필요해요
 
 jobs:
   release:
@@ -45,3 +46,37 @@ jobs:
             dist/install.sh
             dist/install.ps1
             dist/LATEST
+
+  # 같은 버전을 npm 에도 올려요. 토큰 없이 npm 의 신뢰할 수 있는 게시(OIDC)로 올려요.
+  # npmjs.com 의 claude-tutor 설정에 이 레포의 release.yml 과 sync.yml 을 등록해 둬야 해요(docs/MAINTAINING.md).
+  npm:
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      TAG: ${{ inputs.version && format('v{0}', inputs.version) || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.version && format('refs/tags/v{0}', inputs.version) || github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+      - name: npm 최신으로 (신뢰할 수 있는 게시는 11.5.1 이상)
+        run: npm install -g npm@latest
+      - name: 버전 맞추기
+        run: bash tools/release.sh "${TAG#v}"
+      - name: npm 시험
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin"
+          printf '#!/bin/sh\necho "0.0.0 (CI 대역)"\n' > "$RUNNER_TEMP/bin/claude"
+          chmod +x "$RUNNER_TEMP/bin/claude"
+          PATH="$RUNNER_TEMP/bin:$PATH" bash tools/test_npm.sh
+      - name: npm 에 올리기 (이미 있는 버전이면 건너뛰어요)
+        run: |
+          VER="${TAG#v}"
+          if npm view "claude-tutor@$VER" version >/dev/null 2>&1; then echo "claude-tutor@$VER 는 이미 npm 에 있어요."; exit 0; fi
+          npm publish --access public

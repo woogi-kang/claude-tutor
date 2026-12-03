@@ -25,6 +25,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write # release.yml 의 npm 올리기(신뢰할 수 있는 게시)에 필요해요
 
 concurrency:
   group: sync

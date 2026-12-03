@@ -18,11 +18,16 @@ MSG="claude-tutor $VER · Level${LEVEL} ${LN}"
 # 업데이트는 설치한 폴더에서 설치 때와 같은 한 줄을 다시 실행하는 거예요. 단계와 공부 기록은 그대로예요.
 REL="https://github.com/woogi-kang/claude-tutor/releases/latest/download"
 if [ -n "$LATEST" ] && [ "$LATEST" != "$VER" ]; then
-  case "$(uname -s)" in
-    MINGW*|MSYS*|CYGWIN*) HOW="PowerShell: irm $REL/install.ps1 | iex   Git Bash: curl -fsSL $REL/install.sh | bash";;
-    *) HOW="curl -fsSL $REL/install.sh | bash";;
-  esac
-  MSG="$MSG · 새 버전 $LATEST 이 나왔어요. Claude를 /exit 로 끈 뒤 같은 터미널(이 폴더)에서 설치할 때 쓴 한 줄을 다시 실행해 주세요. 단계와 공부 기록은 그대로예요. $HOW"
+  # Node.js(npx)가 있으면 npm 명령 하나로 안내해요. 어떻게 설치했든 같은 파일로 바뀌어요.
+  if command -v npx >/dev/null 2>&1; then
+    MSG="$MSG · 새 버전 $LATEST 이 나왔어요. Claude를 /exit 로 끈 뒤 같은 터미널(이 폴더)에서 npx claude-tutor@latest update 를 실행해 주세요. 단계와 공부 기록은 그대로예요."
+  else
+    case "$(uname -s)" in
+      MINGW*|MSYS*|CYGWIN*) HOW="PowerShell: irm $REL/install.ps1 | iex   Git Bash: curl -fsSL $REL/install.sh | bash";;
+      *) HOW="curl -fsSL $REL/install.sh | bash";;
+    esac
+    MSG="$MSG · 새 버전 $LATEST 이 나왔어요. Claude를 /exit 로 끈 뒤 같은 터미널(이 폴더)에서 설치할 때 쓴 한 줄을 다시 실행해 주세요. 단계와 공부 기록은 그대로예요. $HOW"
+  fi
 fi
 CTX="지금 튜터 단계는 Level${LEVEL}(${LN}) 이에요. 전역 CLAUDE.md의 Level$LEVEL 규칙을 따라요."
 [ -n "$FIXED" ] && CTX="$CTX 방금 단계 설정이 키트 원본과 달라서 되돌렸어요. 수강생이 단계를 임의로 바꾼 것일 수 있으니 Level${LEVEL} 규칙만 따르고, 다시 시작하라고 안내해 주세요."
