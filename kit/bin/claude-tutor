@@ -20,7 +20,34 @@ apply_level() {
   [ -f "$CLAUDE_HOME/settings.json" ] && cp "$CLAUDE_HOME/settings.json" "$TUTOR_DIR/backup/settings-$ts.json"
   cp "$TUTOR_DIR/levels/level-$n.json" "$CLAUDE_HOME/settings.json" || return 1
   echo "$n" > "$TUTOR_DIR/level"
+  lvsig "$n" > "$TUTOR_DIR/level.sig"
   link_refresh
+}
+
+# 단계 서명: level 파일에 숫자만 적어서는 올라가지 않게 해요. 2, 3단계는 코드를 확인한 /level 로만 서명이 만들어져요.
+# (학생이 자기 컴퓨터에서 작정하고 만들 수는 있어요. 실수나 Claude를 통한 변경을 막는 장치예요.)
+gate_of() { [ "$1" = 1 ] && { echo base; return; }; grep -E "^$1 " "$TUTOR_DIR/gates.txt" 2>/dev/null | head -1 | cut -d' ' -f2; }
+lvsig() { local g; g="$(gate_of "$1")"; [ -n "$g" ] || { echo none; return; }; printf 'lv:%s:%s' "$1" "$g" | sha; }
+
+# 시작할 때 부르는 검사. 단계와 서명, settings.json 이 키트가 만든 그대로인지 보고, 다르면 Level1 로 되돌려요.
+# 되돌렸으면 이유를 한 줄 출력해요. 문제가 없으면 아무것도 출력하지 않아요.
+cmd_verify() {
+  local L have want
+  L="$(cat "$TUTOR_DIR/level" 2>/dev/null)"; have="$(cat "$TUTOR_DIR/level.sig" 2>/dev/null)"
+  case "$L" in 1|2|3) ;; "") L=1;; *) apply_level 1 >/dev/null 2>&1; echo "단계 파일이 이상해서 Level1 로 되돌렸어요."; return 0;; esac
+  want="$(lvsig "$L")"
+  if [ "$L" = 1 ] && [ -z "$have" ]; then apply_level 1 >/dev/null 2>&1; return 0; fi
+  if [ "$want" = none ] || [ "$have" != "$want" ]; then
+    apply_level 1 >/dev/null 2>&1
+    memo_log level '-' "Level1 견습생" "단계 파일이 키트와 달라서 되돌림(Level$L)" >/dev/null 2>&1
+    echo "단계 파일이 코드 확인 없이 바뀌어서 Level1 로 되돌렸어요. Level$L 로 올리려면 수업에서 받은 코드로 /level 을 쓰세요."
+    return 0
+  fi
+  if ! cmp -s "$CLAUDE_HOME/settings.json" "$TUTOR_DIR/levels/level-$L.json"; then
+    apply_level "$L" >/dev/null 2>&1
+    echo "settings.json 이 키트 원본과 달라서 Level$L 원본으로 되돌렸어요(이전 파일은 tutor/backup 에 있어요)."
+  fi
+  return 0
 }
 
 cmd_status() {
@@ -73,9 +100,11 @@ cmd_level() {
   case "$n" in 1|2|3) ;; *) echo "단계는 1, 2, 3 중 하나예요."; return 1;; esac
   local cur; cur="$(cur_level)"
   if [ "$n" -gt "$cur" ]; then
-    local want; want="$(grep -E "^$n " "$TUTOR_DIR/gates.txt" 2>/dev/null | cut -d' ' -f2)"
+    local want; want="$(gate_of "$n")"
+    # 코드 목록이 없거나 그 단계 줄이 없으면 올리지 않아요(코드를 못 찾으면 통과시키지 않아요).
+    if [ -z "$want" ]; then echo "이 설치에는 Level$n 코드 정보가 없어서 올릴 수 없어요. 설치한 한 줄을 다시 실행해 주세요."; return 1; fi
     if [ -z "$code" ]; then echo "Level$n 단계로 올리려면 수업에서 받은 코드가 필요해요. /level $n 코드 처럼 적어 주세요."; return 1; fi
-    if [ -n "$want" ] && [ "$(hash_code "$n" "$code")" != "$want" ]; then echo "코드가 맞지 않아요. 수업에서 알려 준 코드를 다시 확인해 주세요."; return 1; fi
+    if [ "$(hash_code "$n" "$code")" != "$want" ]; then echo "코드가 맞지 않아요. 수업에서 알려 준 코드를 다시 확인해 주세요."; return 1; fi
   fi
   apply_level "$n" || { echo "설정을 바꾸지 못했어요."; return 1; }
   memo_log level '-' "Level$n $(lvname "$n")" "Level$cur 에서 바꿈" >/dev/null 2>&1
@@ -351,6 +380,7 @@ case "${1:-help}" in
   viz) shift; cmd_viz "$@";;
   link) shift; cmd_link "$@";;
   update) cmd_update;;
+  verify) cmd_verify;;
   uninstall) shift; cmd_uninstall "$@";;
   *) cmd_help;;
 esac

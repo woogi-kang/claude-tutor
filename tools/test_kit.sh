@@ -48,6 +48,25 @@ t "Level1 은 Edit deny" grep -q '"Edit(\*\*)"' "$HOME/.claude/settings.json"
 t "한 번에 Level3" bash "$CT" level 3 --code TEST3
 t "Level3 는 acceptEdits" grep -q acceptEdits "$HOME/.claude/settings.json"
 t "다시 Level1" bash "$CT" level 1
+# 단계 잠금: 파일에 숫자만 적어서는 못 올려요
+t "잠금: 정상 Level1 은 검사가 조용함" eq "$(bash "$CT" verify)" ""
+echo 3 > "$HOME/.claude/tutor/level"
+t "잠금: level 파일에 3만 적으면 되돌림 안내" bash -c "bash $CT verify | grep -q 'Level1'"
+t "잠금: 되돌린 뒤 level 1" eq "$(cat $HOME/.claude/tutor/level)" 1
+t "잠금: 되돌린 뒤 settings 도 Level1" cmp -s "$HOME/.claude/settings.json" "$HOME/.claude/tutor/levels/level-1.json"
+bash "$CT" level 2 --code TEST2 >/dev/null
+t "잠금: 코드로 올린 Level2 는 검사 통과" eq "$(bash "$CT" verify)" ""
+t "잠금: Level2 가 그대로 유지" eq "$(cat $HOME/.claude/tutor/level)" 2
+cp "$HOME/.claude/tutor/levels/level-3.json" "$HOME/.claude/settings.json"
+t "잠금: settings 만 Level3 로 바꾸면 원본으로 복구" bash -c "bash $CT verify | grep -q 'Level2'"
+t "잠금: 복구 뒤 settings 는 Level2" cmp -s "$HOME/.claude/settings.json" "$HOME/.claude/tutor/levels/level-2.json"
+echo 3 > "$HOME/.claude/tutor/level"; rm -f "$HOME/.claude/tutor/level.sig"
+bash "$W/src/install.sh" --global --yes >/dev/null 2>&1
+t "잠금: 서명 없이 3 으로 고친 뒤 재설치해도 Level1" eq "$(cat $HOME/.claude/tutor/level)" 1
+mv "$HOME/.claude/tutor/gates.txt" "$HOME/.claude/tutor/gates.bak"
+t "잠금: 코드 목록이 없으면 올리기 거부" no bash "$CT" level 2 --code TEST2
+mv "$HOME/.claude/tutor/gates.bak" "$HOME/.claude/tutor/gates.txt"
+echo 1 > "$HOME/.claude/tutor/level"
 
 # hook 표
 t "L1 만들어줘 차단" eq "$(gate '프로필 페이지 만들어줘')" 2

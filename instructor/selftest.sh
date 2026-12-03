@@ -179,7 +179,7 @@ t "folder install" test -f "$TD/level"
 t "~/.claude and shell settings untouched by install" eq "$(snap)" "$G0"
 CT="$TD/bin/claude-tutor"
 # 시험 동안만 쓰는 단계 코드(지울 때 같이 사라져요). 수업 코드는 몰라도 돼요.
-{ grep -v '^2 ' "$TD/gates.txt"; printf '2 %s\n' "$(printf 'level-2:SELFTEST2' | sha | cut -d' ' -f1)"; } > "$WORK/gates" && cp "$WORK/gates" "$TD/gates.txt"
+{ grep -v '^2 ' "$TD/gates.txt"; printf '2 %s\n' "$(printf 'level-2:SELFTEST2' | sha | cut -d' ' -f1)"; } > "$WORK/gates" && cp "$WORK/gates" "$TD/gates.txt" && cp "$WORK/gates" "$S/kit/gates.txt"
 t "claude-tutor check" bash "$CT" check
 t "starts at Level1" eq "$(cat "$TD/level")" 1
 jget() { perl -MJSON::PP -0777 -e 'my @k=@ARGV; @ARGV=(); local $/; my $d=JSON::PP->new->utf8->decode(<STDIN>); for my $k (@k) { $d = ref $d eq "ARRAY" ? $d->[$k] : $d->{$k} } my $o="$d"; utf8::encode($o); print $o' "$@" < "$PROJ/.claude/settings.json" | tr -d '\r'; }
