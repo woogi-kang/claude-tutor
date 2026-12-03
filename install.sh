@@ -241,6 +241,8 @@ LEVEL="$(cat "$TUTOR_DIR/level" 2>/dev/null || echo 1)"
 case "$LEVEL" in 1|2|3) ;; *) LEVEL=1;; esac
 cp "$TUTOR_DIR/levels/level-$LEVEL.json" "$CLAUDE_HOME/settings.json"
 echo "$LEVEL" > "$TUTOR_DIR/level"
+# Check the level signature: a level above 1 that was not set by /level with the class code goes back to Level1.
+bash "$TUTOR_DIR/bin/claude-tutor" verify >/dev/null 2>&1 || true
 # Folder install: claude only reads settings.json from the folder it starts in, so copy it into subfolders too.
 if [ -n "$PROJECT" ]; then
   NSUB="$(bash "$TUTOR_DIR/bin/claude-tutor" link --quiet 2>/dev/null)"
