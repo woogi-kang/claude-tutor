@@ -52,6 +52,9 @@
   "permissions": {
     "defaultMode": "default",
     "disableBypassPermissionsMode": "disable",
+    "additionalDirectories": [
+      "~/.claude/tutor"
+    ],
     "disableAutoMode": "disable",
     "allow": [
       "Read",
