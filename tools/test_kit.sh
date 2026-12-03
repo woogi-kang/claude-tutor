@@ -231,6 +231,28 @@ t "guard: Claude 가 notes --clear 못 함" eq "$(guard 'claude-tutor notes --cl
 t "guard: Claude 가 level 3 못 함" eq "$(guard 'claude-tutor level 3 --code X')" 2
 t "guard: /level 스킬 모양은 통과" eq "$(guard 'bash ~/.claude/tutor/bin/claude-tutor level --skill 1')" 0
 t "guard: 백틱 안의 rm 막음(L1)" eq "$(guard 'echo `rm a`')" 2
+# 그림 설명: viz 는 화면 틀에 글만 넣고, HTML 은 글자로 바꾸고, 넘긴 날짜를 세요.
+VZ="$HOME/.claude/tutor/viz"
+t "그림: 화면 틀 설치" test -f "$HOME/.claude/tutor/viz-player.html"
+VOUT="$(CLAUDE_TUTOR_NO_OPEN=1 bash "$CT" viz '제목: 반복 순서' '장: 처음' '코드: [[total = 0]]' '칸: total=0 | n=1' '말: <script>x</script> & 끝')"
+VF="$(ls -1 "$VZ"/viz-*.html 2>/dev/null | tail -1)"
+t "그림: 파일을 만들고 경로를 알려 줌" bash -c 'printf "%s" "$1" | grep -q "직접 열어 주세요: $2"' _ "$VOUT" "$VF"
+t "그림: 자리표시 글이 남지 않음" no grep -q 'VIZ_SRC\*' "$VF"
+t "그림: 내용의 HTML 은 글자로" grep -q '&lt;script&gt;x&lt;/script&gt; &amp; 끝' "$VF"
+t "그림: 칸 줄이 그대로" grep -q '칸: total=0 | n=1' "$VF"
+t "그림: viz/.gitignore 는 *" eq "$(cat "$VZ/.gitignore")" '*'
+t "그림: 내용 없이 부르면 사용법" no bash "$CT" viz
+for i in $(seq 1 32); do printf 'x' > "$VZ/viz-20200101-0000$(printf %02d "$i").html"; done
+CLAUDE_TUTOR_NO_OPEN=1 bash "$CT" viz '제목: 정리' >/dev/null
+t "그림: 최근 30개만 남김" eq "$(ls -1 "$VZ"/viz-*.html | wc -l | tr -d ' ')" 30
+t "그림: 넘기기 1번" bash -c 'bash "$1" viz --skip | grep -q "횟수: 1"' _ "$CT"
+t "그림: 한 번 넘기면 시작 안내 없음" no bash -c 'bash "$1/.claude/tutor/hooks/version_check.sh" | grep -q "묻지 않아요"' _ "$HOME"
+bash "$CT" viz --skip >/dev/null
+t "그림: 두 번 넘기면 시작할 때 오늘은 묻지 않게 알림" bash -c 'TUTOR_LATEST_URL=http://127.0.0.1:9/x bash "$1/.claude/tutor/hooks/version_check.sh" | grep -q "오늘은 그림 보기를 묻지 않아요"' _ "$HOME"
+t "guard: viz 내용 안의 > | 는 통과(L1)" eq "$(guard "bash ~/.claude/tutor/bin/claude-tutor viz '그림: [a] --> [b]' '칸: x=1 | y=2'")" 0
+t "guard: viz 뒤 > 파일은 막음" eq "$(guard "bash ~/.claude/tutor/bin/claude-tutor viz '제목: x' > ~/a.html")" 2
+t "guard: viz 뒤 ; rm 은 막음" eq "$(guard "bash ~/.claude/tutor/bin/claude-tutor viz 'x'; rm -rf ~/a")" 2
+t "guard: viz --skip 통과" eq "$(guard 'bash ~/.claude/tutor/bin/claude-tutor viz --skip')" 0
 # 지우기: 기록은 ~/claude-tutor-notes-날짜 로 남기고 나머지는 설치 전으로
 bash "$CT" uninstall --yes >/dev/null 2>&1
 NOTES="$(ls -1d "$HOME"/claude-tutor-notes-*/ 2>/dev/null | head -1)"

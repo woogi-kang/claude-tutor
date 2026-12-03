@@ -53,6 +53,7 @@
 | L2 | bash_guard: memo 정해진 모양만 통과, 키트 지우기·집중 끄기·기록 지우기·단계 올리기는 Claude가 못 함 | test_kit | 세 OS |
 | L3 | 폴더 설치: 모든 학습 명령이 폴더 경로를 부름, `.claude/.gitignore`, 기록은 폴더 안에 남김 | test_kit | 세 OS |
 | L4 | 실제 Claude Code: `/explain` `/error` 기록, `/quiz` 오답 적기, `/wrapup` Level1(작업 폴더 파일 없음)·Level3(사본 만듦) | `claude -p --continue`로 직접, selftest | 리눅스, 강사용 점검 |
+| L5 | 그림 설명: `viz`가 화면 틀에 글만 넣음(HTML은 글자로), 최근 30개, 넘긴 날짜 세기와 시작 안내, bash_guard는 viz 정해진 모양만 통과 | test_kit | 세 OS |
 | K1 | 강사용 점검이 실제 HOME에 설치했다가 바이트까지 되돌림 | `selftest.sh --no-live`, `selftest.ps1 -NoLive` | 세 OS, PowerShell 5.1 |
 
 ## 돌리는 법

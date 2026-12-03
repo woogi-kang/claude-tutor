@@ -20,5 +20,8 @@ if [ -n "$LATEST" ] && [ "$LATEST" != "$VER" ]; then
   MSG="$MSG · 새 버전 $LATEST 이 나왔어요. Claude를 /exit 로 끈 뒤 같은 터미널(이 폴더)에서 설치할 때 쓴 한 줄을 다시 실행해 주세요. 단계와 공부 기록은 그대로예요. $HOW"
 fi
 CTX="지금 튜터 단계는 Level${LEVEL}(${LN}) 이에요. 전역 CLAUDE.md의 Level$LEVEL 규칙을 따라요."
+# 그림 보기 제안을 오늘 두 번 넘겼으면 오늘은 묻지 않게 Claude에게 알려 줘요.
+SK="$(grep -c "^$(date +%Y-%m-%d)\$" "$TUTOR_DIR/viz/skips" 2>/dev/null)"
+[ "${SK:-0}" -ge 2 ] 2>/dev/null && CTX="$CTX 수강생이 오늘 그림 보기 제안을 두 번 넘겼어요. 오늘은 그림 보기를 묻지 않아요. /explain 은 그대로 그림을 만들어요."
 printf '{"systemMessage":"%s","hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"%s"}}\n' "$MSG" "$CTX"
 exit 0

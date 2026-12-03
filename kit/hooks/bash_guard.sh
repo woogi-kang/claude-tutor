@@ -8,9 +8,9 @@ block(){ echo "$1" >&2; exit 2; }
 CMD="$(printf '%s' "$INPUT" | sed -n -E 's/.*"command"[[:space:]]*:[[:space:]]*"(([^"\\]|\\.)*)".*/\1/p' | head -1)"
 [ -z "$CMD" ] && CMD="$INPUT"
 
-# 공부 기록 명령(claude-tutor memo)은 정해진 모양일 때만 통과해요.
+# 공부 기록 명령(claude-tutor memo)과 그림 설명 명령(claude-tutor viz)은 정해진 모양일 때만 통과해요.
 # 키트 명령으로 시작하고, 내용은 작은따옴표 안에 있고, 따옴표 밖에 ; & | < > $ 백틱 \ 이 없어야 해요.
-if printf '%s' "$CMD" | perl -ne 'BEGIN{$/=undef} exit 1 unless m{^bash +[^\s;&|<>\$`"'"'"']*\.claude/tutor/bin/claude-tutor +memo(\s|$)}; s/'"'"'[^'"'"']*'"'"'//g; exit(/[;&|<>\$`"'"'"'\\\n]/ ? 1 : 0)'; then exit 0; fi
+if printf '%s' "$CMD" | perl -ne 'BEGIN{$/=undef} exit 1 unless m{^bash +[^\s;&|<>\$`"'"'"']*\.claude/tutor/bin/claude-tutor +(memo|viz)(\s|$)}; s/'"'"'[^'"'"']*'"'"'//g; exit(/[;&|<>\$`"'"'"'\\\n]/ ? 1 : 0)'; then exit 0; fi
 
 # 키트를 지우거나 집중 모드를 끄거나 기록을 지우는 명령, 단계 바꾸기는 수강생이 터미널에서 직접 해요.
 # 단계 바꾸기는 /level 스킬이 쓰는 모양(level --skill)만 열어 둬요.

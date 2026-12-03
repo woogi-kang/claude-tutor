@@ -172,6 +172,7 @@ cp "$SRC"/kit/bin/* "$TUTOR_DIR/bin/"
 cp "$SRC"/kit/levels/*.json "$TUTOR_DIR/levels/"
 cp "$SRC/kit/gates.txt" "$TUTOR_DIR/gates.txt" 2>/dev/null
 cp "$SRC/kit/uninstall.sh" "$TUTOR_DIR/uninstall.sh"
+cp "$SRC/kit/viz/player.html" "$TUTOR_DIR/viz-player.html"
 cp "$SRC/install.sh" "$TUTOR_DIR/install.sh" 2>/dev/null
 cp "$SRC/kit/CLAUDE.md" "$CLAUDE_HOME/CLAUDE.md"
 cp "$SRC/kit/output-styles/tutor.md" "$CLAUDE_HOME/output-styles/tutor.md"
