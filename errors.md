@@ -1,4 +1,4 @@
-# 오류와 챕터 (챕터 01~70, 2026-12-03 기준)
+# 오류와 챕터 (챕터 01~72, 2026-12-03 기준)
 
 한 줄에 하나: 챕터 번호, 챕터 이름, 오류 문구나 증상. 고치는 방법은 그 챕터 README 의 문제 해결 절에 있어요.
 
@@ -502,6 +502,7 @@
 - 챕터 69 JS 4: 함수: `ReferenceError: message is not defined`
 - 챕터 69 JS 4: 함수: `ReferenceError: Total is not defined`
 - 챕터 69 JS 4: 함수: `ReferenceError: Cannot access 'add2' before initialization`
+- 챕터 69 JS 4: 함수: 값 대신 `undefined`가 찍혀요 (옛 코드의 `var`)
 - 챕터 69 JS 4: 함수: `SyntaxError: Identifier 'price' has already been declared`
 - 챕터 69 JS 4: 함수: `TypeError [ERR_INVALID_ARG_TYPE]: The "callback" argument must be of type function. Received undefined`
 - 챕터 70 JS 5: 배열과 객체로 값 묶어 쓰기: `Error: Cannot find module '/Users/haneul/main.js'`
@@ -513,3 +514,20 @@
 - 챕터 70 JS 5: 배열과 객체로 값 묶어 쓰기: 객체 대신 `undefined`가 담겨요
 - 챕터 70 JS 5: 배열과 객체로 값 묶어 쓰기: `TypeError: Assignment to constant variable.`
 - 챕터 70 JS 5: 배열과 객체로 값 묶어 쓰기: `indexOf`가 `-1`이에요
+- 챕터 71 JS 6: 배열 다루기 2 (자르기, 정렬, 합치기, 풀어 쓰기): 메시지나 증상
+- 챕터 71 JS 6: 배열 다루기 2 (자르기, 정렬, 합치기, 풀어 쓰기): `[ 10000, 4500, 5000, 900 ]`
+- 챕터 71 JS 6: 배열 다루기 2 (자르기, 정렬, 합치기, 풀어 쓰기): `sort` 결과가 그대로예요
+- 챕터 71 JS 6: 배열 다루기 2 (자르기, 정렬, 합치기, 풀어 쓰기): 원본 배열이 바뀌었어요
+- 챕터 71 JS 6: 배열 다루기 2 (자르기, 정렬, 합치기, 풀어 쓰기): `TypeError: Reduce of empty array with no initial value`
+- 챕터 71 JS 6: 배열 다루기 2 (자르기, 정렬, 합치기, 풀어 쓰기): `TypeError: Cannot read properties of undefined (reading 'price')`
+- 챕터 71 JS 6: 배열 다루기 2 (자르기, 정렬, 합치기, 풀어 쓰기): `Math.max(prices)`가 `NaN`
+- 챕터 71 JS 6: 배열 다루기 2 (자르기, 정렬, 합치기, 풀어 쓰기): `a`도 같이 바뀌었어요
+- 챕터 72 JS 7: JSON으로 데이터 저장하고 주고받기: `[object Object]`
+- 챕터 72 JS 7: JSON으로 데이터 저장하고 주고받기: `undefined`, `NaN` (받은 값)
+- 챕터 72 JS 7: JSON으로 데이터 저장하고 주고받기: `SyntaxError: Expected property name or '}' in JSON at position 1`
+- 챕터 72 JS 7: JSON으로 데이터 저장하고 주고받기: `SyntaxError: Expected double-quoted property name in JSON at position 26`
+- 챕터 72 JS 7: JSON으로 데이터 저장하고 주고받기: `SyntaxError: "[object Object]" is not valid JSON`
+- 챕터 72 JS 7: JSON으로 데이터 저장하고 주고받기: `SyntaxError: Unexpected end of JSON input`
+- 챕터 72 JS 7: JSON으로 데이터 저장하고 주고받기: `Error: ENOENT: no such file or directory, open 'menus.json'`
+- 챕터 72 JS 7: JSON으로 데이터 저장하고 주고받기: 저장한 파일에 칸이 없어요
+- 챕터 72 JS 7: JSON으로 데이터 저장하고 주고받기: `Error: Cannot find module '/Users/haneul/main.js'`
