@@ -12,6 +12,17 @@ if [ "$YES" -ne 1 ]; then
   case "$ans" in y|Y) ;; *) echo "Cancelled."; exit 0;; esac
 fi
 
+# Remove the settings.json copies placed in subfolders (they are listed in tutor/linked).
+if [ -f "$TUTOR_DIR/linked" ]; then
+  while IFS= read -r f; do
+    [ -f "$f" ] || continue
+    d="$(dirname "$f")"; rm -f "$f"
+    [ -f "$d/.gitignore" ] && [ "$(cat "$d/.gitignore")" = '*' ] && rm -f "$d/.gitignore"
+    rmdir "$d" 2>/dev/null
+  done < "$TUTOR_DIR/linked"
+  rm -f "$TUTOR_DIR/linked"
+fi
+
 BK="$TUTOR_DIR/backup"
 # Copy newest to oldest so the oldest backup (the original before install) wins.
 if [ -d "$BK" ]; then

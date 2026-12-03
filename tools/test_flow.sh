@@ -75,7 +75,7 @@ t "memo 명령(스킬 모양) 동작" bash -c "cd '$PR/ch12' && bash ~/practice/
 
 # 하위 폴더에서 다시 실행하면 두 번째 키트를 만들지 않고 위 폴더를 알려 줘요.
 OUT="$(inst "$PR/ch12" "$R1" --yes 2>&1)"
-t "하위 폴더에서 실행: 막음" no test -e "$PR/ch12/.claude"
+t "하위 폴더에서 실행: 막음(키트를 따로 깔지 않음)" no test -e "$PR/ch12/.claude/tutor"
 t "하위 폴더에서 실행: 설치된 폴더 안내" bash -c "printf '%s' \"\$1\" | grep -q 'already installed in'" _ "$OUT"
 
 # 5. 단계 전환

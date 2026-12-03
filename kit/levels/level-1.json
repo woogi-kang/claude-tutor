@@ -60,7 +60,8 @@
       "Bash(git log *)",
       "Bash(uv run *)",
       "Bash(bash ~/.claude/tutor/bin/claude-tutor memo *)",
-      "Bash(bash ~/.claude/tutor/bin/claude-tutor viz *)"
+      "Bash(bash ~/.claude/tutor/bin/claude-tutor viz *)",
+      "Bash(bash ~/.claude/tutor/bin/claude-tutor link)"
     ],
     "deny": [
       "Edit(**)",

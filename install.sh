@@ -241,6 +241,11 @@ LEVEL="$(cat "$TUTOR_DIR/level" 2>/dev/null || echo 1)"
 case "$LEVEL" in 1|2|3) ;; *) LEVEL=1;; esac
 cp "$TUTOR_DIR/levels/level-$LEVEL.json" "$CLAUDE_HOME/settings.json"
 echo "$LEVEL" > "$TUTOR_DIR/level"
+# Folder install: claude only reads settings.json from the folder it starts in, so copy it into subfolders too.
+if [ -n "$PROJECT" ]; then
+  NSUB="$(bash "$TUTOR_DIR/bin/claude-tutor" link --quiet 2>/dev/null)"
+  [ "${NSUB:-0}" -gt 0 ] 2>/dev/null && say "  Also set up $NSUB subfolder(s) so claude works there too. New subfolders: run  bash .claude/tutor/bin/claude-tutor link"
+fi
 
 # 7. PATH line, wrapped in marker comments so uninstall removes it exactly. Not for folder installs.
 add_path() {
