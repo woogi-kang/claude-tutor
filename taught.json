@@ -1,0 +1,26 @@
+[
+  {
+    "name": "JavaScript 함수 표현식(const f = function () { }), 화살표 함수와 콜백 함수 더 쓰기",
+    "date": "2026-12-03"
+  },
+  {
+    "name": "JavaScript 호이스팅(function 선언을 위에서 부르기, var와 let, const의 차이)",
+    "date": "2026-12-03"
+  },
+  {
+    "name": "JavaScript 삼항 연산자 조건 ? A : B",
+    "date": "2026-12-03"
+  },
+  {
+    "name": "JavaScript 배열의 다양한 기능(메서드 모음)",
+    "date": "2026-12-03"
+  },
+  {
+    "name": "JavaScript 객체와 클래스(class, constructor, new)",
+    "date": "2026-12-03"
+  },
+  {
+    "name": "JSON, 직렬화(JSON.stringify)와 역직렬화(JSON.parse)",
+    "date": "2026-12-03"
+  }
+]
