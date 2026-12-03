@@ -59,7 +59,8 @@ claude-tutor는 Claude Code를 정답을 대신 써 주는 도구가 아니라 *
 
 | 상황 | 내용 |
 | --- | --- |
-| 다른 폴더에서 `claude`를 켰을 때 | 튜터가 켜지지 않은 일반 Claude입니다. 실습은 항상 설치한 폴더에서 `claude`를 켭니다. 하위 폴더가 아니라 그 폴더에서 켭니다 |
+| 설치한 폴더 밖에서 `claude`를 켰을 때 | 튜터가 켜지지 않은 일반 Claude입니다. 설치한 폴더나 그 아래 폴더에서 켭니다 |
+| `01_frontend` 같은 하위 폴더에서 켰을 때 | 설치할 때 아래 두 단계까지의 폴더에 같은 설정이 복사되어 튜터가 켜집니다. 설치한 뒤에 새로 만든 폴더는 수업 폴더나 연결된 폴더에서 `claude`를 켤 때마다 자동으로 연결됩니다. 연결되지 않은 새 폴더에서 바로 켜면 Claude가 연결 명령을 실행하고 `/exit` 후 다시 켜라고 안내하며, 직접 `bash .claude/tutor/bin/claude-tutor link`를 실행해도 됩니다. 복사본은 `.claude/.gitignore`로 커밋되지 않고, 단계를 바꾸거나 지우면 함께 바뀝니다. 이미 자기 `.claude/settings.json`이 있는 폴더는 건드리지 않습니다 |
 | 폴더 신뢰 창에서 No를 골랐을 때 | 차단 규칙, 학습 명령, 상태줄이 제대로 동작하지 않습니다. `/exit`로 종료하고 다시 켜서 Yes를 고릅니다 |
 | 원래 쓰던 전역 `~/.claude/CLAUDE.md`가 있을 때 | 그 내용도 함께 읽힙니다. 튜터 규칙과 섞일 수 있으니 이상한 답이 나오면 질문방에 알려 주십시오 |
 | 모델 | 이 폴더에서는 Sonnet으로 시작합니다. 수업 중에 `/model`로 바꿀 수는 있지만, 다음에 켜면 다시 Sonnet으로 시작합니다 |
@@ -175,6 +176,7 @@ Claude는 설명에 그림을 함께 씁니다. 기본은 채팅 안 그림이�
 | `bash .claude/tutor/bin/claude-tutor check` | 설치 상태를 자세히 확인 |
 | `bash .claude/tutor/bin/claude-tutor focus 15` | 15분 동안 Claude에게 질문을 보낼 수 없음. `focus 0`으로 끝냄 |
 | `bash .claude/tutor/bin/claude-tutor notes` | 오답노트 수와 최근 복습 노트 표시 |
+| `bash .claude/tutor/bin/claude-tutor link` | 새로 만든 하위 폴더에서도 튜터가 켜지게 설정 복사 |
 | `bash .claude/tutor/uninstall.sh` | 키트 제거 |
 
 단계 바꾸기는 Claude 안의 `/level`로, 업데이트는 설치 명령을 다시 실행하는 것으로 합니다.
@@ -197,7 +199,7 @@ Claude는 설명에 그림을 함께 씁니다. 기본은 채팅 안 그림이�
 | `Install stopped: you are in your home folder` | 수업 폴더를 만들고 그 안으로 이동한 뒤 다시 실행합니다 |
 | `the folder name must not contain spaces` | 띄어쓰기 없는 이름으로 폴더를 만들어 다시 설치합니다 |
 | `already installed in ...` | 안내에 나온 폴더로 이동해서 다시 실행합니다 |
-| 시작 줄이나 상태줄이 보이지 않음 | 설치한 폴더에서 켰는지 확인합니다(`pwd`). 맞다면 `/exit`로 종료하고 다시 켜서 폴더 신뢰 창에서 Yes를 고릅니다 |
+| 시작 줄이나 상태줄이 보이지 않음 | 설치한 폴더나 그 아래 폴더에서 켰는지 확인합니다(`pwd`). 설치 뒤에 만든 하위 폴더라면 수업 폴더에서 `bash .claude/tutor/bin/claude-tutor link`를 실행합니다. 맞다면 `/exit`로 종료하고 다시 켜서 폴더 신뢰 창에서 Yes를 고릅니다 |
 | 한글 글자 사이가 벌어져 보임 | 한글이 들어 있는 고정폭 글꼴(예: D2Coding)로 터미널 글꼴을 바꿉니다 |
 | 평범한 질문인데 양식이 나옴 | 그 문장을 질문방에 알려 주십시오 |
 | 브라우저 그림이 열리지 않음 | Claude가 알려 준 `.claude/tutor/viz/viz-날짜-시각.html` 파일을 브라우저로 직접 엽니다. VS Code에서는 파일을 오른쪽 클릭해 `Reveal in Finder`(윈도우는 `Reveal in File Explorer`)로 찾습니다 |

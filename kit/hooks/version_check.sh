@@ -6,6 +6,8 @@ URL="${TUTOR_LATEST_URL:-https://github.com/woogi-kang/claude-tutor/releases/lat
 VER="$(cat "$TUTOR_DIR/VERSION" 2>/dev/null || echo ?)"
 LEVEL="$(cat "$TUTOR_DIR/level" 2>/dev/null || echo 1)"
 case "$LEVEL" in 1|2|3) ;; *) LEVEL=1;; esac
+# 수업 폴더 아래에 새로 만든 폴더도 연결해 둬요(설정 파일은 시작한 폴더에서만 읽혀서 복사해 둬야 해요).
+bash "$TUTOR_DIR/bin/claude-tutor" link --quiet >/dev/null 2>&1
 LATEST="$(curl -fsSL --max-time 3 "$URL" 2>/dev/null | head -1 | tr -cd '0-9.')"
 [ -n "$LATEST" ] && echo "$LATEST" > "$TUTOR_DIR/LATEST"
 case "$LEVEL" in 1) LN="견습생";; 2) LN="주니어";; 3) LN="개발자";; esac

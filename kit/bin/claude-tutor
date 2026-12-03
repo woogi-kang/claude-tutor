@@ -20,6 +20,7 @@ apply_level() {
   [ -f "$CLAUDE_HOME/settings.json" ] && cp "$CLAUDE_HOME/settings.json" "$TUTOR_DIR/backup/settings-$ts.json"
   cp "$TUTOR_DIR/levels/level-$n.json" "$CLAUDE_HOME/settings.json" || return 1
   echo "$n" > "$TUTOR_DIR/level"
+  link_refresh
 }
 
 cmd_status() {
@@ -288,6 +289,38 @@ cmd_viz() {
   else echo "브라우저를 열지 못했어요. 이 파일을 브라우저로 직접 열어 주세요: $f"; fi
 }
 
+# ---- 하위 폴더 연결 ----
+# Claude Code 는 settings.json 을 위쪽 폴더에서 찾아 주지 않아요. 수업 폴더 아래 폴더(01_frontend 등)에서
+# claude 를 켜면 hook, 차단 규칙, 상태줄이 빠져요. 그래서 하위 폴더에 같은 settings.json 을 복사해 둬요.
+# 복사한 파일 목록은 tutor/linked 에 적고, 단계를 바꾸거나 지울 때 같이 고쳐요.
+LINKED="$TUTOR_DIR/linked"
+link_refresh() {
+  [ -f "$LINKED" ] || return 0
+  local f
+  while IFS= read -r f; do [ -f "$f" ] && cp "$CLAUDE_HOME/settings.json" "$f"; done < "$LINKED"
+}
+cmd_link() {
+  local quiet=0 proj root n=0 skip=0 d t cur
+  [ "${1:-}" = "--quiet" ] && quiet=1
+  proj="$(cat "$TUTOR_DIR/project" 2>/dev/null)"
+  [ -n "$proj" ] || { [ "$quiet" = 1 ] && echo 0 || echo "이 설치는 수업 폴더 설치가 아니라서 하위 폴더 연결이 필요 없어요."; return 0; }
+  touch "$LINKED"
+  while IFS= read -r d; do
+    [ -n "$d" ] || continue
+    t="$d/.claude/settings.json"
+    if [ -f "$t" ] && ! grep -qxF "$t" "$LINKED" && ! cmp -s "$t" "$CLAUDE_HOME/settings.json"; then skip=$((skip+1)); continue; fi
+    mkdir -p "$d/.claude" 2>/dev/null && cp "$CLAUDE_HOME/settings.json" "$t" 2>/dev/null || continue
+    [ -e "$d/.claude/.gitignore" ] || echo '*' > "$d/.claude/.gitignore"
+    grep -qxF "$t" "$LINKED" || echo "$t" >> "$LINKED"
+    n=$((n+1))
+  done <<EOF2
+$(find "$proj" -mindepth 1 -maxdepth 2 \( -name '.*' -o -name node_modules -o -name __pycache__ -o -name venv \) -prune -o -type d -print 2>/dev/null)
+EOF2
+  if [ "$quiet" = 1 ]; then echo "$n"; return 0; fi
+  echo "하위 폴더 ${n}곳에 튜터 설정을 연결했어요."
+  [ "$skip" -gt 0 ] && echo "이미 자기 settings.json 이 있는 ${skip}곳은 건드리지 않았어요."
+  echo "새 폴더를 만들었다면 수업 폴더에서 다시 실행해 주세요: bash .claude/tutor/bin/claude-tutor link"
+}
 cmd_uninstall() { bash "$TUTOR_DIR/uninstall.sh" "$@"; }
 
 cmd_help() {
@@ -298,6 +331,7 @@ claude-tutor 명령
   level [N]          단계 보기, 바꾸기 (올리기는 --code 코드)
   focus 분           그 시간 동안 AI에게 질문을 못 보내요
   notes              오답노트, 복습 노트 보기 (--clear 지우기)
+  link               01_frontend 같은 하위 폴더에서도 튜터가 켜지게 설정 복사
   viz                Claude가 만든 그림 설명을 브라우저로 띄워요 (Claude가 써요)
   update             최신 버전으로 업데이트 (설치한 한 줄을 다시 실행해도 같아요)
   uninstall          원래 설정으로 되돌리고 지우기
@@ -315,6 +349,7 @@ case "${1:-help}" in
   notes) shift; cmd_notes "$@";;
   memo) shift; cmd_memo "$@";;
   viz) shift; cmd_viz "$@";;
+  link) shift; cmd_link "$@";;
   update) cmd_update;;
   uninstall) shift; cmd_uninstall "$@";;
   *) cmd_help;;

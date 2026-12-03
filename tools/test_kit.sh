@@ -147,6 +147,7 @@ t "제거 뒤 PATH 줄 없음" no grep -q 'claude-tutor begin' "$HOME/.bashrc"
 bash "$W/src/install.sh" --global --yes >/dev/null 2>&1
 cp "$HOME/.claude/settings.json" "$W/global-settings.json"; cp "$HOME/.bashrc" "$W/global-bashrc"
 PJ="$W/proj-scope"; mkdir -p "$PJ/.claude"; echo '{"mine":1}' > "$PJ/.claude/settings.json"; echo keep > "$PJ/a.txt"
+mkdir -p "$PJ/01_front" "$PJ/02_back/api" "$PJ/.hid" "$PJ/03_own/.claude"; echo '{"own":1}' > "$PJ/03_own/.claude/settings.json"
 bash "$W/src/install.sh" --yes --project "$PJ" >/dev/null 2>&1
 PT="$PJ/.claude/tutor"
 t "폴더: settings 가 폴더 level-1" cmp -s "$PJ/.claude/settings.json" "$PT/levels/level-1.json"
@@ -164,11 +165,23 @@ t "폴더: .claude/.gitignore 로 키트 설정이 커밋되지 않음" eq "$(ca
 t "폴더: 모든 학습 명령이 폴더 기록 명령을 부름" no grep -l -E '~/\.claude|\$HOME/\.claude' "$PJ"/.claude/skills/*/SKILL.md
 t "폴더: /wrapup 이 폴더 memo 를 부름" grep -q "bash $PT/bin/claude-tutor memo" "$PJ/.claude/skills/wrapup/SKILL.md"
 bash "$PT/bin/claude-tutor" memo recap '폴더 기록' >/dev/null
+# 하위 폴더: settings.json 은 위쪽 폴더에서 찾아 주지 않아서 복사해 둬요. 자기 settings 는 그대로, 단계가 바뀌면 같이 바뀌어요.
+t "하위: 한 단계 아래 폴더에 설정 복사" cmp -s "$PJ/01_front/.claude/settings.json" "$PJ/.claude/settings.json"
+t "하위: 두 단계 아래 폴더에도" test -f "$PJ/02_back/api/.claude/settings.json"
+t "하위: 숨김 폴더는 건너뜀" no test -e "$PJ/.hid/.claude"
+t "하위: 학생이 쓰던 settings 는 그대로" eq "$(cat "$PJ/03_own/.claude/settings.json")" '{"own":1}'
+t "하위: 복사본의 hook 이 수업 폴더 키트를 가리킴" grep -q "$PT/hooks/prompt_gate.sh" "$PJ/01_front/.claude/settings.json"
+t "하위: .gitignore 로 커밋되지 않음" eq "$(cat "$PJ/01_front/.claude/.gitignore")" '*'
+t "하위: 단계가 바뀌면 복사본도 바뀜" cmp -s "$PJ/02_back/api/.claude/settings.json" "$PJ/.claude/settings.json"
+mkdir -p "$PJ/04_new"; bash "$PT/bin/claude-tutor" link >/dev/null
+t "하위: link 로 새 폴더 추가" test -f "$PJ/04_new/.claude/settings.json"
 t "폴더: 띄어 쓴 경로는 거부" no bash "$W/src/install.sh" --yes --project "$W/a b"
 bash "$PT/uninstall.sh" --yes >/dev/null 2>&1
 t "폴더 제거: 원래 settings 복원" grep -q '"mine":1' "$PJ/.claude/settings.json"
 t "폴더 제거: tutor 폴더 없음" no test -d "$PT"
 t "폴더 제거: 다른 파일은 그대로" eq "$(cat $PJ/a.txt)" keep
+t "하위 제거: 복사본과 빈 .claude 폴더 없음" no bash -c 'test -e "$1/01_front/.claude" || test -e "$1/02_back/api/.claude" || test -e "$1/04_new/.claude"' _ "$PJ"
+t "하위 제거: 학생이 쓰던 settings 는 그대로" eq "$(cat "$PJ/03_own/.claude/settings.json")" '{"own":1}'
 t "폴더 제거: .gitignore 도 지움" no test -e "$PJ/.claude/.gitignore"
 t "폴더 제거: 기록은 폴더 안 claude-tutor-notes 로 남김" bash -c 'grep -q "폴더 기록" "$1"/claude-tutor-notes-*/recap/*.md' _ "$PJ"
 t "폴더 제거: 홈에는 기록 폴더를 만들지 않음" no bash -c 'ls -d "$1"/claude-tutor-notes-* 2>/dev/null | grep -q .' _ "$HOME"
