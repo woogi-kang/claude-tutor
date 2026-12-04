@@ -43,8 +43,22 @@ $o = CT $pr doctor
 Write-Host $o
 T "doctor finds Git Bash" ($o -match "bash\s+.*bash\.exe")
 T "doctor passes" ($LASTEXITCODE -eq 0)
+$env:CLAUDE_TUTOR_LATEST = ""
 $o = CT $pr update
 T "update keeps install" (Test-Path (Join-Path $pr ".claude\tutor\VERSION"))
+# Short command: npm install -g into a temp prefix, then run claude-tutor from PATH.
+$g = Join-Path $w "g"; New-Item -ItemType Directory -Path $g | Out-Null
+$env:NPM_CONFIG_PREFIX = $g
+$env:CLAUDE_TUTOR_LATEST = ""
+& npm install -g -q --no-audit --no-fund $tgz.FullName | Out-Null
+$env:Path = "$g;$env:Path"
+T "short command on PATH" ([bool](Get-Command claude-tutor -ErrorAction SilentlyContinue))
+Push-Location (Join-Path $pr "ch12")
+try { $o = (& claude-tutor doctor 2>&1 | Out-String) } finally { Pop-Location }
+T "doctor sees the short command" ($o -match "short command added")
+Push-Location $pr
+try { $o = (& claude-tutor update 2>&1 | Out-String) } finally { Pop-Location }
+T "claude-tutor update" ($o -match "run:  claude-tutor update")
 $o = CT $pr uninstall --yes
 T "uninstall" (-not (Test-Path (Join-Path $pr ".claude")))
 

@@ -224,8 +224,9 @@ bash install.sh
 
 | 명령 | 하는 일 |
 | --- | --- |
-| `init [--yes] [--project 폴더]` | 실행한 폴더(또는 지정한 폴더)에 설치. 이미 설치된 폴더면 업데이트 |
-| `update` | 지금 폴더나 그 위 폴더에서 설치 폴더를 찾아 업데이트. 묻지 않고 진행 |
+| `init [--yes] [--shortcut] [--project 폴더]` | 실행한 폴더(또는 지정한 폴더)에 설치. 이미 설치된 폴더면 업데이트. 처음 설치 뒤 짧은 명령을 넣을지 묻고, `--shortcut`이면 묻지 않고 넣음 |
+| `update` | npm의 최신 버전이 자기보다 새것이면 먼저 넘겨줌(짧은 명령은 `npm install -g claude-tutor@latest`로 자기를 바꾸고, npx는 `npx claude-tutor@latest`로). 그다음 지금 폴더나 그 위 폴더에서 설치 폴더를 찾아 업데이트. 묻지 않고 진행 |
+| `shortcut` | 짧은 명령 넣기(`npm install -g claude-tutor`). npm의 전역 폴더에 들어가고 셸 설정은 고치지 않음 |
 | `level [N] [코드]` | 키트의 `claude-tutor level`을 그대로 실행. 올릴 때는 수업 코드 확인 |
 | `status`, `notes`, `focus 분`, `link` | 키트의 같은 이름 명령을 그대로 실행 |
 | `doctor` | Node.js 버전, Git Bash 위치, `claude` 명령, 설치 폴더와 버전을 보여 주고 `claude-tutor check`까지 실행 |
@@ -234,7 +235,8 @@ bash install.sh
 - Windows에서는 Git Bash를 스스로 찾습니다(`Program Files\Git`, `where git`). WSL의 `bash.exe`는 쓰지 않습니다. PowerShell이나 cmd에서 실행해도 동작합니다.
 - 물음(`Continue?`)은 Node.js가 묻고 `install.sh`에는 `--yes`를 넘깁니다. Windows에서 node가 띄운 Git Bash는 답을 읽지 못하기 때문입니다.
 - 메시지는 Windows 콘솔에서도 깨지지 않도록 영어로 나옵니다. `level`, `status`처럼 키트 명령을 그대로 부르는 명령은 키트의 한국어 메시지가 나옵니다.
-- 새 버전 안내 줄은 `npx`가 있으면 `npx claude-tutor@latest update`를, 없으면 설치 한 줄을 보여 줍니다.
+- 새 버전 안내 줄은 짧은 명령이 있으면 `claude-tutor update`, `npx`만 있으면 `npx claude-tutor@latest update`, 둘 다 없으면 설치 한 줄을 보여 줍니다.
+- 맥에서 Node.js를 공식 설치 파일(.pkg)로 깔았다면 전역 폴더에 쓸 권한이 없어 짧은 명령 넣기가 `EACCES`로 실패할 수 있습니다. 이때는 `brew install node`로 깔거나 `npx claude-tutor@latest update`를 씁니다. 수업은 `brew install node`로 깝니다.
 
 ## 키트 구조와 동작 방식
 

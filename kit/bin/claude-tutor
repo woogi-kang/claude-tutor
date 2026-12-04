@@ -61,7 +61,7 @@ cmd_status() {
 cmd_check() {
   local L v latest ok=1 tmp
   L="$(cur_level)"; v="$(cur_ver)"; latest="$(cat "$TUTOR_DIR/LATEST" 2>/dev/null)"
-  if [ -n "$latest" ] && [ "$latest" != "$v" ]; then echo "키트 버전   $v (최신 $latest, 이 폴더에서 npx claude-tutor@latest update 나 설치할 때 쓴 한 줄을 다시 실행해 주세요)"; else echo "키트 버전   $v"; fi
+  if [ -n "$latest" ] && [ "$latest" != "$v" ]; then echo "키트 버전   $v (최신 $latest, 이 폴더에서 claude-tutor update 를 실행해 주세요. 짧은 명령이 없으면 npx claude-tutor@latest update)"; else echo "키트 버전   $v"; fi
   echo "현재 단계   Level$L $(lvname "$L")"
   if cmp -s "$CLAUDE_HOME/settings.json" "$TUTOR_DIR/levels/level-$L.json"; then
     echo "settings    키트 원본과 같아요"

@@ -40,7 +40,7 @@ claude-tutor는 Claude Code를 정답을 대신 써 주는 도구가 아니라 *
    npx claude-tutor@latest init
    ```
 
-   처음 실행하면 npx가 `Need to install the following packages: claude-tutor ... Ok to proceed? (y)`라고 묻습니다. `y`를 입력합니다.
+   처음 실행하면 npx가 `Need to install the following packages: claude-tutor ... Ok to proceed? (y)`라고 묻습니다. `y`를 입력합니다. 설치가 끝나면 짧은 명령 `claude-tutor`를 넣을지 묻습니다(`Add the short command claude-tutor?`). Enter를 누르면 넣고, 그다음부터는 `npx claude-tutor@latest` 대신 `claude-tutor`만 입력하면 됩니다.
 
    Node.js가 없으면 macOS 터미널이나 Windows Git Bash에서 아래 줄을 실행합니다.
 
@@ -82,10 +82,10 @@ claude-tutor는 Claude Code를 정답을 대신 써 주는 도구가 아니라 *
 
 ```bash
 cd ~/practice
-npx claude-tutor@latest update
+claude-tutor update
 ```
 
-`@latest`를 붙이므로 항상 가장 새 버전을 받습니다. 하위 폴더에서 실행해도 설치한 폴더를 찾아 업데이트합니다. Node.js가 없으면 설치 때와 같은 `curl` 줄이나 `irm` 줄을 설치한 폴더에서 다시 실행합니다. 어느 방법으로 설치했든 두 방법 모두 같은 파일로 업데이트됩니다.
+`claude-tutor update`는 자기 자신도 먼저 최신으로 바꾼 뒤 키트를 업데이트합니다. 하위 폴더에서 실행해도 설치한 폴더를 찾아 업데이트합니다. 짧은 명령을 넣지 않았다면 `npx claude-tutor@latest update`를 입력합니다. 나중에 짧은 명령을 넣으려면 `npx claude-tutor@latest shortcut`을 한 번 실행합니다. Node.js가 없으면 설치 때와 같은 `curl` 줄이나 `irm` 줄을 설치한 폴더에서 다시 실행합니다. 어느 방법으로 설치했든 두 방법 모두 같은 파일로 업데이트됩니다.
 
 ## 무엇이 달라지나
 
@@ -182,15 +182,15 @@ Claude는 설명에 그림을 함께 씁니다. 기본은 채팅 안 그림이�
 
 ## 터미널 명령
 
-설치한 폴더나 그 아래 폴더에서 실행합니다. 맥 터미널이나 Git Bash에서 실행합니다.
+설치한 폴더나 그 아래 폴더에서 실행합니다. 맥 터미널이나 Git Bash에서 실행합니다. 짧은 명령을 넣지 않았다면 `claude-tutor` 자리에 `npx claude-tutor@latest`를 적습니다.
 
 | 명령 | 하는 일 |
 | --- | --- |
-| `npx claude-tutor@latest update` | 최신 버전으로 업데이트 |
-| `npx claude-tutor level` | 지금 단계 표시. `npx claude-tutor level 2 코드`로 올리고 `level 1`로 내림 |
-| `npx claude-tutor doctor` | Node.js, Git Bash, Claude Code, 설치 상태를 한 번에 점검 |
-| `npx claude-tutor status` | 버전과 단계를 한 줄로 표시 |
-| `npx claude-tutor uninstall` | 키트 제거 |
+| `claude-tutor update` | 최신 버전으로 업데이트 |
+| `claude-tutor level` | 지금 단계 표시. `claude-tutor level 2 코드`로 올리고 `level 1`로 내림 |
+| `claude-tutor doctor` | Node.js, Git Bash, Claude Code, 설치 상태를 한 번에 점검 |
+| `claude-tutor status` | 버전과 단계를 한 줄로 표시 |
+| `claude-tutor uninstall` | 키트 제거 |
 
 Node.js가 없으면 아래처럼 키트 안의 명령을 경로로 실행합니다. 하는 일은 같습니다.
 
@@ -220,6 +220,7 @@ Node.js가 없으면 아래처럼 키트 안의 명령을 경로로 실행합니
 | `claude command not found` | 맥은 `brew install --cask claude-code`, 윈도우는 `winget install --id Anthropic.ClaudeCode -e`로 Claude Code를 설치하고 새 터미널에서 다시 실행합니다 |
 | PowerShell에서 스크립트를 실행할 수 없다는 메시지가 나옴 | Git Bash에서 같은 명령을 실행합니다. `npx`는 PowerShell 대신 `npx.cmd`로 적어도 됩니다 |
 | `npx: command not found` | Node.js를 설치합니다(맥 `brew install node`, 윈도우 `winget install -e --id OpenJS.NodeJS.LTS`). 또는 `curl` 줄로 설치합니다 |
+| `claude-tutor: command not found` | 짧은 명령을 넣지 않은 것입니다. `npx claude-tutor@latest shortcut`을 실행하거나 `npx claude-tutor@latest update`처럼 적습니다 |
 | `not installed in this folder or above it` | 설치한 수업 폴더로 이동해서 다시 실행합니다 |
 | `Git Bash not found` | `winget install --id Git.Git -e`로 Git을 설치하고 새 창에서 다시 실행합니다 |
 | `Install stopped: you are in your home folder` | 수업 폴더를 만들고 그 안으로 이동한 뒤 다시 실행합니다 |
@@ -229,15 +230,17 @@ Node.js가 없으면 아래처럼 키트 안의 명령을 경로로 실행합니
 | 한글 글자 사이가 벌어져 보임 | 한글이 들어 있는 고정폭 글꼴(예: D2Coding)로 터미널 글꼴을 바꿉니다 |
 | 평범한 질문인데 양식이 나옴 | 그 문장을 질문방에 알려 주십시오 |
 | 브라우저 그림이 열리지 않음 | Claude가 알려 준 `.claude/tutor/viz/viz-날짜-시각.html` 파일을 브라우저로 직접 엽니다. VS Code에서는 파일을 오른쪽 클릭해 `Reveal in Finder`(윈도우는 `Reveal in File Explorer`)로 찾습니다 |
-| 그 밖의 문제 | 설치한 폴더에서 `npx claude-tutor doctor`(Node.js가 없으면 `bash .claude/tutor/bin/claude-tutor check`)를 실행하고 결과를 질문방에 붙여 넣습니다 |
+| 그 밖의 문제 | 설치한 폴더에서 `claude-tutor doctor`(Node.js가 없으면 `bash .claude/tutor/bin/claude-tutor check`)를 실행하고 결과를 질문방에 붙여 넣습니다 |
 
 ## 지우기
 
 설치한 폴더에서 맥 터미널이나 Git Bash로 실행합니다.
 
 ```bash
-npx claude-tutor uninstall
+claude-tutor uninstall
 ```
+
+짧은 명령까지 지우려면 이어서 `npm uninstall -g claude-tutor`를 실행합니다.
 
 Node.js가 없으면 `bash .claude/tutor/uninstall.sh`를 실행합니다.
 

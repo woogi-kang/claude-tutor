@@ -275,7 +275,8 @@ if [ -n "$PROJECT" ]; then
   say "Done. Start claude in this folder:"
   say "  cd \"$PROJECT\" && claude"
   say "When claude asks whether to trust this folder, choose Yes. The first line then shows: claude-tutor $VERSION - Level$LEVEL"
-  if [ "${CLAUDE_TUTOR_VIA:-}" = npm ]; then say "To update later, come back to this folder and run:  npx claude-tutor@latest update"
+  if [ "${CLAUDE_TUTOR_VIA:-}" = npm-short ]; then say "To update later, come back to this folder and run:  claude-tutor update"
+  elif [ "${CLAUDE_TUTOR_VIA:-}" = npm ]; then say "To update later, come back to this folder and run:  npx claude-tutor@latest update"
   else say "To update later, come back to this folder and run the same install line again."; fi
 else
   say "Done. Open a new terminal and run claude. The first line shows: claude-tutor $VERSION - Level$LEVEL"
