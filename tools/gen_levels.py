@@ -22,7 +22,7 @@ ALLOW = ["Read", "Glob", "Grep", "Bash(ls *)", "Bash(pwd)", "Bash(cat *)",
          # 하위 폴더 연결 명령. 키트 설정을 복사만 해요.
          "Bash(bash ~/.claude/tutor/bin/claude-tutor link)",
          # 질문에 맞는 학습 명령을 Claude가 직접 부를 수 있어요(skill_route.sh 가 귀띔해요). /level 과 /commit-help 는 수강생만 불러요.
-         "Skill(error)", "Skill(explain)", "Skill(hint)", "Skill(quiz)", "Skill(review)", "Skill(wrapup)"]
+         "Skill(error)", "Skill(explain)", "Skill(hint)", "Skill(quiz)", "Skill(review)", "Skill(why)", "Skill(wrapup)"]
 
 COMMON = {
     "$schema": "https://json.schemastore.org/claude-code-settings.json",

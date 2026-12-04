@@ -100,10 +100,10 @@ flowchart TD
 
 | 단계 | 하는 일 |
 | --- | --- |
-| [1] 백업 | 키트가 건드리면 안 되는 파일을 홈 폴더의 `.claude-tutor-selftest-backup-날짜-시각`에 복사해 둡니다. 대상은 `~/.claude`의 `settings.json`, `CLAUDE.md`, `output-styles/tutor.md`, `tutor/`, 학습 명령 8개 폴더, 그리고 셸 설정 `.zshrc`, `.bashrc`, `.bash_profile`, `.profile`입니다 |
+| [1] 백업 | 키트가 건드리면 안 되는 파일을 홈 폴더의 `.claude-tutor-selftest-backup-날짜-시각`에 복사해 둡니다. 대상은 `~/.claude`의 `settings.json`, `CLAUDE.md`, `output-styles/tutor.md`, `tutor/`, 학습 명령 9개 폴더, 그리고 셸 설정 `.zshrc`, `.bashrc`, `.bash_profile`, `.profile`입니다 |
 | [2] 자동 시험 | 키트를 임시 폴더에 내려받아, 실제 홈이 아닌 가짜 홈에서 시험 다섯 묶음을 돌립니다. hook 우회 시험(일반, `LC_ALL=C`), 맥과 Windows 차이, 키트 파일 검사, 설치부터 업데이트와 제거까지의 흐름입니다. 2~5분 걸립니다 |
 | [2-1] PowerShell | PowerShell로 실행했을 때만 나옵니다. Windows PowerShell 5.1과 PowerShell 7에서 `install.ps1`을 시험한 결과입니다 |
-| [3] 실제 설치 | 홈 아래 임시 폴더 `~/claude-tutor-selftest-날짜-시각`으로 들어가 학습자와 같은 명령으로 설치합니다. 전역 설정이 그대로인지, 기본 모델이 sonnet인지, 시작 줄, 상태줄, 요청 hook, 명령 hook이 동작하는지, 같은 명령을 다시 실행하면 단계를 지킨 채 업데이트되는지 확인합니다. 이어서 그 폴더를 신뢰한 상태로 실제 Claude Code에 Haiku 모델로 질문을 보내 스킬 8개 인식, 말투 설정, "만들어줘" 차단, 파일 수정과 커밋 차단, `/level` 올리고 내리기, 공부 기록 저장을 확인합니다. 1~3분 걸립니다 |
+| [3] 실제 설치 | 홈 아래 임시 폴더 `~/claude-tutor-selftest-날짜-시각`으로 들어가 학습자와 같은 명령으로 설치합니다. 전역 설정이 그대로인지, 기본 모델이 sonnet인지, 시작 줄, 상태줄, 요청 hook, 명령 hook이 동작하는지, 같은 명령을 다시 실행하면 단계를 지킨 채 업데이트되는지 확인합니다. 이어서 그 폴더를 신뢰한 상태로 실제 Claude Code에 Haiku 모델로 질문을 보내 스킬 9개 인식, 말투 설정, "만들어줘" 차단, 파일 수정과 커밋 차단, `/level` 올리고 내리기, 공부 기록 저장을 확인합니다. 1~3분 걸립니다 |
 | [4] 화면 점검 | 고른 경우에만 진행합니다. 아래 [화면 점검](#화면-점검)을 참고하십시오 |
 | [5] 되돌리기 | 폴더에서 키트를 지우고 임시 폴더와 신뢰 기록을 지운 뒤, `~/.claude`와 셸 설정을 시작 전과 바이트 단위로 비교합니다 |
 
@@ -250,7 +250,7 @@ bash install.sh
 ├── output-styles/
 │   └── tutor.md         짧게 설명하고 질문으로 끝내는 말투
 ├── skills/              학습 명령 7가지와 /level
-│   ├── hint/  review/  explain/  quiz/  error/  wrapup/  commit-help/  level/
+│   ├── hint/  review/  explain/  why/  quiz/  error/  wrapup/  commit-help/  level/
 └── tutor/
     ├── bin/claude-tutor 터미널 명령
     ├── hooks/           요청을 거르는 스크립트

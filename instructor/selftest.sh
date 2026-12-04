@@ -41,7 +41,7 @@ eq() { [ "$1" = "$2" ]; }
 sha() { if command -v sha256sum >/dev/null 2>&1; then sha256sum "$@"; else shasum -a 256 "$@"; fi; }
 
 # 키트가 건드리는 곳. 되돌릴 때 이 목록만 원래대로 놓아요. 다른 파일은 건드리지 않아요.
-SKILLS="hint review explain quiz commit-help level error wrapup"
+SKILLS="hint review explain why quiz commit-help level error wrapup"
 TARGETS=".claude/settings.json .claude/CLAUDE.md .claude/output-styles/tutor.md .claude/tutor .zshrc .bashrc .bash_profile .profile"
 for s in $SKILLS; do TARGETS="$TARGETS .claude/skills/$s"; done
 snap() { ( cd "$H" && for p in $TARGETS; do [ -e "$p" ] && find "$p" -type f; done 2>/dev/null | LC_ALL=C sort | while IFS= read -r f; do printf '%s %s\n' "$(sha "$f" | cut -c1-16)" "$f"; done ); }

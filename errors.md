@@ -1,4 +1,4 @@
-# 오류와 챕터 (챕터 01~70, 2026-12-03 기준)
+# 오류와 챕터 (챕터 01~78, 2026-12-04 기준)
 
 한 줄에 하나: 챕터 번호, 챕터 이름, 오류 문구나 증상. 고치는 방법은 그 챕터 README 의 문제 해결 절에 있어요.
 
@@ -502,6 +502,7 @@
 - 챕터 69 JS 4: 함수: `ReferenceError: message is not defined`
 - 챕터 69 JS 4: 함수: `ReferenceError: Total is not defined`
 - 챕터 69 JS 4: 함수: `ReferenceError: Cannot access 'add2' before initialization`
+- 챕터 69 JS 4: 함수: 값 대신 `undefined`가 찍혀요 (옛 코드의 `var`)
 - 챕터 69 JS 4: 함수: `SyntaxError: Identifier 'price' has already been declared`
 - 챕터 69 JS 4: 함수: `TypeError [ERR_INVALID_ARG_TYPE]: The "callback" argument must be of type function. Received undefined`
 - 챕터 70 JS 5: 배열과 객체로 값 묶어 쓰기: `Error: Cannot find module '/Users/haneul/main.js'`
@@ -513,3 +514,59 @@
 - 챕터 70 JS 5: 배열과 객체로 값 묶어 쓰기: 객체 대신 `undefined`가 담겨요
 - 챕터 70 JS 5: 배열과 객체로 값 묶어 쓰기: `TypeError: Assignment to constant variable.`
 - 챕터 70 JS 5: 배열과 객체로 값 묶어 쓰기: `indexOf`가 `-1`이에요
+- 챕터 71 JS 6: 배열 다루기 2 (자르기, 정렬, 합치기, 풀어 쓰기): 메시지나 증상
+- 챕터 71 JS 6: 배열 다루기 2 (자르기, 정렬, 합치기, 풀어 쓰기): `[ 10000, 4500, 5000, 900 ]`
+- 챕터 71 JS 6: 배열 다루기 2 (자르기, 정렬, 합치기, 풀어 쓰기): `sort` 결과가 그대로예요
+- 챕터 71 JS 6: 배열 다루기 2 (자르기, 정렬, 합치기, 풀어 쓰기): 원본 배열이 바뀌었어요
+- 챕터 71 JS 6: 배열 다루기 2 (자르기, 정렬, 합치기, 풀어 쓰기): `TypeError: Reduce of empty array with no initial value`
+- 챕터 71 JS 6: 배열 다루기 2 (자르기, 정렬, 합치기, 풀어 쓰기): `TypeError: Cannot read properties of undefined (reading 'price')`
+- 챕터 71 JS 6: 배열 다루기 2 (자르기, 정렬, 합치기, 풀어 쓰기): `Math.max(prices)`가 `NaN`
+- 챕터 71 JS 6: 배열 다루기 2 (자르기, 정렬, 합치기, 풀어 쓰기): `a`도 같이 바뀌었어요
+- 챕터 72 JS 7: JSON으로 데이터 저장하고 주고받기: `[object Object]`
+- 챕터 72 JS 7: JSON으로 데이터 저장하고 주고받기: `undefined`, `NaN` (받은 값)
+- 챕터 72 JS 7: JSON으로 데이터 저장하고 주고받기: `SyntaxError: Expected property name or '}' in JSON at position 1`
+- 챕터 72 JS 7: JSON으로 데이터 저장하고 주고받기: `SyntaxError: Expected double-quoted property name in JSON at position 26`
+- 챕터 72 JS 7: JSON으로 데이터 저장하고 주고받기: `SyntaxError: "[object Object]" is not valid JSON`
+- 챕터 72 JS 7: JSON으로 데이터 저장하고 주고받기: `SyntaxError: Unexpected end of JSON input`
+- 챕터 72 JS 7: JSON으로 데이터 저장하고 주고받기: `Error: ENOENT: no such file or directory, open 'menus.json'`
+- 챕터 72 JS 7: JSON으로 데이터 저장하고 주고받기: 저장한 파일에 칸이 없어요
+- 챕터 72 JS 7: JSON으로 데이터 저장하고 주고받기: `Error: Cannot find module '/Users/haneul/main.js'`
+- 챕터 74 JS 9: DOM으로 화면 바꾸기: `ReferenceError: document is not defined`
+- 챕터 74 JS 9: DOM으로 화면 바꾸기: `Uncaught TypeError: Cannot set properties of null (setting 'textContent')`
+- 챕터 74 JS 9: DOM으로 화면 바꾸기: `Failed to load resource: the server responded with a status of 404 (Not Found)`
+- 챕터 74 JS 9: DOM으로 화면 바꾸기: 오류 없이 목록이 비어요
+- 챕터 74 JS 9: DOM으로 화면 바꾸기: class를 붙였는데 모양이 그대로예요
+- 챕터 74 JS 9: DOM으로 화면 바꾸기: Console에서 바꾼 게 사라져요
+- 챕터 75 JS 10: 이벤트로 버튼에 반응하기: 눌러도 아무 일이 없어요
+- 챕터 75 JS 10: 이벤트로 버튼에 반응하기: 열자마자 한 번 실행되고 끝나요
+- 챕터 75 JS 10: 이벤트로 버튼에 반응하기: `Uncaught TypeError: Cannot read properties of null (reading 'addEventListener')`
+- 챕터 75 JS 10: 이벤트로 버튼에 반응하기: 보내면 페이지가 새로 열리고 값이 사라져요
+- 챕터 75 JS 10: 이벤트로 버튼에 반응하기: `Uncaught TypeError: event.preventdefault is not a function`이 보였다 사라져요
+- 챕터 75 JS 10: 이벤트로 버튼에 반응하기: `1 + 2`가 `12`가 돼요
+- 챕터 75 JS 10: 이벤트로 버튼에 반응하기: 늘 `1잔`이에요
+- 챕터 75 JS 10: 이벤트로 버튼에 반응하기: 빈칸인데 주문이 받아져요
+- 챕터 76 JS 11: 예외 처리 (try, catch, finally, throw): 오류 한 번에 프로그램이 끝나요
+- 챕터 76 JS 11: 예외 처리 (try, catch, finally, throw): `ReferenceError: cart is not defined`
+- 챕터 76 JS 11: 예외 처리 (try, catch, finally, throw): catch가 엉뚱한 까닭만 찍어요
+- 챕터 76 JS 11: 예외 처리 (try, catch, finally, throw): `주문 실패: undefined`
+- 챕터 76 JS 11: 예외 처리 (try, catch, finally, throw): `SyntaxError: Unexpected token 'catch'`
+- 챕터 76 JS 11: 예외 처리 (try, catch, finally, throw): 반복이 중간에 통째로 끝나요
+- 챕터 76 JS 11: 예외 처리 (try, catch, finally, throw): `ENOENT: no such file or directory`
+- 챕터 77 JS 12: 펼치기 2와 값이 없을 때 (?., ??): 고친 적 없는 원래 객체가 바뀌었어요
+- 챕터 77 JS 12: 펼치기 2와 값이 없을 때 (?., ??): 덮어쓴 값이 안 바뀌었어요
+- 챕터 77 JS 12: 펼치기 2와 값이 없을 때 (?., ??): 복사한 객체의 안쪽 값을 고쳤더니 원래 객체도 바뀌어요
+- 챕터 77 JS 12: 펼치기 2와 값이 없을 때 (?., ??): `SyntaxError: Rest parameter must be last formal parameter`
+- 챕터 77 JS 12: 펼치기 2와 값이 없을 때 (?., ??): 결과가 `NaN`이거나 넷째 값이 사라져요
+- 챕터 77 JS 12: 펼치기 2와 값이 없을 때 (?., ??): `TypeError: Cannot read properties of undefined (reading 'city')`
+- 챕터 77 JS 12: 펼치기 2와 값이 없을 때 (?., ??): `?.`를 썼는데도 `TypeError`
+- 챕터 77 JS 12: 펼치기 2와 값이 없을 때 (?., ??): 수량 0이 1이 됐어요
+- 챕터 77 JS 12: 펼치기 2와 값이 없을 때 (?., ??): `SyntaxError: Unexpected token '??'`
+- 챕터 78 JS 13: 동기와 비동기, 기다리는 일을 순서대로: `[object Promise] 받아 가세요`
+- 챕터 78 JS 13: 동기와 비동기, 기다리는 일을 순서대로: `Promise { <pending> }`
+- 챕터 78 JS 13: 동기와 비동기, 기다리는 일을 순서대로: `SyntaxError: await is only valid in async functions and the top level bodies of modules`
+- 챕터 78 JS 13: 동기와 비동기, 기다리는 일을 순서대로: `Error: 딸기라떼 재료가 떨어졌어요` 뒤 `Node.js v22.23.5`로 꺼져요
+- 챕터 78 JS 13: 동기와 비동기, 기다리는 일을 순서대로: `try`가 있는데도 꺼져요
+- 챕터 78 JS 13: 동기와 비동기, 기다리는 일을 순서대로: 받은 값이 `undefined`예요
+- 챕터 78 JS 13: 동기와 비동기, 기다리는 일을 순서대로: 찍히는 순서가 코드 순서와 달라요
+- 챕터 78 JS 13: 동기와 비동기, 기다리는 일을 순서대로: 너무 오래 걸려요
+- 챕터 78 JS 13: 동기와 비동기, 기다리는 일을 순서대로: `Error: Cannot find module '/Users/haneul/main.js'`
