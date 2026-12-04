@@ -1,4 +1,4 @@
-# 배운 범위 (챕터 01~72, 2026-12-04 기준)
+# 배운 범위 (챕터 01~78, 2026-12-04 기준)
 
 챕터 번호를 말할 때는 줄 맨 앞 '챕터 N'의 숫자를 그대로 써요.
 
@@ -71,6 +71,11 @@
 - 챕터 70 JS 5: 배열과 객체로 값 묶어 쓰기 (웹): menus[0] menus.length menus.push("녹차") menus.includes("라떼") prices.map((p) => p + 500) prices.filter((p) => p >= 5000) latte.price Object.entries(latte) console.table(cart)
 - 챕터 71 JS 6: 배열 다루기 2 (자르기, 정렬, 합치기, 풀어 쓰기) (웹): menus.slice(1, 3) menus.splice(1, 2) prices.sort((a, b) => a - b) cart.find((m) => m.price >= 5000) prices.reduce((s, p) => s + p, 0) [...a, ...b] const [x, y] = xs;
 - 챕터 72 JS 7: JSON으로 데이터 저장하고 주고받기 (웹): JSON.stringify(latte) JSON.stringify(latte, null, 2) JSON.parse(text) fs.writeFileSync("menu.json", text) fs.readFileSync("menu.json", "utf8")
+- 챕터 74 JS 9: DOM으로 화면 바꾸기 (웹): document.querySelector("#today") today.textContent = "오늘의 메뉴: 모카"; li.classList.add("soldout"); document.createElement("li") menuList.append(li);
+- 챕터 75 JS 10: 이벤트로 버튼에 반응하기 (웹): button.addEventListener("click", () => { }) event.target input.value form.addEventListener("submit", (event) => { }) event.preventDefault()
+- 챕터 76 JS 11: 예외 처리 (try, catch, finally, throw) (웹): try { } catch (error) { } error.message finally { } throw new Error("설명")
+- 챕터 77 JS 12: 펼치기 2와 값이 없을 때 (?., ??) (웹): { ...base, ...custom } function total(...prices) m.address?.city m.phone ?? "미등록"
+- 챕터 78 JS 13: 동기와 비동기, 기다리는 일을 순서대로 (웹): new Promise((resolve, reject) => ...) bell.then(...).catch(...).finally(...) async function order() { } await makeCoffee("라떼") await Promise.all([a, b])
 
 ## 수업에서 배운 것 (교안 챕터는 아직 없음)
 - JavaScript 함수 표현식(const f = function () { }), 화살표 함수와 콜백 함수 더 쓰기 (2026-12-03 수업)
