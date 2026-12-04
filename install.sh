@@ -167,7 +167,7 @@ fi
 
 mkdir -p "$CLAUDE_HOME" "$TUTOR_DIR/backup"
 
-SKILLS="hint review explain quiz commit-help level error wrapup"
+SKILLS="hint review explain why quiz commit-help level error wrapup"
 # 4. Backup: copy only files that are not ours. Files that did not exist go into ABSENT.
 TS="$(date +%Y%m%d-%H%M%S)-$$"; BK="$TUTOR_DIR/backup/$TS"; mkdir -p "$BK"; : > "$BK/ABSENT"
 MARK="<!-- claude-tutor -->"

@@ -36,6 +36,13 @@ if [ -d "$BK" ]; then
   fi
   rm -f "$CLAUDE_HOME"/backup-marker 2>/dev/null
 fi
+# Skills added by a later update are not in the first backup's ABSENT list.
+# Remove a kit skill unless some backup holds the student's own copy of it.
+for s in hint review explain why quiz commit-help level error wrapup; do
+  own=0
+  for d in "$BK"/*/; do [ -e "$d/skills/$s" ] && own=1; done
+  [ "$own" -eq 0 ] && rm -rf "${CLAUDE_HOME:?}/skills/$s"
+done
 rm -f "$CLAUDE_HOME/ABSENT" "$CLAUDE_HOME/.keep"
 
 # Remove the PATH line (folder installs never added one)

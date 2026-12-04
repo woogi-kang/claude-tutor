@@ -27,7 +27,7 @@ t "settings 가 level-1 프로필" cmp -s "$HOME/.claude/settings.json" "$HOME/.
 t "원래 settings 백업" grep -rq '"theme":"dark"' "$HOME/.claude/tutor/backup"
 t "원래 CLAUDE.md 백업" grep -rq '내 규칙' "$HOME/.claude/tutor/backup"
 t "CLAUDE.md 가 튜터 규칙" grep -q 'claude-tutor' "$HOME/.claude/CLAUDE.md"
-t "skills 8개" eq "$(ls $HOME/.claude/skills | wc -l | tr -d ' ')" 8
+t "skills 9개" eq "$(ls $HOME/.claude/skills | wc -l | tr -d ' ')" 9
 t "PATH 줄이 .bashrc 에" grep -q 'claude-tutor begin' "$HOME/.bashrc"
 t "status 에 Level1" bash -c "bash $CT status | grep -q 'Level1'"
 t "check 통과" bash "$CT" check
@@ -57,6 +57,14 @@ t "안내: 퀴즈 내줘는 quiz" eq "$(route 'main.py로 퀴즈 내줘')" quiz
 t "안내: 제 코드 봐 주세요는 review" eq "$(route '제 코드 좀 봐 주세요')" review
 t "안내: 막혔어요는 hint" eq "$(route '과제에서 막혔어요')" hint
 t "안내: 이해가 안 돼요는 explain" eq "$(route 'for문이 이해가 안 돼요')" explain
+t "안내: 왜 필요해요는 why" eq "$(route '이거 왜 필요해요?')" why
+t "안내: 왜 파일을 나눠요는 why" eq "$(route 'html이랑 js는 왜 파일을 나눠요?')" why
+t "안내: 필요한지 모르겠어요는 why" eq "$(route '함수가 왜 필요한지 모르겠어요')" why
+t "안내: 왜 그런지 모르면 explain" eq "$(route '결과가 왜 그런지 모르겠어요')" explain
+t "안내: 왜 이렇게 써요는 why" eq "$(route '왜 이렇게 써야 해요?')" why
+t "안내: 왜 이렇게 나와요는 why 아님" eq "$(route '결과가 왜 이렇게 나와요?')" ""
+t "안내: 왜 안 돼요는 why 아님" eq "$(route 'CSS가 왜 안 먹혀요?')" ""
+t "안내: 스킬 호출 허용에 why" grep -q '"Skill(why)"' "$HOME/.claude/settings.json"
 t "안내: 짧은 개념 질문은 없음" eq "$(route 'padding이 뭐예요?')" ""
 t "안내: 인사는 없음" eq "$(route '안녕하세요')" ""
 t "안내: 오류 처리 질문은 없음" eq "$(route '오류 처리는 언제 배워요?')" ""

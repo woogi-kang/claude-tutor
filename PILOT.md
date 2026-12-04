@@ -18,7 +18,7 @@
 - [ ] Level1에서 입력 칸에 회색 추천 문장이 안 나오는지(`/config`의 Prompt suggestions가 off)
 - [ ] "로그인 화면 만들어줘"가 막히고 세 줄 안내가 나오는지
 - [ ] "margin이 왜 안 먹어요?"는 그대로 답하는지
-- [ ] `/hint`, `/review 파일`, `/explain`, `/error`, `/quiz 파일`, `/wrapup`, `/commit-help`가 목록에 보이고 동작하는지
+- [ ] `/hint`, `/review 파일`, `/explain`, `/why`, `/error`, `/quiz 파일`, `/wrapup`, `/commit-help`가 목록에 보이고 동작하는지
 - [ ] 오류를 붙여 넣고 `/error`를 치면 핵심 줄을 짚고 질문 하나로 끝나는지(Level1은 고친 코드 없이)
 - [ ] `/quiz 파일`에서 "모르겠어요"라고 답한 문제가 `claude-tutor notes`의 오답노트 수에 잡히는지
 - [ ] `/wrapup`이 먼저 한 줄을 묻고, 답한 뒤 복습 노트를 저장하는지(Level1은 작업 폴더에 파일을 만들지 않음)
