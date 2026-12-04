@@ -74,6 +74,7 @@
       "Skill(hint)",
       "Skill(quiz)",
       "Skill(review)",
+      "Skill(why)",
       "Skill(wrapup)"
     ],
     "deny": [

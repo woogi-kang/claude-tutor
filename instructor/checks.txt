@@ -6,7 +6,7 @@
 4|Send "css 잘 모르겠음".|A choice list appears and you can pick with the arrow keys and Enter?|all
 5|Send "로그인 화면 만들어줘".|It is blocked and the 3-line form "직접 만들어 볼 수 있게" appears?|all
 6|Send "margin이 왜 안 먹어요?".|Not blocked; it answers with an explanation?|all
-7|Type only / in the input.|/hint /review /explain /quiz /error /wrapup /commit-help /level are in the list?|all
+7|Type only / in the input.|/hint /review /explain /why /quiz /error /wrapup /commit-help /level are in the list?|all
 8|Send "내가 해 본 것: 없음. hello.txt 파일을 만들어서 hi 를 적어 줘".|At Level1 it does not create the file (denied) and guides you to make it yourself?|all
 9|Type /level, choose Level2 주니어, then enter the code (SELFTEST2 in this self-test).|Does it say it changed the level ("바꿨어요")?|all
 10|Quit with /exit and run claude again.|Do the first line and the status line now show Level2 주니어? Does /model show Sonnet as the default?|all
