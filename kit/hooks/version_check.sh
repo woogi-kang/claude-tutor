@@ -19,9 +19,8 @@ MSG="claude-tutor $VER · Level${LEVEL} ${LN}"
 REL="https://github.com/woogi-kang/claude-tutor/releases/latest/download"
 if [ -n "$LATEST" ] && [ "$LATEST" != "$VER" ]; then
   # Node.js(npx)가 있으면 npm 명령 하나로 안내해요. 어떻게 설치했든 같은 파일로 바뀌어요.
-  # 짧은 명령(npm install -g claude-tutor)을 넣었으면 그 명령으로 안내해요. 키트 안의 같은 이름 명령과는 다른 파일이에요.
-  SHORT="$(command -v claude-tutor 2>/dev/null)"
-  case "$SHORT" in ""|"$TUTOR_DIR"/*) SHORT="";; esac
+  # 설치가 ~/.local/bin 에 넣은 짧은 명령 claude-tutor 가 있으면 그 명령으로 안내해요.
+  SHORT=""; grep -q 'claude-tutor short command' "$HOME/.local/bin/claude-tutor" 2>/dev/null && SHORT=1
   if [ -n "$SHORT" ]; then
     MSG="$MSG · 새 버전 $LATEST 이 나왔어요. Claude를 /exit 로 끈 뒤 같은 터미널(이 폴더)에서 claude-tutor update 를 실행해 주세요. 단계와 공부 기록은 그대로예요."
   elif command -v npx >/dev/null 2>&1; then

@@ -12,6 +12,8 @@
 # 옵션: --yes 묻지 않기, --screen 화면 점검까지, --no-live claude -p 시험 빼기, --src 폴더 받지 않고 그 폴더 사용
 #       --extra 파일: selftest.ps1 이 돌린 PowerShell 설치 시험 결과(ok|이름|요약, fail|이름|요약, detail|줄)를 보고서에 넣어요
 set -u
+# The short command claude-tutor (~/.local/bin + PATH line) is tested by tools/test_command.sh; here shell files must stay byte-identical.
+export CLAUDE_TUTOR_NO_COMMAND=1
 REPO="${CLAUDE_TUTOR_REPO:-woogi-kang/claude-tutor}"; REF="${CLAUDE_TUTOR_REF:-main}"
 YES=0; SCREEN=0; LIVE=1; SRCDIR=""; EXTRA=""
 while [ $# -gt 0 ]; do

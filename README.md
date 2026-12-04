@@ -6,9 +6,9 @@ claude-tutor는 Claude Code를 정답을 대신 써 주는 도구가 아니라 *
 | 항목 | 내용 |
 | --- | --- |
 | 지원 환경 | macOS 터미널, Windows Git Bash, Windows PowerShell (Windows는 Git 설치 필요) |
-| 설치 방법 | `npx claude-tutor@latest init` (Node.js 18 이상), 또는 `curl`과 `irm` 한 줄 |
+| 설치와 업데이트 | 설치는 `curl` 또는 `irm` 한 줄, 그 뒤로는 `claude-tutor update` |
 | 필요한 것 | Claude Code (없으면 설치 중에 함께 설치) |
-| 바뀌는 곳 | 설치 명령을 실행한 폴더의 `.claude` 폴더만. 전역 `~/.claude`와 셸 설정은 그대로 |
+| 바뀌는 곳 | 설치 명령을 실행한 폴더의 `.claude` 폴더, 짧은 명령 `~/.local/bin/claude-tutor` 하나. 전역 `~/.claude`는 그대로 |
 | 기본 모델 | Sonnet (그 폴더에서 켤 때) |
 | 외부로 보내는 정보 | 없음 (새 버전 확인만 함) |
 
@@ -34,27 +34,19 @@ claude-tutor는 Claude Code를 정답을 대신 써 주는 도구가 아니라 *
    cd ~/practice
    ```
 
-2. 그 자리에서 설치 명령을 실행합니다. Node.js가 있으면 macOS와 Windows 모두 같은 명령입니다(Windows는 Git Bash에서 실행).
-
-   ```bash
-   npx claude-tutor@latest init
-   ```
-
-   처음 실행하면 npx가 `Need to install the following packages: claude-tutor ... Ok to proceed? (y)`라고 묻습니다. `y`를 입력합니다. 설치가 끝나면 짧은 명령 `claude-tutor`를 넣을지 묻습니다(`Add the short command claude-tutor?`). Enter를 누르면 넣고, 그다음부터는 `npx claude-tutor@latest` 대신 `claude-tutor`만 입력하면 됩니다.
-
-   Node.js가 없으면 macOS 터미널이나 Windows Git Bash에서 아래 줄을 실행합니다.
+2. 그 자리에서 설치 명령을 실행합니다. macOS 터미널이나 Windows Git Bash에서는 아래 줄입니다.
 
    ```bash
    curl -fsSL https://github.com/woogi-kang/claude-tutor/releases/latest/download/install.sh | bash
    ```
 
-   Windows PowerShell에서는 `mkdir ~\practice -Force; cd ~\practice`로 이동한 뒤 아래 줄을 실행합니다. 어느 방법이든 실제 설치는 Git Bash가 하므로 Windows는 Git이 먼저 설치되어 있어야 합니다.
+   Windows PowerShell에서는 `mkdir ~\practice -Force; cd ~\practice`로 이동한 뒤 아래 줄을 실행합니다. 실제 설치는 Git Bash가 하므로 Git이 먼저 설치되어 있어야 합니다.
 
    ```powershell
    irm https://github.com/woogi-kang/claude-tutor/releases/latest/download/install.ps1 | iex
    ```
 
-3. `Continue? [y/N]`가 나오면 `y`를 입력합니다. 설치 중 메시지는 Windows 콘솔에서도 깨지지 않도록 영어로 나옵니다.
+3. `Continue? [y/N]`가 나오면 `y`를 입력합니다. 설치 중 메시지는 Windows 콘솔에서도 깨지지 않도록 영어로 나옵니다. 설치하면 짧은 명령 `claude-tutor`도 함께 생깁니다. 끝에 `Open a new terminal`이 보이면 터미널을 새로 열어야 이 명령이 잡힙니다.
 4. 같은 폴더에서 `claude`를 실행합니다. 이 폴더를 신뢰하는지 묻는 창이 뜨면 **Yes**를 고릅니다. Claude Code를 처음 설치했다면 화면 안내대로 로그인합니다.
 5. 맨 위에 다음 줄이 보이면 설치가 끝났습니다.
 
@@ -85,7 +77,7 @@ cd ~/practice
 claude-tutor update
 ```
 
-`claude-tutor update`는 자기 자신도 먼저 최신으로 바꾼 뒤 키트를 업데이트합니다. 하위 폴더에서 실행해도 설치한 폴더를 찾아 업데이트합니다. 짧은 명령을 넣지 않았다면 `npx claude-tutor@latest update`를 입력합니다. 나중에 짧은 명령을 넣으려면 `npx claude-tutor@latest shortcut`을 한 번 실행합니다. Node.js가 없으면 설치 때와 같은 `curl` 줄이나 `irm` 줄을 설치한 폴더에서 다시 실행합니다. 어느 방법으로 설치했든 두 방법 모두 같은 파일로 업데이트됩니다.
+`claude-tutor update`는 가장 새 버전을 받아 키트와 `claude-tutor` 명령까지 함께 바꿉니다. 하위 폴더에서 실행해도 설치한 폴더를 찾아 업데이트합니다. 설치 때와 같은 `curl` 줄이나 `irm` 줄을 설치한 폴더에서 다시 실행해도 같습니다.
 
 ## 무엇이 달라지나
 
@@ -182,17 +174,21 @@ Claude는 설명에 그림을 함께 씁니다. 기본은 채팅 안 그림이�
 
 ## 터미널 명령
 
-설치한 폴더나 그 아래 폴더에서 실행합니다. 맥 터미널이나 Git Bash에서 실행합니다. 짧은 명령을 넣지 않았다면 `claude-tutor` 자리에 `npx claude-tutor@latest`를 적습니다.
+설치한 폴더나 그 아래 폴더에서 실행합니다. 맥 터미널, Git Bash, PowerShell 어디서나 같은 명령입니다.
 
 | 명령 | 하는 일 |
 | --- | --- |
 | `claude-tutor update` | 최신 버전으로 업데이트 |
 | `claude-tutor level` | 지금 단계 표시. `claude-tutor level 2 코드`로 올리고 `level 1`로 내림 |
-| `claude-tutor doctor` | Node.js, Git Bash, Claude Code, 설치 상태를 한 번에 점검 |
-| `claude-tutor status` | 버전과 단계를 한 줄로 표시 |
+| `claude-tutor doctor` | 설치 상태를 자세히 점검 |
+| `claude-tutor status` | 버전과 단계를 한 줄로 표시. 강사가 확인을 요청할 때 보여 줌 |
+| `claude-tutor focus 15` | 15분 동안 Claude에게 질문을 보낼 수 없음. `focus 0`으로 끝냄 |
+| `claude-tutor notes` | 오답노트 수와 최근 복습 노트 표시 |
+| `claude-tutor link` | 새로 만든 하위 폴더에서도 튜터가 켜지게 설정 복사 |
 | `claude-tutor uninstall` | 키트 제거 |
+| `claude-tutor init` | 지금 폴더에 새로 설치. 다른 수업 폴더를 하나 더 만들 때 씀 |
 
-Node.js가 없으면 아래처럼 키트 안의 명령을 경로로 실행합니다. 하는 일은 같습니다.
+`claude-tutor`가 잡히지 않는 터미널에서는 아래처럼 키트 안의 명령을 경로로 실행합니다. 하는 일은 같습니다.
 
 | 명령 | 하는 일 |
 | --- | --- |
@@ -218,9 +214,8 @@ Node.js가 없으면 아래처럼 키트 안의 명령을 경로로 실행합니
 | 증상 | 해결 |
 | --- | --- |
 | `claude command not found` | 맥은 `brew install --cask claude-code`, 윈도우는 `winget install --id Anthropic.ClaudeCode -e`로 Claude Code를 설치하고 새 터미널에서 다시 실행합니다 |
-| PowerShell에서 스크립트를 실행할 수 없다는 메시지가 나옴 | Git Bash에서 같은 명령을 실행합니다. `npx`는 PowerShell 대신 `npx.cmd`로 적어도 됩니다 |
-| `npx: command not found` | Node.js를 설치합니다(맥 `brew install node`, 윈도우 `winget install -e --id OpenJS.NodeJS.LTS`). 또는 `curl` 줄로 설치합니다 |
-| `claude-tutor: command not found` | 짧은 명령을 넣지 않은 것입니다. `npx claude-tutor@latest shortcut`을 실행하거나 `npx claude-tutor@latest update`처럼 적습니다 |
+| PowerShell에서 스크립트를 실행할 수 없다는 메시지가 나옴 | Git Bash에서 `curl` 명령으로 설치합니다 |
+| `claude-tutor: command not found` | 터미널을 새로 열고 다시 실행합니다. 그래도 안 되면 설치한 폴더에서 설치 한 줄을 다시 실행하고 새 터미널을 엽니다 |
 | `not installed in this folder or above it` | 설치한 수업 폴더로 이동해서 다시 실행합니다 |
 | `Git Bash not found` | `winget install --id Git.Git -e`로 Git을 설치하고 새 창에서 다시 실행합니다 |
 | `Install stopped: you are in your home folder` | 수업 폴더를 만들고 그 안으로 이동한 뒤 다시 실행합니다 |
@@ -230,7 +225,7 @@ Node.js가 없으면 아래처럼 키트 안의 명령을 경로로 실행합니
 | 한글 글자 사이가 벌어져 보임 | 한글이 들어 있는 고정폭 글꼴(예: D2Coding)로 터미널 글꼴을 바꿉니다 |
 | 평범한 질문인데 양식이 나옴 | 그 문장을 질문방에 알려 주십시오 |
 | 브라우저 그림이 열리지 않음 | Claude가 알려 준 `.claude/tutor/viz/viz-날짜-시각.html` 파일을 브라우저로 직접 엽니다. VS Code에서는 파일을 오른쪽 클릭해 `Reveal in Finder`(윈도우는 `Reveal in File Explorer`)로 찾습니다 |
-| 그 밖의 문제 | 설치한 폴더에서 `claude-tutor doctor`(Node.js가 없으면 `bash .claude/tutor/bin/claude-tutor check`)를 실행하고 결과를 질문방에 붙여 넣습니다 |
+| 그 밖의 문제 | 설치한 폴더에서 `claude-tutor doctor`(명령이 잡히지 않으면 `bash .claude/tutor/bin/claude-tutor check`)를 실행하고 결과를 질문방에 붙여 넣습니다 |
 
 ## 지우기
 
@@ -240,11 +235,11 @@ Node.js가 없으면 아래처럼 키트 안의 명령을 경로로 실행합니
 claude-tutor uninstall
 ```
 
-짧은 명령까지 지우려면 이어서 `npm uninstall -g claude-tutor`를 실행합니다.
+마지막 수업 폴더에서 지우면 `claude-tutor` 명령과 설치 때 더한 PATH 설정도 함께 지웁니다.
 
-Node.js가 없으면 `bash .claude/tutor/uninstall.sh`를 실행합니다.
+명령이 잡히지 않으면 `bash .claude/tutor/uninstall.sh`를 실행합니다.
 
-그 폴더의 `.claude` 안 키트 파일을 지우고, 설치 전에 있던 파일은 되돌립니다. 전역 `~/.claude`는 처음부터 건드리지 않았으므로 그대로입니다. 오답노트나 복습 노트가 있으면 그 폴더의 `claude-tutor-notes-날짜/`로 옮겨 남깁니다. `bash .claude/tutor/uninstall.sh`로 지우면 남길지 먼저 묻습니다.
+그 폴더의 `.claude` 안 키트 파일을 지우고, 설치 전에 있던 파일은 되돌립니다. 전역 `~/.claude`는 처음부터 건드리지 않았으므로 그대로입니다. 오답노트나 복습 노트가 있으면 남길지 먼저 묻고, 남기면 그 폴더의 `claude-tutor-notes-날짜/`로 옮깁니다.
 
 ## 강사와 매니저용
 

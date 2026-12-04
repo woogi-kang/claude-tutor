@@ -38,9 +38,8 @@ wp() { if command -v cygpath >/dev/null 2>&1; then cygpath -m "$1"; else printf 
 CLI="$(wp "$W/pkg/node_modules/claude-tutor/cli/claude-tutor.js")"
 t "패키지 설치" test -f "$CLI"
 ct() { node "$CLI" "$@" 2>&1; }
-# 시험에서는 npm 서버의 최신 버전을 보지 않아요(빈 값 = 확인 안 함). 짧은 명령 설치는 임시 폴더로 보내요.
+# 시험에서는 npm 서버의 최신 버전을 보지 않아요(빈 값 = 확인 안 함).
 export CLAUDE_TUTOR_LATEST=""
-export NPM_CONFIG_PREFIX="$(wp "$W/g")"; mkdir -p "$W/g"
 export HOME="$W/Kim Minsu"; export USERPROFILE="$(wp "$HOME")"
 mkdir -p "$HOME/.claude"; echo '{"model":"opus"}' > "$HOME/.claude/settings.json"
 PR="$HOME/practice"; mkdir -p "$PR/ch12"; echo 'print("hi")' > "$PR/main.py"
@@ -86,27 +85,7 @@ t "update 로 0.1.1" [ "$(cat "$PR/.claude/tutor/VERSION")" = 0.1.1 ]
 t "update 뒤 새 CLAUDE.md" grep -q 'npm 새 버전 표시' "$PR/.claude/CLAUDE.md"
 t "update 뒤 단계 그대로" [ "$(cat "$PR/.claude/tutor/level")" = 2 ]
 
-# 5. 짧은 명령: npm install -g 로 넣은 claude-tutor 를 PATH 에서 바로 써요.
-#    윈도우는 npm 폴더 바로 아래, 맥과 리눅스는 bin 아래에 명령이 생겨요.
-( cd "$W" && npm install -g -q --no-audit --no-fund "$TGZ" >/dev/null 2>&1 )
-export PATH="$W/g/bin:$W/g:$PATH"
-t "짧은 명령이 PATH 에 있어요" command -v claude-tutor
-OUT="$(cd "$PR/ch12" && claude-tutor status 2>&1)"
-t "claude-tutor status (하위 폴더)" has "$OUT" "claude-tutor 0.1.1"
-OUT="$(cd "$PR" && claude-tutor doctor 2>&1)"
-t "doctor 가 짧은 명령을 알아봐요" has "$OUT" 'short command added'
-OUT="$(cd "$PR/ch12" && CLAUDE_TUTOR_LATEST="$PV" claude-tutor update 2>&1)"
-t "최신이면 바로 update" has "$OUT" 'claude-tutor update'
-t "update 뒤에도 설치 그대로" [ "$(cat "$PR/.claude/tutor/VERSION")" = "$PV" ]
-echo "9.9.9" > "$W/LATEST"
-VC="$(TUTOR_DIR="$PR/.claude/tutor" TUTOR_LATEST_URL="$(fileurl "$W/LATEST")" bash "$PR/.claude/tutor/hooks/version_check.sh" 2>/dev/null)"
-t "새 버전 안내가 claude-tutor update" has "$VC" 'claude-tutor update 를'
-PR2="$HOME/practice2"; mkdir -p "$PR2"
-OUT="$(cd "$PR2" && claude-tutor init --yes 2>&1)"
-t "짧은 명령이 있으면 끝 안내도 claude-tutor update" has "$OUT" 'run:  claude-tutor update'
-OUT="$(cd "$PR2" && claude-tutor uninstall --yes 2>&1)"; rmdir "$PR2" 2>/dev/null
-
-# 6. 제거: 수업 폴더는 설치 전과 같고, 전역 ~/.claude 는 처음부터 그대로예요.
+# 5. 제거: 수업 폴더는 설치 전과 같고, 전역 ~/.claude 는 처음부터 그대로예요.
 OUT="$(cd "$PR" && ct level 1)"
 OUT="$(cd "$PR" && ct uninstall --yes)"
 t "uninstall" no test -d "$PR/.claude"

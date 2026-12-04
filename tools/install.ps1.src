@@ -82,7 +82,7 @@ if (Test-Path (Join-Path $full ".claude\tutor\VERSION")) {
   Write-Host "  Your level and study notes are kept."
 } else {
   Write-Host ("Installing claude-tutor into this folder: " + $full)
-  Write-Host "  The tutor is on only when you run claude in this folder. ~\.claude and shell settings are not touched."
+  Write-Host "  The tutor is on only when you run claude in this folder. ~\.claude is not touched; the short command claude-tutor goes in ~\.local\bin."
 }
 # Git Bash started from PowerShell cannot read answers, so ask here and pass --yes.
 # CLAUDE_TUTOR_YES=1 skips the question (same as install.sh; used by the Windows test).

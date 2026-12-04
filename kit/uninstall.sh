@@ -60,6 +60,7 @@ if [ -f "$TUTOR_DIR/created_files" ]; then
 fi
 
 PROJ="$(cat "$TUTOR_DIR/project" 2>/dev/null)"
+CMDSH="$(cat "$TUTOR_DIR/command.sh" 2>/dev/null)"
 # Ask whether to keep study notes (wrong answers, recaps, log). --yes keeps them.
 MEM="$TUTOR_DIR/memory"
 # log.tsv alone is not kept. Ask only when wrong.md or recaps exist; when kept, log.tsv goes along.
@@ -82,6 +83,8 @@ else
   rm -rf "$TUTOR_DIR"
 fi
 if [ -n "$PROJ" ]; then
+  # The short command goes too when this was the last class folder (command.sh was read before tutor/ was removed).
+  [ -n "${CMDSH:-}" ] && bash -c "$CMDSH" _ remove "$PROJ"
   # Remove only empty folders the kit made; keep any with other files.
   rmdir "$CLAUDE_HOME/skills" "$CLAUDE_HOME/output-styles" "$CLAUDE_HOME" 2>/dev/null
   echo "claude-tutor removed from $PROJ."

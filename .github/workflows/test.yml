@@ -44,6 +44,8 @@ jobs:
         run: bash tools/test_platform.sh
       - name: npm CLI 시험
         run: bash tools/test_npm.sh
+      - name: 짧은 명령 시험 (claude-tutor, PATH 줄, 마지막 제거 때 되돌리기)
+        run: bash tools/test_command.sh
       - name: 키트 시험
         run: bash tools/test_kit.sh
       - name: 전체 흐름 시험

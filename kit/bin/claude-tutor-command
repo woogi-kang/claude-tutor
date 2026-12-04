@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# claude-tutor short command (install.sh puts this file in ~/.local/bin as "claude-tutor").
+# It finds the class folder from the current folder upward and runs that folder's kit command:
+#   claude-tutor update | status | check | doctor | level N CODE | notes | focus MIN | link | uninstall
+#   claude-tutor init    install into the current folder (same as the install one-liner)
+# Messages are English and this file is ASCII only: a Windows console may not show Korean.
+REPO="${CLAUDE_TUTOR_REPO:-woogi-kang/claude-tutor}"
+REL="https://github.com/$REPO/releases/latest/download"
+HOMEP="$(cd "$HOME" 2>/dev/null && pwd)"
+
+find_root() {
+  local d; d="$(pwd)"
+  while [ -n "$d" ] && [ "$d" != "/" ]; do
+    if [ "$d" != "$HOMEP" ] && [ -f "$d/.claude/tutor/VERSION" ]; then printf '%s' "$d"; return 0; fi
+    d="$(dirname "$d")"
+  done
+  return 1
+}
+install_here() {  # $@ = install.sh options
+  if [ -n "${CLAUDE_TUTOR_SRC:-}" ] && [ -f "$CLAUDE_TUTOR_SRC/install.sh" ]; then bash "$CLAUDE_TUTOR_SRC/install.sh" "$@"; return; fi
+  command -v curl >/dev/null 2>&1 || { echo "curl is missing. Download install.sh from https://github.com/$REPO/releases and run: bash install.sh"; return 1; }
+  curl -fsSL "$REL/install.sh" | bash -s -- "$@"
+}
+help() {
+  cat <<'EOF'
+claude-tutor: run it in your class folder (or any folder below it)
+  claude-tutor update          update to the newest version (level and study notes are kept)
+  claude-tutor status          version and level in one line
+  claude-tutor check           check the install (doctor does the same)
+  claude-tutor level           show the level; claude-tutor level 2 CODE raises it with the class code
+  claude-tutor notes           wrong answers and recaps
+  claude-tutor focus 15        no questions to Claude for 15 minutes (focus 0 ends it)
+  claude-tutor link            set up new subfolders too
+  claude-tutor uninstall       remove the kit from this class folder
+  claude-tutor init            install into the current folder
+EOF
+}
+
+CMD="${1:-help}"
+case "$CMD" in
+  help|-h|--help) help; exit 0;;
+  init|install) shift; install_here "$@"; exit $?;;
+esac
+ROOT="$(find_root)" || {
+  echo "claude-tutor is not installed in this folder or above it."
+  echo "  Go into your class folder (cd ~/practice) and run the command again, or install here with: claude-tutor init"
+  exit 1
+}
+export TUTOR_DIR="$ROOT/.claude/tutor" CLAUDE_HOME="$ROOT/.claude"
+case "$CMD" in
+  update|upgrade) shift; install_here --update --yes --project "$ROOT"; exit $?;;
+  doctor) shift; set -- check "$@";;
+  version|-v|--version) cat "$TUTOR_DIR/VERSION"; exit 0;;
+esac
+exec bash "$TUTOR_DIR/bin/claude-tutor" "$@"

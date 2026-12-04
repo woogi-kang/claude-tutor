@@ -12,6 +12,8 @@
 # The report (in Korean) is written by selftest.sh to %USERPROFILE%\claude-tutor-selftest-*.txt
 param([switch]$Yes, [switch]$Screen, [switch]$NoLive)
 $ErrorActionPreference = "Continue"
+# The short command claude-tutor is tested by tools/test_command.sh; here shell files and PATH must stay as they were.
+$env:CLAUDE_TUTOR_NO_COMMAND = "1"
 try { [Console]::OutputEncoding = [Text.Encoding]::UTF8 } catch {}
 $repo = if ($env:CLAUDE_TUTOR_REPO) { $env:CLAUDE_TUTOR_REPO } else { "woogi-kang/claude-tutor" }
 $ref = if ($env:CLAUDE_TUTOR_REF) { $env:CLAUDE_TUTOR_REF } else { "main" }
