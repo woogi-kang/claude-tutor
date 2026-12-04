@@ -1,4 +1,4 @@
-# 배운 범위 (챕터 01~72, 2026-12-03 기준)
+# 배운 범위 (챕터 01~72, 2026-12-04 기준)
 
 챕터 번호를 말할 때는 줄 맨 앞 '챕터 N'의 숫자를 그대로 써요.
 
@@ -79,15 +79,21 @@
 - JavaScript 배열의 다양한 기능(메서드 모음) (2026-12-03 수업)
 - JSON, 직렬화(JSON.stringify)와 역직렬화(JSON.parse) (2026-12-03 수업)
 - JavaScript 객체({ 키: 값 }) (2026-12-03 수업)
+- JavaScript DOM(document.querySelector로 요소 찾기, textContent와 classList로 화면 바꾸기, 요소 만들어 붙이기) (2026-12-04 수업)
+- JavaScript 이벤트(addEventListener로 클릭, 입력, 제출에 반응하기) (2026-12-04 수업)
+- JavaScript 예외 처리(try, catch, finally, throw new Error()로 오류 만들기) (2026-12-04 수업)
+- JavaScript 펼치기 ...(배열과 객체 펼치기, 복사, 이어 붙이기) (2026-12-04 수업)
+- JavaScript 옵셔널 체이닝 ?.과 null 병합 연산자 ?? (2026-12-04 수업)
+- JavaScript 동기와 비동기(setTimeout, 콜백, Promise, async와 await) (2026-12-04 수업)
 
 ## 아직 안 배운 것 (배우는 챕터)
 - flex와 grid (미정)
 - 반응형 화면(미디어 쿼리) (미정)
-- JavaScript 클래스(class, constructor, new)와 this 자세히(콜백 안의 this 등), Promise와 async, DOM과 이벤트 자세히 (미정)
-- try/except 예외 처리 (미정)
+- JavaScript 클래스(class, constructor, new)와 this 자세히(콜백 안의 this 등) (미정)
+- 파이썬 try/except 예외 처리 (미정)
 - 타입 힌트 (미정)
 - 제너레이터와 yield (미정)
-- async와 await (미정)
+- 파이썬 async와 await (미정)
 - dataclass, classmethod, staticmethod (미정)
 - *args와 **kwargs (미정)
 - 재귀 함수 (미정)

@@ -22,5 +22,29 @@
   {
     "name": "JavaScript 객체({ 키: 값 })",
     "date": "2026-12-03"
+  },
+  {
+    "name": "JavaScript DOM(document.querySelector로 요소 찾기, textContent와 classList로 화면 바꾸기, 요소 만들어 붙이기)",
+    "date": "2026-12-04"
+  },
+  {
+    "name": "JavaScript 이벤트(addEventListener로 클릭, 입력, 제출에 반응하기)",
+    "date": "2026-12-04"
+  },
+  {
+    "name": "JavaScript 예외 처리(try, catch, finally, throw new Error()로 오류 만들기)",
+    "date": "2026-12-04"
+  },
+  {
+    "name": "JavaScript 펼치기 ...(배열과 객체 펼치기, 복사, 이어 붙이기)",
+    "date": "2026-12-04"
+  },
+  {
+    "name": "JavaScript 옵셔널 체이닝 ?.과 null 병합 연산자 ??",
+    "date": "2026-12-04"
+  },
+  {
+    "name": "JavaScript 동기와 비동기(setTimeout, 콜백, Promise, async와 await)",
+    "date": "2026-12-04"
   }
 ]
