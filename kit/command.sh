@@ -17,12 +17,27 @@ CMD="$BIN/claude-tutor"
 WIN=0; case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) WIN=1;; esac
 
 # Windows: the user PATH lives in the registry. PowerShell reads and writes it; the folder goes in as C:\...
-winpath() {  # $1 = add|remove, $2 = folder (C:\...)
-  WP_ACT="$1" WP_DIR="$2" powershell.exe -NoProfile -NonInteractive -Command '
-    $d = $env:WP_DIR; $p = [Environment]::GetEnvironmentVariable("Path", "User"); if (-not $p) { $p = "" }
+# The value before our change is kept in a file, so remove can put back the exact same text.
+winpath() {  # $1 = add|remove, $2 = folder (C:\...), $3 = file for the old value (C:\...)
+  WP_ACT="$1" WP_DIR="$2" WP_OLD="$3" powershell.exe -NoProfile -NonInteractive -Command '
+    $d = $env:WP_DIR; $p = [Environment]::GetEnvironmentVariable("Path", "User"); if ($null -eq $p) { $p = "" }
     $parts = @($p -split ";" | Where-Object { $_ -ne "" })
-    if ($env:WP_ACT -eq "add") { if ($parts -notcontains $d) { $parts += $d; [Environment]::SetEnvironmentVariable("Path", ($parts -join ";"), "User"); "added" } }
-    else { $n = @($parts | Where-Object { $_ -ne $d }); if ($n.Count -ne $parts.Count) { [Environment]::SetEnvironmentVariable("Path", ($n -join ";"), "User"); "removed" } }' 2>/dev/null | tr -d '\r'
+    if ($env:WP_ACT -eq "add") {
+      if ($parts -notcontains $d) {
+        [IO.File]::WriteAllText($env:WP_OLD, $p, (New-Object Text.UTF8Encoding($false)))
+        $n = if ($p -eq "" -or $p.EndsWith(";")) { $p + $d } else { $p + ";" + $d }
+        [Environment]::SetEnvironmentVariable("Path", $n, "User"); "added"
+      }
+    } else {
+      $n = @($parts | Where-Object { $_ -ne $d })
+      if ($n.Count -ne $parts.Count) {
+        $old = if (Test-Path $env:WP_OLD) { [IO.File]::ReadAllText($env:WP_OLD) } else { $null }
+        $oldParts = if ($null -ne $old) { @($old -split ";" | Where-Object { $_ -ne "" }) } else { $null }
+        # Nothing else changed since install: the exact old text. Otherwise only our folder comes out.
+        if ($null -ne $old -and (($oldParts -join ";") -eq ($n -join ";"))) { $v = $old } else { $v = ($n -join ";") }
+        [Environment]::SetEnvironmentVariable("Path", $v, "User"); "removed"
+      }
+    }' 2>/dev/null | tr -d '\r'
 }
 mkdir_track() {  # make a folder and remember it if we made it, so remove can take it back
   [ -d "$1" ] && return 0
@@ -52,7 +67,7 @@ add)
   # PATH: nothing to do if ~/.local/bin is already there (the Claude Code installer often adds it).
   case ":$PATH:" in *":$BIN:"*|*":$BIN/:"*) exit 0;; esac
   if [ "$WIN" = 1 ]; then
-    [ "$(winpath add "$(cygpath -w "$BIN")")" = added ] && echo 1 > "$STATE/winpath"
+    [ "$(winpath add "$(cygpath -w "$BIN")" "$(cygpath -w "$STATE/winpath_old")")" = added ] && echo 1 > "$STATE/winpath"
   else
     RC="$HOME/.bashrc"; case "${SHELL:-}" in *zsh*) RC="$HOME/.zshrc";; esac
     if ! grep -q '# claude-tutor command begin' "$RC" 2>/dev/null; then
@@ -72,7 +87,7 @@ remove)
   while IFS= read -r d; do [ -f "$d/.claude/tutor/VERSION" ] && [ "$d" != "$PROJ" ] && exit 0; done < "$STATE/folders"
   # Last class folder: take everything back.
   grep -q 'claude-tutor short command' "$CMD" 2>/dev/null && rm -f "$CMD" "$CMD.cmd"
-  if [ -f "$STATE/winpath" ]; then winpath remove "$(cygpath -w "$BIN")" >/dev/null; fi
+  if [ -f "$STATE/winpath" ]; then winpath remove "$(cygpath -w "$BIN")" "$(cygpath -w "$STATE/winpath_old")" >/dev/null; fi
   if [ -f "$STATE/rc_files" ]; then
     while IFS= read -r rc; do
       [ -f "$rc" ] || continue

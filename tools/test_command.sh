@@ -14,6 +14,7 @@ P=0; F=0
 t() { local name="$1"; shift; if "$@" >/dev/null 2>&1; then P=$((P+1)); echo "통과  $name"; else F=$((F+1)); echo "실패  $name"; fi; }
 no() { ! "$@"; }
 has() { printf '%s' "$1" | grep -q -- "$2"; }
+hasF() { printf '%s' "$1" | grep -qF -- "$2"; }
 snap() { ( cd "$1" && find . -type f 2>/dev/null | LC_ALL=C sort | while IFS= read -r f; do printf '%s %s\n' "$(sha256 "$f" | cut -c1-16)" "$f"; done ); }
 WIN=0; case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) WIN=1;; esac
 userpath() { powershell.exe -NoProfile -Command '[Environment]::GetEnvironmentVariable("Path","User")' 2>/dev/null | tr -d '\r'; }
@@ -32,7 +33,7 @@ t "끝 안내가 claude-tutor update" has "$OUT" 'run:  claude-tutor update'
 t "새 터미널 안내" has "$OUT" 'Open a new terminal'
 if [ "$WIN" = 1 ]; then
   t "윈도우 PowerShell 용 claude-tutor.cmd" test -f "$CT.cmd"
-  t "사용자 PATH 에 ~/.local/bin" has "$(userpath)" "$(cygpath -w "$HOME/.local/bin")"
+  t "사용자 PATH 에 ~/.local/bin" hasF "$(userpath)" "$(cygpath -w "$HOME/.local/bin")"
   t ".zshrc 는 그대로 (윈도우는 사용자 PATH)" no grep -q 'claude-tutor command' "$HOME/.zshrc"
 else
   t ".zshrc 에 PATH 한 줄" grep -q 'claude-tutor command begin' "$HOME/.zshrc"
@@ -59,7 +60,7 @@ OUT="$(cd "$PR/ch12" && CLAUDE_TUTOR_SRC="$W/src2" bash "$CT" update 2>&1)"
 t "claude-tutor update 로 0.9.0" [ "$(cat "$PR/.claude/tutor/VERSION")" = 0.9.0 ]
 t "update 뒤 새 CLAUDE.md" grep -q '짧은 명령 새 버전' "$PR/.claude/CLAUDE.md"
 t "update 뒤 단계 그대로" [ "$(cat "$PR/.claude/tutor/level")" = 2 ]
-t "update 는 PATH 줄을 두 번 넣지 않아요" [ "$(grep -c 'claude-tutor command begin' "$HOME/.zshrc" 2>/dev/null || echo 0)" -le 1 ]
+t "update 는 PATH 줄을 두 번 넣지 않아요" [ "$(grep -c 'claude-tutor command begin' "$HOME/.zshrc" 2>/dev/null; true)" -le 1 ]
 echo "9.9.9" > "$W/LATEST"
 VC="$(TUTOR_DIR="$PR/.claude/tutor" TUTOR_LATEST_URL="$(fileurl "$W/LATEST")" bash "$PR/.claude/tutor/hooks/version_check.sh" 2>/dev/null)"
 t "새 버전 안내가 claude-tutor update" has "$VC" 'claude-tutor update 를'
@@ -77,7 +78,10 @@ rmdir "$PR2" 2>/dev/null
 t "홈 폴더가 설치 전과 글자까지 같아요" [ "$(snap "$HOME")" = "$BEFORE" ]
 [ "$(snap "$HOME")" = "$BEFORE" ] || diff <(echo "$BEFORE") <(snap "$HOME")
 t "~/.local 폴더도 남기지 않아요" no test -d "$HOME/.local"
-[ "$WIN" = 1 ] && t "사용자 PATH 도 설치 전과 같아요" [ "$(userpath)" = "$UPATH" ]
+if [ "$WIN" = 1 ]; then
+  t "사용자 PATH 도 설치 전과 같아요" [ "$(userpath)" = "$UPATH" ]
+  [ "$(userpath)" = "$UPATH" ] || printf 'before: %s\nafter:  %s\n' "$UPATH" "$(userpath)"
+fi
 
 # 남의 같은 이름 프로그램은 건드리지 않아요.
 mkdir -p "$HOME/.local/bin"; printf '#!/bin/sh\necho other\n' > "$CT"
