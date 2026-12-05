@@ -8,6 +8,8 @@ VER="$1"; NOTE="${2:-}"
 # 파이썬이 없으면(강사 PC 시험) 레포에 올라간 learned.md 와 단계 설정을 그대로 써요.
 if [ -n "$PY" ]; then "$PY" tools/build_learned.py; "$PY" tools/build_errors.py || echo "errors.md 는 레포에 있는 것을 써요."; "$PY" tools/gen_levels.py; fi
 echo "$VER" > VERSION
+# npm 패키지 버전도 같이 맞춰요. 같은 번호로 GitHub 릴리스와 npm 에 올라가요.
+perl -0pi -e 's/"version":\s*"[^"]*"/"version": "'"$VER"'"/' package.json
 [ -n "$NOTE" ] && printf '%s\n' "$NOTE" > CHANGES.txt
 rm -rf dist; mkdir -p dist/claude-tutor
 cp -R kit install.sh VERSION LICENSE learned.md errors.md progress.json dist/claude-tutor/

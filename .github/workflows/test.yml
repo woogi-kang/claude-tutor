@@ -42,6 +42,10 @@ jobs:
         run: LC_ALL=C bash tools/probe_hooks.sh
       - name: 플랫폼 시험
         run: bash tools/test_platform.sh
+      - name: npm CLI 시험
+        run: bash tools/test_npm.sh
+      - name: 짧은 명령 시험 (claude-tutor, PATH 줄, 마지막 제거 때 되돌리기)
+        run: bash tools/test_command.sh
       - name: 키트 시험
         run: bash tools/test_kit.sh
       - name: 전체 흐름 시험
@@ -61,6 +65,19 @@ jobs:
       - name: install.ps1 시험
         shell: cmd
         run: ${{ matrix.ps }} -NoProfile -ExecutionPolicy Bypass -File tools\test_ps1.ps1
+
+  npm-windows:
+    name: Windows npm CLI (${{ matrix.ps }})
+    strategy:
+      fail-fast: false
+      matrix:
+        ps: [powershell, pwsh]
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: npm CLI 를 PowerShell 에서 (node 가 Git Bash 를 스스로 찾아요)
+        shell: cmd
+        run: ${{ matrix.ps }} -NoProfile -ExecutionPolicy Bypass -File tools\test_npm.ps1
 
   selftest-windows:
     name: Windows 강사용 셀프 테스트 (selftest.ps1)

@@ -2,7 +2,7 @@
 
 강사와 매니저가 알아 둘 내용을 모았습니다. 학습자용 안내는 [README](../README.md)에 있습니다.
 
-수업 전에는 자기 PC에서 키트 전체를 점검합니다. 학습자와 같은 방법으로 홈 아래 임시 수업 폴더에 들어가 키트를 설치하고, hook과 상태줄, 학습 명령, `/level`, 업데이트를 확인한 뒤 그 폴더를 지웁니다. 전역 `~/.claude`와 셸 설정이 처음과 바이트까지 같은지도 확인합니다.
+수업 전에는 자기 PC에서 키트 전체를 점검합니다. 학습자와 같은 방법으로 홈 아래 임시 수업 폴더에 들어가 키트를 설치하고, hook과 상태줄, 학습 명령, `/level`, 업데이트를 확인한 뒤 그 폴더를 지웁니다. 전역 `~/.claude`와 셸 설정이 처음과 바이트까지 같은지도 확인합니다. 셀프 테스트는 짧은 명령을 만들지 않고 돌립니다(짧은 명령은 `tools/test_command.sh`가 시험합니다).
 
 | 항목 | 내용 |
 | --- | --- |
@@ -188,7 +188,7 @@ Result: all passed (40).
 bash install.sh --project ~/tutor-test
 ```
 
-- 키트 파일은 `~/tutor-test/.claude/` 안에만 생깁니다. 전역 `~/.claude`와 셸 설정(PATH)은 고치지 않습니다.
+- 키트 파일은 `~/tutor-test/.claude/` 안에만 생깁니다. 전역 `~/.claude`는 고치지 않습니다. 짧은 명령 `claude-tutor`는 따로 생깁니다(아래 "짧은 명령 claude-tutor").
 - 폴더가 홈 아래에 있으면 설정 파일 안의 경로를 `~/tutor-test/.claude/...` 모양으로 적습니다. 그래서 Windows 사용자 이름에 띄어쓰기가 있어도(`C:\Users\Kim Minsu`) 설치됩니다. 홈 다음부터의 폴더 이름에 띄어쓰기가 있으면 설치하지 않습니다.
 - 홈 폴더 자체, `~/.claude` 안, 이미 키트가 깔린 폴더의 하위 폴더에는 설치하지 않습니다.
 - 그 폴더에서 `claude`를 처음 실행하면 폴더를 신뢰할지 묻는 창이 뜹니다. 신뢰해야 폴더 설정의 허용 목록이 적용되어 `/level`과 공부 기록이 동작합니다.
@@ -203,6 +203,12 @@ Windows PowerShell에서는 내려받은 키트 폴더에서 아래처럼 실행
 .\install.ps1 -Project C:\tutor-test
 ```
 
+npm 패키지로도 같은 일을 합니다. 실행한 폴더가 아닌 곳에 설치하려면 `--project`를 붙입니다.
+
+```bash
+npx claude-tutor@latest init --project ~/tutor-test
+```
+
 예전 방식인 전역 설치(`--global`)는 시험용으로만 남아 있고 안내하지 않습니다.
 
 스크립트 내용을 먼저 확인하려면 내려받아 읽어 본 뒤 수업 폴더에서 실행합니다.
@@ -211,6 +217,37 @@ Windows PowerShell에서는 내려받은 키트 폴더에서 아래처럼 실행
 curl -fsSLO https://github.com/woogi-kang/claude-tutor/releases/latest/download/install.sh
 bash install.sh
 ```
+
+## 짧은 명령 claude-tutor
+
+설치 한 줄(`curl`, `irm`, `npx` 모두)은 묻지 않고 `~/.local/bin/claude-tutor`를 만듭니다. 수업 폴더나 그 아래 폴더에서 `claude-tutor update`, `claude-tutor level 2 코드`처럼 씁니다. 이 명령은 지금 폴더에서 위로 올라가며 `.claude/tutor/VERSION`이 있는 수업 폴더를 찾아 그 폴더의 키트 명령을 실행합니다. `update`는 최신 릴리스의 `install.sh`를 받아 실행하므로 명령 파일도 함께 새것이 됩니다.
+
+| 항목 | 내용 |
+| --- | --- |
+| 명령 파일 | `~/.local/bin/claude-tutor`(bash 스크립트, 원본은 `kit/bin/claude-tutor-command`). Windows는 PowerShell과 cmd용 `claude-tutor.cmd`가 하나 더 생기고 Git Bash로 같은 스크립트를 실행합니다 |
+| PATH | `~/.local/bin`이 이미 PATH에 있으면 아무것도 고치지 않습니다(Claude Code 설치 프로그램이 넣어 두는 경우가 많습니다). 없으면 맥과 리눅스는 `~/.zshrc`(zsh)나 `~/.bashrc`에 표시 줄로 감싼 한 줄을, Windows는 사용자 PATH에 그 폴더를 더합니다. 새 터미널부터 잡힙니다 |
+| 여러 수업 폴더 | 명령은 하나를 같이 씁니다. 설치한 폴더 목록은 `~/.local/share/claude-tutor/folders`에 둡니다 |
+| 지우기 | 마지막 수업 폴더를 지울 때 명령 파일, 더한 PATH 줄, 만든 폴더까지 거둬서 홈 폴더를 설치 전과 같게 되돌립니다 |
+| 같은 이름 | 남이 만든 `~/.local/bin/claude-tutor`가 있으면 건드리지 않고 안내만 합니다 |
+| 끄기 | 환경 변수 `CLAUDE_TUTOR_NO_COMMAND=1`이면 만들지 않습니다(셸 파일 비교 시험용) |
+
+## npm 명령
+
+`npx claude-tutor` 명령은 Node.js로 동작하는 얇은 껍데기입니다. 패키지 안에 키트 파일과 `install.sh`가 그대로 들어 있고, 실제 설치는 `curl` 한 줄과 같은 `install.sh`가 합니다. 그래서 어느 방법으로 설치했든 같은 파일이 생기고, 서로 다른 방법으로 업데이트해도 됩니다.
+
+| 명령 | 하는 일 |
+| --- | --- |
+| `init [--yes] [--project 폴더]` | 실행한 폴더(또는 지정한 폴더)에 설치. 이미 설치된 폴더면 업데이트 |
+| `update` | npm의 최신 버전이 자기보다 새것이면 `npx claude-tutor@latest`로 넘겨줌. 그다음 지금 폴더나 그 위 폴더에서 설치 폴더를 찾아 업데이트. 묻지 않고 진행 |
+| `level [N] [코드]` | 키트의 `claude-tutor level`을 그대로 실행. 올릴 때는 수업 코드 확인 |
+| `status`, `notes`, `focus 분`, `link` | 키트의 같은 이름 명령을 그대로 실행 |
+| `doctor` | Node.js 버전, Git Bash 위치, `claude` 명령, 설치 폴더와 버전을 보여 주고 `claude-tutor check`까지 실행 |
+| `uninstall [--yes]` | 한 번 묻고 `uninstall.sh --yes`로 제거. 공부 기록은 묻지 않고 남김 |
+
+- Windows에서는 Git Bash를 스스로 찾습니다(`Program Files\Git`, `where git`). WSL의 `bash.exe`는 쓰지 않습니다. PowerShell이나 cmd에서 실행해도 동작합니다.
+- 물음(`Continue?`)은 Node.js가 묻고 `install.sh`에는 `--yes`를 넘깁니다. Windows에서 node가 띄운 Git Bash는 답을 읽지 못하기 때문입니다.
+- 메시지는 Windows 콘솔에서도 깨지지 않도록 영어로 나옵니다. `level`, `status`처럼 키트 명령을 그대로 부르는 명령은 키트의 한국어 메시지가 나옵니다.
+- npm 패키지는 고르는 설치 방법 하나입니다. 짧은 명령 `claude-tutor`는 `install.sh`가 만들므로 npm 없이도 생깁니다.
 
 ## 키트 구조와 동작 방식
 

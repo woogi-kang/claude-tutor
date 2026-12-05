@@ -61,7 +61,7 @@ cmd_status() {
 cmd_check() {
   local L v latest ok=1 tmp
   L="$(cur_level)"; v="$(cur_ver)"; latest="$(cat "$TUTOR_DIR/LATEST" 2>/dev/null)"
-  if [ -n "$latest" ] && [ "$latest" != "$v" ]; then echo "키트 버전   $v (최신 $latest, 이 폴더에서 설치할 때 쓴 한 줄을 다시 실행해 주세요)"; else echo "키트 버전   $v"; fi
+  if [ -n "$latest" ] && [ "$latest" != "$v" ]; then echo "키트 버전   $v (최신 $latest, 이 폴더에서 claude-tutor update 를 실행해 주세요. 짧은 명령이 없으면 npx claude-tutor@latest update)"; else echo "키트 버전   $v"; fi
   echo "현재 단계   Level$L $(lvname "$L")"
   if cmp -s "$CLAUDE_HOME/settings.json" "$TUTOR_DIR/levels/level-$L.json"; then
     echo "settings    키트 원본과 같아요"
@@ -362,7 +362,7 @@ claude-tutor 명령
   notes              오답노트, 복습 노트 보기 (--clear 지우기)
   link               01_frontend 같은 하위 폴더에서도 튜터가 켜지게 설정 복사
   viz                Claude가 만든 그림 설명을 브라우저로 띄워요 (Claude가 써요)
-  update             최신 버전으로 업데이트 (설치한 한 줄을 다시 실행해도 같아요)
+  update             최신 버전으로 업데이트 (npx claude-tutor@latest update 와 같아요)
   uninstall          원래 설정으로 되돌리고 지우기
 EOF
 }

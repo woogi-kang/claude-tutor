@@ -52,13 +52,27 @@
 1. 교안 main의 `curriculum.json`에서 가장 큰 챕터 번호를 읽어요.
 2. 그 번호가 `progress.json`의 `seen`보다 크면 `chapter`와 `seen`을 올리고 `learned.md`를 다시 만들어 main에 커밋해요.
 3. `auto_release`가 `true`면 patch 자리를 하나 올린 태그(`v0.1.0` 다음은 `v0.1.1`)를 달고 `release.yml`을 불러요.
-4. `release.yml`이 압축 파일, 체크섬, 설치 스크립트, `LATEST`(버전 한 줄)를 릴리스에 붙여요. 수강생 키트는 `releases/latest/download/LATEST`를 읽어 새 버전을 알아요. 수강생은 다음에 Claude를 켤 때 새 버전 안내를 보고, 설치한 폴더에서 설치 때와 같은 한 줄을 다시 실행해요. 안내 줄에 그 명령이 나와요.
+4. `release.yml`이 압축 파일, 체크섬, 설치 스크립트, `LATEST`(버전 한 줄)를 릴리스에 붙여요. 수강생 키트는 `releases/latest/download/LATEST`를 읽어 새 버전을 알아요. 수강생은 다음에 Claude를 켤 때 새 버전 안내를 보고, 설치한 폴더에서 `npx claude-tutor@latest update`(Node.js가 없으면 설치 한 줄)를 실행해요. 안내 줄에 그 명령이 나와요.
+5. 같은 `release.yml`의 `npm` 작업이 같은 번호로 npm에 `claude-tutor`를 올려요. `tools/release.sh`가 `VERSION`과 `package.json`의 버전을 함께 맞추고, `tools/test_npm.sh`를 통과해야 올려요. 이미 npm에 있는 번호면 건너뛰어요.
 
 | 상황 | 하는 법 |
 | --- | --- |
 | 수업보다 먼저 올라온 챕터를 빼 두기 | Actions > sync > Run workflow의 chapter에 지금 진도(예: 61)를 적어요. `seen`은 그대로라서 다음 새 챕터가 올라오기 전까지 다시 올리지 않아요 |
 | 진도는 그대로 두고 키트만 새로 내기 | Run workflow에서 release를 켜고 bump를 골라요. 문구나 오류 고침은 patch, 기능(스킬, 단계 규칙, 명령)이 바뀌면 minor예요 |
 | 새 챕터가 오면 바로 릴리스하기 | `progress.json`의 `auto_release`를 `true`로 바꿔요. 지금은 `true`예요(2026-12-01) |
+
+## npm 패키지
+
+레포 맨 위가 그대로 npm 패키지 `claude-tutor`예요. `package.json`의 `files`에 적힌 것(`cli/`, `kit/`, `install.sh`, `VERSION`, `learned.md`, `errors.md` 등)만 들어가고 `tools/`, `instructor/`, `GATE_CODES.txt`는 빠져요. 명령 코드는 `cli/claude-tutor.js` 하나이고 의존 패키지는 없어요. 레포의 `package.json` 버전은 `VERSION`과 같게 두고(시험이 확인해요), 릴리스 때 CI가 태그 번호로 둘 다 바꿔요.
+
+npm에 올리는 건 토큰 없이 신뢰할 수 있는 게시(trusted publishing, GitHub Actions OIDC)로 해요. 처음 한 번만 강사 PC에서 손으로 올리고, 그다음부터는 릴리스마다 CI가 올려요.
+
+1. npmjs.com에 가입하고 2단계 인증을 켜요.
+2. npm 명령이 들어간 뒤 첫 릴리스가 나오면(그 전에는 CI의 npm 작업이 안내만 남기고 건너뛰어요) 레포 폴더에서 `git pull origin main` 뒤 `bash tools/npm_first_publish.sh`를 실행해요. 최신 릴리스 태그의 파일로 `npm publish`를 한 번 해요(npm 로그인과 2단계 인증 코드를 물어요).
+3. npmjs.com의 claude-tutor > Settings > Trusted Publisher에서 GitHub Actions를 고르고 두 개를 등록해요. Organization or user `woogi-kang`, Repository `claude-tutor`, Workflow filename은 하나는 `release.yml`, 하나는 `sync.yml`이에요(sync가 release를 불러 올릴 때는 부른 쪽 이름으로 확인해요). Environment는 비워요. `npm publish`도 허용하는 칸을 켜요.
+4. 같은 Settings에서 Publishing access를 "Require two-factor authentication and disallow tokens"로 바꿔요.
+
+등록이 틀리면 CI의 npm 작업이 `ENEEDAUTH`로 실패해요. 이때 GitHub 릴리스는 이미 나간 뒤라서, 등록을 고친 다음 Actions > release의 실패한 작업만 다시 돌려요.
 
 처음 한 번 할 일과 알아 둘 것
 
