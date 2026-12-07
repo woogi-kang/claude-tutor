@@ -91,7 +91,7 @@
 - JavaScript 옵셔널 체이닝 ?.과 null 병합 연산자 ?? (2026-12-04 수업)
 - JavaScript 동기와 비동기(setTimeout, 콜백, Promise, async와 await) (2026-12-04 수업)
 - nvm으로 Node.js 버전 설치하고 바꾸기(nvm install, nvm use) (2026-12-07 수업)
-- npm init과 package.json(프로젝트 이름표, scripts, dependencies) (2026-12-07 수업)
+- npm init과 package.json(프로젝트 정보, scripts, dependencies) (2026-12-07 수업)
 - Vite로 React 프로젝트 만들기(npm create vite@latest 이름 -- --template react-ts, npm install, npm run dev) (2026-12-07 수업)
 - React 프로젝트 구조(index.html, main.tsx, App.tsx, src, public, 설정 파일) (2026-12-07 수업)
 - Tailwind CSS(클래스 이름으로 꾸미기, 공식 문서와 치트시트로 찾아 쓰기) (2026-12-07 수업)
