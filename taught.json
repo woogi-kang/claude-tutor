@@ -46,5 +46,33 @@
   {
     "name": "JavaScript 동기와 비동기(setTimeout, 콜백, Promise, async와 await)",
     "date": "2026-12-04"
+  },
+  {
+    "name": "nvm으로 Node.js 버전 설치하고 바꾸기(nvm install, nvm use)",
+    "date": "2026-12-07"
+  },
+  {
+    "name": "npm init과 package.json(프로젝트 이름표, scripts, dependencies)",
+    "date": "2026-12-07"
+  },
+  {
+    "name": "Vite로 React 프로젝트 만들기(npm create vite@latest 이름 -- --template react-ts, npm install, npm run dev)",
+    "date": "2026-12-07"
+  },
+  {
+    "name": "React 프로젝트 구조(index.html, main.tsx, App.tsx, src, public, 설정 파일)",
+    "date": "2026-12-07"
+  },
+  {
+    "name": "Tailwind CSS(클래스 이름으로 꾸미기, 공식 문서와 치트시트로 찾아 쓰기)",
+    "date": "2026-12-07"
+  },
+  {
+    "name": "TypeScript 기초(JS와 비교, 타입 표기, 배열과 객체 타입, type과 interface, 함수 매개변수 타입)",
+    "date": "2026-12-07"
+  },
+  {
+    "name": "React 컴포넌트 만들고 나누기(import, export default)",
+    "date": "2026-12-07"
   }
 ]
