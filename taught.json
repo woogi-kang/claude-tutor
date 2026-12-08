@@ -74,5 +74,21 @@
   {
     "name": "React 컴포넌트 만들고 나누기(import, export default)",
     "date": "2026-12-07"
+  },
+  {
+    "name": "React props(부모가 값 넘기고 자식이 받기, props 타입, 구조 분해, children, 기본값, props는 읽기만)",
+    "date": "2026-12-08"
+  },
+  {
+    "name": "React 리스트 그리기(데이터를 배열로 분리하고 map으로 컴포넌트 여러 개 만들기, key)",
+    "date": "2026-12-08"
+  },
+  {
+    "name": "React hook(useState로 화면 바꾸기, useEffect가 실행되는 때와 의존성 배열)",
+    "date": "2026-12-08"
+  },
+  {
+    "name": "React 부모가 정의한 함수를 props로 넘겨 자식 컴포넌트에서 부르기(onClick, 이벤트 처리)",
+    "date": "2026-12-08"
   }
 ]

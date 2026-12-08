@@ -16,5 +16,6 @@
   {"name": "SQL 인덱스와 실행 계획", "chapter": null},
   {"name": "git rebase 고급 사용", "chapter": null},
   {"name": "GitHub Actions", "chapter": null},
-  {"name": "React props, state(useState), 이벤트 처리", "chapter": null}
+  {"name": "React에서 서버 데이터 불러오기(useEffect와 fetch)", "chapter": null},
+  {"name": "React 라우팅과 전역 상태(Context 등)", "chapter": null}
 ]
