@@ -1,4 +1,4 @@
-# 오류와 챕터 (챕터 01~78, 2026-12-07 기준)
+# 오류와 챕터 (챕터 01~89, 2026-12-08 기준)
 
 한 줄에 하나: 챕터 번호, 챕터 이름, 오류 문구나 증상. 고치는 방법은 그 챕터 README 의 문제 해결 절에 있어요.
 
@@ -570,3 +570,77 @@
 - 챕터 78 JS 13: 동기와 비동기, 기다리는 일을 순서대로: 찍히는 순서가 코드 순서와 달라요
 - 챕터 78 JS 13: 동기와 비동기, 기다리는 일을 순서대로: 너무 오래 걸려요
 - 챕터 78 JS 13: 동기와 비동기, 기다리는 일을 순서대로: `Error: Cannot find module '/Users/haneul/main.js'`
+- 챕터 80 React 1: nvm과 npm, Node 버전 고르고 패키지 받기: `SyntaxError: The requested module 'node:util' does not provide an export named 'styleText'`
+- 챕터 80 React 1: nvm과 npm, Node 버전 고르고 패키지 받기: `nvm: command not found`
+- 챕터 80 React 1: nvm과 npm, Node 버전 고르고 패키지 받기: 새 터미널마다 18로 돌아가요
+- 챕터 80 React 1: nvm과 npm, Node 버전 고르고 패키지 받기: `npm error enoent Could not read package.json`
+- 챕터 80 React 1: nvm과 npm, Node 버전 고르고 패키지 받기: `npm error Missing script: "dev"`
+- 챕터 80 React 1: nvm과 npm, Node 버전 고르고 패키지 받기: `Sorry, name can only contain URL-friendly characters and name can no longer contain capital letters.`
+- 챕터 80 React 1: nvm과 npm, Node 버전 고르고 패키지 받기: `Error: Cannot find module 'dayjs'`
+- 챕터 80 React 1: nvm과 npm, Node 버전 고르고 패키지 받기: `npm error 404 The requested resource 'dayjss@*' could not be found`
+- 챕터 81 React 2: Vite로 React 프로젝트 만들기: `Select a framework:`부터 물어요
+- 챕터 81 React 2: Vite로 React 프로젝트 만들기: `npm error enoent Could not read package.json`
+- 챕터 81 React 2: Vite로 React 프로젝트 만들기: `sh: vite: command not found` (리눅스는 `sh: 1: vite: not found`)
+- 챕터 81 React 2: Vite로 React 프로젝트 만들기: `Target directory "my-cafe" is not empty.`
+- 챕터 81 React 2: Vite로 React 프로젝트 만들기: `Port 5173 is in use, trying another one...`
+- 챕터 81 React 2: Vite로 React 프로젝트 만들기: `Found another Vite dev process for this project`
+- 챕터 81 React 2: Vite로 React 프로젝트 만들기: 브라우저에 사이트에 연결할 수 없음 (`ERR_CONNECTION_REFUSED`)
+- 챕터 82 React 3: 프로젝트 구조 읽기: (오류 없이 글자가 사라져요)
+- 챕터 82 React 3: 프로젝트 구조 읽기: `Uncaught SyntaxError: The requested module '/src/App.tsx' does not provide an export named 'default'`
+- 챕터 82 React 3: 프로젝트 구조 읽기: `[PARSE_ERROR] Adjacent JSX elements must be wrapped in an enclosing tag.`
+- 챕터 82 React 3: 프로젝트 구조 읽기: `Uncaught Error: Target container is not a DOM element.`
+- 챕터 82 React 3: 프로젝트 구조 읽기: `Access to script at 'file:///src/main.tsx' from origin 'null' has been blocked by CORS policy`
+- 챕터 82 React 3: 프로젝트 구조 읽기: `npm error enoent Could not read package.json`
+- 챕터 83 React 4: TypeScript 기초, 실행하기 전에 오류 잡기: `node main.ts`가 오류를 내요
+- 챕터 83 React 4: TypeScript 기초, 실행하기 전에 오류 잡기: `npx tsc`가 TypeScript를 못 찾아요
+- 챕터 83 React 4: TypeScript 기초, 실행하기 전에 오류 잡기: 빨간 줄이 있는데 실행은 돼요
+- 챕터 83 React 4: TypeScript 기초, 실행하기 전에 오류 잡기: `Parameter 'price' implicitly has an 'any' type.`
+- 챕터 83 React 4: TypeScript 기초, 실행하기 전에 오류 잡기: `Type 'string' is not assignable to type 'number'.`
+- 챕터 83 React 4: TypeScript 기초, 실행하기 전에 오류 잡기: `Property 'prcie' does not exist on type ...`
+- 챕터 83 React 4: TypeScript 기초, 실행하기 전에 오류 잡기: `Property 'price' is missing in type ...`
+- 챕터 83 React 4: TypeScript 기초, 실행하기 전에 오류 잡기: `'a.memo' is possibly 'undefined'.`
+- 챕터 83 React 4: TypeScript 기초, 실행하기 전에 오류 잡기: `Cannot redeclare block-scoped variable 'open'.`
+- 챕터 83 React 4: TypeScript 기초, 실행하기 전에 오류 잡기: 검사는 통과했는데 `2 + 1`이 `21`이에요
+- 챕터 84 React 5: Tailwind CSS로 꾸미기: Console의 `Invalid DOM property `class`. Did you mean `className`?`
+- 챕터 84 React 5: Tailwind CSS로 꾸미기: `error TS2322: ... Property 'class' does not exist on type ... Did you mean 'className'?`
+- 챕터 84 React 5: Tailwind CSS로 꾸미기: 메시지 없음, `h1`이 32px 검정 글자
+- 챕터 84 React 5: Tailwind CSS로 꾸미기: 메시지 없음, 모든 글자가 16px 검정
+- 챕터 84 React 5: Tailwind CSS로 꾸미기: 메시지 없음, 모양 하나만 안 나옴
+- 챕터 84 React 5: Tailwind CSS로 꾸미기: 메시지 없음, 뒤에 적은 값이 안 이김
+- 챕터 84 React 5: Tailwind CSS로 꾸미기: 메시지 없음, 색이 안 나옴
+- 챕터 85 React 6: 컴포넌트 만들고 나누기: `Failed to resolve import "./components/Heder" from "src/App.tsx". Does the file exist?`
+- 챕터 85 React 6: 컴포넌트 만들고 나누기: `Failed to resolve import "./components/OrderButton" from "src/components/MenuList.tsx"`
+- 챕터 85 React 6: 컴포넌트 만들고 나누기: `does not provide an export named 'default'`(Console, 화면이 하얘요)
+- 챕터 85 React 6: 컴포넌트 만들고 나누기: `does not provide an export named 'Header'`
+- 챕터 85 React 6: 컴포넌트 만들고 나누기: `<orderButton /> is using incorrect casing. Use PascalCase for React components`
+- 챕터 85 React 6: 컴포넌트 만들고 나누기: `Adjacent JSX elements must be wrapped in an enclosing tag`
+- 챕터 85 React 6: 컴포넌트 만들고 나누기: 오류 없이 한 조각만 안 보여요
+- 챕터 86 React 7: props로 값 넘기기: `Type 'string' is not assignable to type 'number'.`
+- 챕터 86 React 7: props로 값 넘기기: `[PARSE_ERROR] Unexpected token`(Vite 빨간 화면)
+- 챕터 86 React 7: props로 값 넘기기: `Property 'price' is missing in type ...`
+- 챕터 86 React 7: props로 값 넘기기: `Property 'nmae' does not exist on type ...`
+- 챕터 86 React 7: props로 값 넘기기: `Objects are not valid as a React child (found: object with keys {name, price})`
+- 챕터 86 React 7: props로 값 넘기기: `Cannot assign to read only property 'price' of object`(화면이 하얘요)
+- 챕터 86 React 7: props로 값 넘기기: `'children' is declared but its value is never read.`
+- 챕터 87 React 8: map으로 컴포넌트 여러 개 그리기: `Each child in a list should have a unique "key" prop.`(Console)
+- 챕터 87 React 8: map으로 컴포넌트 여러 개 그리기: ``Encountered two children with the same key, `2`.``
+- 챕터 87 React 8: map으로 컴포넌트 여러 개 그리기: ``[PARSE_ERROR] Unexpected token. Did you mean `{'>'}` or `&gt;`?``(Vite 빨간 화면)
+- 챕터 87 React 8: map으로 컴포넌트 여러 개 그리기: `Type 'void[]' is not assignable to type 'ReactNode'.`(VS Code 빨간 밑줄), 카드가 하나도 안 나와요
+- 챕터 87 React 8: map으로 컴포넌트 여러 개 그리기: `Property 'soldOut' is missing in type ... but required in type 'Menu'.`
+- 챕터 87 React 8: map으로 컴포넌트 여러 개 그리기: 화면 위쪽에 0이 찍혀요
+- 챕터 87 React 8: map으로 컴포넌트 여러 개 그리기: 입력한 글자가 다른 카드로 옮겨 가요
+- 챕터 88 React 9: useState와 useEffect: 값은 바뀌는데 화면이 그대로
+- 챕터 88 React 9: useState와 useEffect: 두 번 불렀는데 1만 올라요
+- 챕터 88 React 9: useState와 useEffect: `Type 'string' is not assignable to type 'never'.`
+- 챕터 88 React 9: useState와 useEffect: `Too many re-renders. React limits the number of renders to prevent an infinite loop.`
+- 챕터 88 React 9: useState와 useEffect: `Maximum update depth exceeded.`
+- 챕터 88 React 9: useState와 useEffect: `You provided a `value` prop to a form field without an `onChange` handler.`
+- 챕터 88 React 9: useState와 useEffect: `useState is not defined`, `Cannot find name 'useState'.`
+- 챕터 88 React 9: useState와 useEffect: Console이 두 번씩 찍혀요
+- 챕터 88 React 9: useState와 useEffect: 타이머가 1초에 2씩 올라요
+- 챕터 89 React 10: 부모 함수를 자식에서 부르기: `Cannot find name 'qty'.`(VS Code), `qty is not defined`(Console, 화면이 하얘요)
+- 챕터 89 React 10: 부모 함수를 자식에서 부르기: `Too many re-renders. React limits the number of renders to prevent an infinite loop.`
+- 챕터 89 React 10: 부모 함수를 자식에서 부르기: `` Cannot update a component (`App`) while rendering a different component (`MenuCard`) ``, Console이 멈추지 않아요
+- 챕터 89 React 10: 부모 함수를 자식에서 부르기: `Property 'onAdd' is missing in type ... but required in type 'MenuCardProps'.`
+- 챕터 89 React 10: 부모 함수를 자식에서 부르기: `Property 'onClick' does not exist on type 'IntrinsicAttributes & MenuCardProps'.`
+- 챕터 89 React 10: 부모 함수를 자식에서 부르기: `Expected 0 arguments, but got 1.`

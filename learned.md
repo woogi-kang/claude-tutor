@@ -1,4 +1,4 @@
-# 배운 범위 (챕터 01~78, 2026-12-08 기준)
+# 배운 범위 (챕터 01~89, 2026-12-08 기준)
 
 챕터 번호를 말할 때는 줄 맨 앞 '챕터 N'의 숫자를 그대로 써요.
 
@@ -76,6 +76,16 @@
 - 챕터 76 JS 11: 예외 처리 (try, catch, finally, throw) (웹): try { } catch (error) { } error.message finally { } throw new Error("설명")
 - 챕터 77 JS 12: 펼치기 2와 값이 없을 때 (?., ??) (웹): { ...base, ...custom } function total(...prices) m.address?.city m.phone ?? "미등록"
 - 챕터 78 JS 13: 동기와 비동기, 기다리는 일을 순서대로 (웹): new Promise((resolve, reject) => ...) bell.then(...).catch(...).finally(...) async function order() { } await makeCoffee("라떼") await Promise.all([a, b])
+- 챕터 80 React 1: nvm과 npm, Node 버전 고르고 패키지 받기 (React): nvm install 26 nvm use 26 nvm alias default 26 npm init npm install dayjs npm start npm run
+- 챕터 81 React 2: Vite로 React 프로젝트 만들기 (React): npm create vite@latest my-cafe -- --template react-ts npm install npm run dev npm run lint
+- 챕터 82 React 3: 프로젝트 구조 읽기 (React): npm run dev npm run build createRoot(document.getElementById('root')!).render(<App />) export default App
+- 챕터 83 React 4: TypeScript 기초, 실행하기 전에 오류 잡기 (React): npm install -D typescript npx tsc --noEmit main.ts node main.ts type Menu = { name: string; price: number };
+- 챕터 84 React 5: Tailwind CSS로 꾸미기 (React): npm install tailwindcss @tailwindcss/vite @import "tailwindcss"; className="p-6 rounded-2xl" hover:bg-amber-100
+- 챕터 85 React 6: 컴포넌트 만들고 나누기 (React): function OrderButton() { return (...); } <OrderButton /> export default OrderButton; import OrderButton from "./OrderButton"; import { Footer } from "./components/Footer";
+- 챕터 86 React 7: props로 값 넘기기 (React): <MenuCard name="라떼" price={5000} /> type MenuCardProps = { name: string; price: number }; function MenuCard({ name, price }: MenuCardProps) size = "M" children: ReactNode
+- 챕터 87 React 8: map으로 컴포넌트 여러 개 그리기 (React): import { menus } from "../data/menu"; {menus.map((m) => <MenuCard key={m.id} />)} menus.filter((m) => !m.soldOut) {soldOut && <span>품절</span>}
+- 챕터 88 React 9: useState와 useEffect (React): const [count, setCount] = useState(0); setCount(count + 1) setCount((prev) => prev + 1) setCart([...cart, menu]) value={keyword} onChange={(e) => setKeyword(e.target.value)} useEffect(() => { ... }, [keyword]); return () => clearInterval(id);
+- 챕터 89 React 10: 부모 함수를 자식에서 부르기 (React): onAdd={handleAdd} onAdd: (id: number) => void; onClick={onAdd} onClick={() => onAdd(id)}
 
 ## 수업에서 배운 것 (교안 챕터는 아직 없음)
 - JavaScript 함수 표현식(const f = function () { }), 화살표 함수와 콜백 함수 더 쓰기 (2026-12-03 수업)
