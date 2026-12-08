@@ -1,4 +1,4 @@
-# 배운 범위 (챕터 01~78, 2026-12-04 기준)
+# 배운 범위 (챕터 01~78, 2026-12-07 기준)
 
 챕터 번호를 말할 때는 줄 맨 앞 '챕터 N'의 숫자를 그대로 써요.
 
@@ -90,13 +90,20 @@
 - JavaScript 펼치기 ...(배열과 객체 펼치기, 복사, 이어 붙이기) (2026-12-04 수업)
 - JavaScript 옵셔널 체이닝 ?.과 null 병합 연산자 ?? (2026-12-04 수업)
 - JavaScript 동기와 비동기(setTimeout, 콜백, Promise, async와 await) (2026-12-04 수업)
+- nvm으로 Node.js 버전 설치하고 바꾸기(nvm install, nvm use) (2026-12-07 수업)
+- npm init과 package.json(프로젝트 정보, scripts, dependencies) (2026-12-07 수업)
+- Vite로 React 프로젝트 만들기(npm create vite@latest 이름 -- --template react-ts, npm install, npm run dev) (2026-12-07 수업)
+- React 프로젝트 구조(index.html, main.tsx, App.tsx, src, public, 설정 파일) (2026-12-07 수업)
+- Tailwind CSS(클래스 이름으로 꾸미기, 공식 문서와 치트시트로 찾아 쓰기) (2026-12-07 수업)
+- TypeScript 기초(JS와 비교, 타입 표기, 배열과 객체 타입, type과 interface, 함수 매개변수 타입) (2026-12-07 수업)
+- React 컴포넌트 만들고 나누기(import, export default) (2026-12-07 수업)
 
 ## 아직 안 배운 것 (배우는 챕터)
 - flex와 grid (미정)
 - 반응형 화면(미디어 쿼리) (미정)
 - JavaScript 클래스(class, constructor, new)와 this 자세히(콜백 안의 this 등) (미정)
 - 파이썬 try/except 예외 처리 (미정)
-- 타입 힌트 (미정)
+- 파이썬 타입 힌트 (미정)
 - 제너레이터와 yield (미정)
 - 파이썬 async와 await (미정)
 - dataclass, classmethod, staticmethod (미정)
@@ -109,6 +116,6 @@
 - SQL 인덱스와 실행 계획 (미정)
 - git rebase 고급 사용 (미정)
 - GitHub Actions (미정)
-- React와 프론트엔드 프레임워크 (미정)
+- React props, state(useState), 이벤트 처리 (미정)
 
 이 목록에 없는 문법과 도구는 아직 안 배운 것으로 봐요.

@@ -3,7 +3,7 @@
   {"name": "반응형 화면(미디어 쿼리)", "chapter": null},
   {"name": "JavaScript 클래스(class, constructor, new)와 this 자세히(콜백 안의 this 등)", "chapter": null},
   {"name": "파이썬 try/except 예외 처리", "chapter": null},
-  {"name": "타입 힌트", "chapter": null},
+  {"name": "파이썬 타입 힌트", "chapter": null},
   {"name": "제너레이터와 yield", "chapter": null},
   {"name": "파이썬 async와 await", "chapter": null},
   {"name": "dataclass, classmethod, staticmethod", "chapter": null},
@@ -16,5 +16,5 @@
   {"name": "SQL 인덱스와 실행 계획", "chapter": null},
   {"name": "git rebase 고급 사용", "chapter": null},
   {"name": "GitHub Actions", "chapter": null},
-  {"name": "React와 프론트엔드 프레임워크", "chapter": null}
+  {"name": "React props, state(useState), 이벤트 처리", "chapter": null}
 ]
