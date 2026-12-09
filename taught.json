@@ -46,5 +46,69 @@
   {
     "name": "JavaScript 동기와 비동기(setTimeout, 콜백, Promise, async와 await)",
     "date": "2026-12-04"
+  },
+  {
+    "name": "nvm으로 Node.js 버전 설치하고 바꾸기(nvm install, nvm use)",
+    "date": "2026-12-07"
+  },
+  {
+    "name": "npm init과 package.json(프로젝트 정보, scripts, dependencies)",
+    "date": "2026-12-07"
+  },
+  {
+    "name": "Vite로 React 프로젝트 만들기(npm create vite@latest 이름 -- --template react-ts, npm install, npm run dev)",
+    "date": "2026-12-07"
+  },
+  {
+    "name": "React 프로젝트 구조(index.html, main.tsx, App.tsx, src, public, 설정 파일)",
+    "date": "2026-12-07"
+  },
+  {
+    "name": "Tailwind CSS(클래스 이름으로 꾸미기, 공식 문서와 치트시트로 찾아 쓰기)",
+    "date": "2026-12-07"
+  },
+  {
+    "name": "TypeScript 기초(JS와 비교, 타입 표기, 배열과 객체 타입, type과 interface, 함수 매개변수 타입)",
+    "date": "2026-12-07"
+  },
+  {
+    "name": "React 컴포넌트 만들고 나누기(import, export default)",
+    "date": "2026-12-07"
+  },
+  {
+    "name": "React props(부모가 값 넘기고 자식이 받기, props 타입, 구조 분해, children, 기본값, props는 읽기만)",
+    "date": "2026-12-08"
+  },
+  {
+    "name": "React 리스트 그리기(데이터를 배열로 분리하고 map으로 컴포넌트 여러 개 만들기, key)",
+    "date": "2026-12-08"
+  },
+  {
+    "name": "React hook(useState로 화면 바꾸기, useEffect가 실행되는 때와 의존성 배열)",
+    "date": "2026-12-08"
+  },
+  {
+    "name": "React 부모가 정의한 함수를 props로 넘겨 자식 컴포넌트에서 부르기(onClick, 이벤트 처리)",
+    "date": "2026-12-08"
+  },
+  {
+    "name": "React filter로 검색·분류 필터링(filter, includes, 조건 여러 개 합치기)",
+    "date": "2026-12-09"
+  },
+  {
+    "name": "React useEffect와 localStorage로 데이터 저장하고 불러오기",
+    "date": "2026-12-09"
+  },
+  {
+    "name": "파이썬 웹서버로 api/menus.json 만들고 useEffect에서 fetch와 async/await로 불러오기",
+    "date": "2026-12-09"
+  },
+  {
+    "name": "Vite proxy로 CORS 풀기(가볍게, 자세한 것은 백엔드에서)",
+    "date": "2026-12-09"
+  },
+  {
+    "name": "try/catch/finally로 loading과 error state 만들기(useEffect 안에서는 async 함수 안에 try/catch를 둬야 오류가 잡혀요)",
+    "date": "2026-12-09"
   }
 ]
