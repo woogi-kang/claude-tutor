@@ -154,7 +154,7 @@ if [ -n "$OLDV" ]; then say "Updating claude-tutor $OLDV -> $VERSION. Your level
 else say "Installing claude-tutor $VERSION."; fi
 if [ -n "$PROJECT" ]; then
   say "  Folder: $PROJECT"
-  say "  The tutor is on only when you run claude in this folder. ~/.claude and shell settings are not touched."
+  say "  The tutor is on only when you run claude in this folder. ~/.claude is not touched; the short command claude-tutor goes in ~/.local/bin."
 else
   say "  Target: $CLAUDE_HOME (CLAUDE.md, settings.json, skills, output-styles, tutor)"
 fi
@@ -197,6 +197,7 @@ cp "$SRC"/kit/bin/* "$TUTOR_DIR/bin/"
 cp "$SRC"/kit/levels/*.json "$TUTOR_DIR/levels/"
 cp "$SRC/kit/gates.txt" "$TUTOR_DIR/gates.txt" 2>/dev/null
 cp "$SRC/kit/uninstall.sh" "$TUTOR_DIR/uninstall.sh"
+cp "$SRC/kit/command.sh" "$TUTOR_DIR/command.sh" 2>/dev/null
 cp "$SRC/kit/viz/player.html" "$TUTOR_DIR/viz-player.html"
 cp "$SRC/install.sh" "$TUTOR_DIR/install.sh" 2>/dev/null
 cp "$SRC/kit/CLAUDE.md" "$CLAUDE_HOME/CLAUDE.md"
@@ -249,7 +250,15 @@ if [ -n "$PROJECT" ]; then
   [ "${NSUB:-0}" -gt 0 ] 2>/dev/null && say "  Also set up $NSUB subfolder(s) so claude works there too. New subfolders: run  bash .claude/tutor/bin/claude-tutor link"
 fi
 
-# 7. PATH line, wrapped in marker comments so uninstall removes it exactly. Not for folder installs.
+# 7. Folder install: the short command claude-tutor in ~/.local/bin (shared by all class folders).
+#    Adds ~/.local/bin to PATH only when it is not there yet; the last uninstall takes it all back.
+CMDNOTE=""
+if [ -n "$PROJECT" ] && [ -f "$SRC/kit/command.sh" ] && [ "${CLAUDE_TUTOR_NO_COMMAND:-0}" != 1 ]; then
+  CMDNOTE="$(bash "$SRC/kit/command.sh" add "$PROJECT" "$SRC")"
+  case "$CMDNOTE" in *"not added"*) say "$CMDNOTE"; CMDNOTE="";; *NEWTERM*) CMDNOTE=new;; *) CMDNOTE=ok;; esac
+fi
+
+# 7b. PATH line, wrapped in marker comments so uninstall removes it exactly. Not for folder installs.
 add_path() {
   [ -n "$PROJECT" ] && return
   local rc="$1"
@@ -275,7 +284,10 @@ if [ -n "$PROJECT" ]; then
   say "Done. Start claude in this folder:"
   say "  cd \"$PROJECT\" && claude"
   say "When claude asks whether to trust this folder, choose Yes. The first line then shows: claude-tutor $VERSION - Level$LEVEL"
-  say "To update later, come back to this folder and run the same install line again."
+  if [ -n "$CMDNOTE" ]; then say "To update later, come back to this folder and run:  claude-tutor update"
+    [ "$CMDNOTE" = new ] && say "  (Open a new terminal first so it finds the claude-tutor command.)"
+  elif [ "${CLAUDE_TUTOR_VIA:-}" = npm ]; then say "To update later, come back to this folder and run:  npx claude-tutor@latest update"
+  else say "To update later, come back to this folder and run the same install line again."; fi
 else
   say "Done. Open a new terminal and run claude. The first line shows: claude-tutor $VERSION - Level$LEVEL"
 fi

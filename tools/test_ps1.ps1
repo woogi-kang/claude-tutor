@@ -4,6 +4,8 @@
 # ASCII only on purpose: PowerShell 5.1 reads BOM-less files as the ANSI code page.
 # Korean names are built from code points.
 $ErrorActionPreference = "Continue"
+# The short command claude-tutor (user PATH, ~/.local/bin) is tested by tools/test_command.sh.
+$env:CLAUDE_TUTOR_NO_COMMAND = "1"
 try { [Console]::OutputEncoding = [Text.Encoding]::UTF8 } catch {}
 $root = Split-Path -Parent $PSScriptRoot
 $script:P = 0; $script:F = 0

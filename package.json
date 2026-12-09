@@ -1,0 +1,34 @@
+{
+  "name": "claude-tutor",
+  "version": "0.1.0",
+  "description": "Turns Claude Code into a tutor for people learning to code: hints, reviews and quizzes instead of finished code. Installs into one class folder.",
+  "keywords": ["claude", "claude-code", "tutor", "education", "learning"],
+  "homepage": "https://github.com/woogi-kang/claude-tutor#readme",
+  "bugs": "https://github.com/woogi-kang/claude-tutor/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/woogi-kang/claude-tutor.git"
+  },
+  "license": "MIT",
+  "author": "Memoriz",
+  "bin": {
+    "claude-tutor": "cli/claude-tutor.js"
+  },
+  "files": [
+    "cli/",
+    "kit/",
+    "install.sh",
+    "VERSION",
+    "LICENSE",
+    "learned.md",
+    "errors.md",
+    "progress.json",
+    "CHANGES.txt"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "bash tools/test_npm.sh"
+  }
+}

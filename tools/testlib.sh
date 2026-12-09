@@ -5,6 +5,8 @@ PY="$(command -v python3 2>/dev/null)"
 if [ -z "$PY" ] || ! "$PY" -c 'pass' >/dev/null 2>&1; then PY="$(command -v python 2>/dev/null)"; fi
 [ "${TEST_NO_PYTHON:-0}" = 1 ] && PY=""   # 파이썬 없는 PC 흉내
 export PYTHONIOENCODING=utf-8 PYTHONUTF8=1
+# 짧은 명령(~/.local/bin, PATH 줄)은 tools/test_command.sh 에서만 시험해요. 다른 시험은 셸 파일이 그대로인지 봐요.
+export CLAUDE_TUTOR_NO_COMMAND=1
 sha256() { if command -v sha256sum >/dev/null 2>&1; then sha256sum "$@"; else shasum -a 256 "$@"; fi; }
 strip_ansi() { perl -pe 's/\e\[[0-9;]*m//g'; }
 # JSON 은 perl(JSON::PP, 맥과 Git Bash 에 기본으로 있어요)로 다뤄요. 강사 PC에 파이썬이 없어도 돌아요.
