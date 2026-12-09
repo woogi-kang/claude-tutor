@@ -100,7 +100,7 @@ cp -R "$W/src" "$W/src2"; echo "# 새 버전 표시" >> "$W/src2/kit/CLAUDE.md"
 mkdir -p "$W/rel2" && tar xzf "$W/src2/dist/claude-tutor.tar.gz" -C "$W/rel2"
 echo "0.1.1" > "$W/LATEST"
 VC="$(TUTOR_LATEST_URL="$(fileurl "$W/LATEST")" bash -c "$SSC" < /dev/null)"
-t "옛 버전이면 시작 줄에 업데이트 안내" bash -c "printf '%s' \"\$1\" | grep -q '새 버전 0.1.1'" _ "$VC"
+t "옛 버전이면 시작 줄에 업데이트 안내" bash -c "printf '%s' \"\$1\" | grep -q -- '-> 0.1.1'" _ "$VC"
 # npx 가 있으면 npm 명령, 없으면 설치 한 줄을 안내해요.
 if command -v npx >/dev/null 2>&1; then
   t "업데이트 안내에 npx 명령" bash -c "printf '%s' \"\$1\" | grep -q 'npx claude-tutor@latest update'" _ "$VC"
@@ -117,7 +117,7 @@ t "업데이트 뒤 settings 는 Level2" cmp -s "$PR/.claude/settings.json" "$PR
 t "업데이트 뒤 새 CLAUDE.md" grep -q '새 버전 표시' "$PR/.claude/CLAUDE.md"
 t "업데이트 뒤 학습 기록 그대로" grep -q "$(printf '\thint\t')" "$PR/.claude/tutor/memory/log.tsv"
 VC="$(TUTOR_LATEST_URL="$(fileurl "$W/LATEST")" bash -c "$SSC" < /dev/null)"
-t "최신이면 업데이트 안내 없음" no bash -c "printf '%s' \"\$1\" | grep -q '새 버전'" _ "$VC"
+t "최신이면 업데이트 안내 없음" no bash -c "printf '%s' \"\$1\" | grep -q 'Update available'" _ "$VC"
 # claude-tutor update 명령도 같은 일을 해요(띄어 쓴 HOME 에서도).
 CLAUDE_TUTOR_SRC="$W/rel2/claude-tutor" bash "$CT" update >/dev/null 2>&1
 t "claude-tutor update 도 폴더에 다시 설치" bash "$CT" check

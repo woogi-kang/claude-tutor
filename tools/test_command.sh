@@ -63,7 +63,14 @@ t "update 뒤 단계 그대로" [ "$(cat "$PR/.claude/tutor/level")" = 2 ]
 t "update 는 PATH 줄을 두 번 넣지 않아요" [ "$(grep -c 'claude-tutor command begin' "$HOME/.zshrc" 2>/dev/null; true)" -le 1 ]
 echo "9.9.9" > "$W/LATEST"
 VC="$(TUTOR_DIR="$PR/.claude/tutor" TUTOR_LATEST_URL="$(fileurl "$W/LATEST")" bash "$PR/.claude/tutor/hooks/version_check.sh" 2>/dev/null)"
-t "새 버전 안내가 claude-tutor update" has "$VC" 'claude-tutor update 를'
+t "새 버전 안내가 claude-tutor update" has "$VC" 'this folder): claude-tutor update'
+t "시작 안내는 JSON 으로 읽혀요" json_str_ok "$VC"
+UPDLINE="$(printf '%s' "$VC" | json_get /dev/stdin systemMessage 2>/dev/null | sed -n 2p)"
+[ -n "$UPDLINE" ] || UPDLINE="$(printf '%s' "$VC" | perl -MJSON::PP -0777 -ne 'my $m = JSON::PP->new->utf8->decode($_)->{systemMessage}; my @l = split /\n/, $m; print $l[1] // ""')"
+t "업데이트 안내는 둘째 줄에 따로" has "$UPDLINE" '^Update available: claude-tutor 0.9.0 -> 9.9.9'
+t "업데이트 안내 줄은 영어만" no bash -c "printf '%s' \"\$1\" | LC_ALL=C grep -q '[^ -~]'" _ "$UPDLINE"
+t "Claude 도 첫 답에 같은 안내" has "$VC" '첫 답 맨 위에'
+
 
 # 두 번째 수업 폴더: 명령은 하나를 같이 써요. 하나를 지워도 명령은 남아요.
 PR2="$HOME/web"; mkdir -p "$PR2"
