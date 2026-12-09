@@ -1,4 +1,4 @@
-# 오류와 챕터 (챕터 01~89, 2026-12-09 기준)
+# 오류와 챕터 (챕터 01~93, 2026-12-09 기준)
 
 한 줄에 하나: 챕터 번호, 챕터 이름, 오류 문구나 증상. 고치는 방법은 그 챕터 README 의 문제 해결 절에 있어요.
 
@@ -644,3 +644,30 @@
 - 챕터 89 React 10: 부모 함수를 자식에서 부르기: `Property 'onAdd' is missing in type ... but required in type 'MenuCardProps'.`
 - 챕터 89 React 10: 부모 함수를 자식에서 부르기: `Property 'onClick' does not exist on type 'IntrinsicAttributes & MenuCardProps'.`
 - 챕터 89 React 10: 부모 함수를 자식에서 부르기: `Expected 0 arguments, but got 1.`
+- 챕터 90 React 11: filter로 메뉴 걸러 보여 주기: 카드가 하나도 안 나와요(오류 메시지 없음)
+- 챕터 90 React 11: filter로 메뉴 걸러 보여 주기: 걸러도 카드가 그대로예요
+- 챕터 90 React 11: filter로 메뉴 걸러 보여 주기: 검색어를 지워도 메뉴가 안 돌아와요
+- 챕터 90 React 11: filter로 메뉴 걸러 보여 주기: 글자를 치면 한 글자씩 늦게 걸러져요
+- 챕터 90 React 11: filter로 메뉴 걸러 보여 주기: 검색어 끝에 공백이 있으면 0개예요
+- 챕터 91 React 12: useEffect와 localStorage로 장바구니 지키기: 새로고침하면 비어요
+- 챕터 91 React 12: useEffect와 localStorage로 장바구니 지키기: 서랍 값까지 `[]`가 돼요
+- 챕터 91 React 12: useEffect와 localStorage로 장바구니 지키기: `[object Object]`가 보여요
+- 챕터 91 React 12: useEffect와 localStorage로 장바구니 지키기: 첫 방문에 화면이 멈춰요
+- 챕터 91 React 12: useEffect와 localStorage로 장바구니 지키기: `SyntaxError ... is not valid JSON`
+- 챕터 91 React 12: useEffect와 localStorage로 장바구니 지키기: 오류는 없는데 값이 안 남아요
+- 챕터 92 React 13: 서버에서 메뉴 불러오기: 메시지나 증상
+- 챕터 92 React 13: 서버에서 메뉴 불러오기: `Unexpected token '<', "<!doctype "... is not valid JSON`
+- 챕터 92 React 13: 서버에서 메뉴 불러오기: `Unexpected token '<', "<!DOCTYPE "... is not valid JSON`
+- 챕터 92 React 13: 서버에서 메뉴 불러오기: `blocked by CORS policy`
+- 챕터 92 React 13: 서버에서 메뉴 불러오기: `502 (Bad Gateway)`, `http proxy error`, `ECONNREFUSED`
+- 챕터 92 React 13: 서버에서 메뉴 불러오기: `menus.filter is not a function`
+- 챕터 92 React 13: 서버에서 메뉴 불러오기: `useEffect must not return anything besides a function`
+- 챕터 92 React 13: 서버에서 메뉴 불러오기: 서버 터미널에 요청 줄이 끝없이 찍혀요
+- 챕터 92 React 13: 서버에서 메뉴 불러오기: 서버 터미널에 요청 줄이 두 줄 찍혀요
+- 챕터 93 React 14: 서버 데이터의 loading과 error 다루기: `Uncaught (in promise) Error: 서버 응답 오류: 502`
+- 챕터 93 React 14: 서버 데이터의 loading과 error 다루기: `SyntaxError: Unexpected token '<', "<!DOCTYPE "... is not valid JSON`
+- 챕터 93 React 14: 서버 데이터의 loading과 error 다루기: `Failed to execute 'json' on 'Response': Unexpected end of JSON input`
+- 챕터 93 React 14: 서버 데이터의 loading과 error 다루기: `Argument of type '() => Promise<void>' is not assignable to parameter of type 'EffectCallback'.`
+- 챕터 93 React 14: 서버 데이터의 loading과 error 다루기: `'setError' is declared but its value is never read.`
+- 챕터 93 React 14: 서버 데이터의 loading과 error 다루기: 화면에 계속 "불러오는 중이에요"
+- 챕터 93 React 14: 서버 데이터의 loading과 error 다루기: 오류 글과 메뉴 카드가 같이 보여요

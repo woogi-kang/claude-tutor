@@ -1,4 +1,4 @@
-# 배운 범위 (챕터 01~89, 2026-12-08 기준)
+# 배운 범위 (챕터 01~93, 2026-12-09 기준)
 
 챕터 번호를 말할 때는 줄 맨 앞 '챕터 N'의 숫자를 그대로 써요.
 
@@ -86,6 +86,10 @@
 - 챕터 87 React 8: map으로 컴포넌트 여러 개 그리기 (React): import { menus } from "../data/menu"; {menus.map((m) => <MenuCard key={m.id} />)} menus.filter((m) => !m.soldOut) {soldOut && <span>품절</span>}
 - 챕터 88 React 9: useState와 useEffect (React): const [count, setCount] = useState(0); setCount(count + 1) setCount((prev) => prev + 1) setCart([...cart, menu]) value={keyword} onChange={(e) => setKeyword(e.target.value)} useEffect(() => { ... }, [keyword]); return () => clearInterval(id);
 - 챕터 89 React 10: 부모 함수를 자식에서 부르기 (React): onAdd={handleAdd} onAdd: (id: number) => void; onClick={onAdd} onClick={() => onAdd(id)}
+- 챕터 90 React 11: filter로 메뉴 걸러 보여 주기 (React): menus.filter((m) => 조건) m.name.includes(keyword.trim()) return matchName && matchCategory && matchSold; shown.length shown.map((m) => ...)
+- 챕터 91 React 12: useEffect와 localStorage로 장바구니 지키기 (React): localStorage.setItem("cart", 글자) localStorage.getItem("cart") JSON.stringify(cart) JSON.parse(saved) useEffect(() => { ... }, [cart]); useState(() => { ... })
+- 챕터 92 React 13: 서버에서 메뉴 불러오기 (React): uv run python -m http.server 8000 const res = await fetch("/api/menus.json"); const data = await res.json(); useEffect(() => { loadMenus(); }, []); server: { proxy: { "/api": "http://localhost:8000" } }
+- 챕터 93 React 14: 서버 데이터의 loading과 error 다루기 (React): useState(true) useState<string | null>(null) if (!res.ok) { throw new Error(...) } } finally { setLoading(false); } useEffect(..., [tryCount])
 
 ## 수업에서 배운 것 (교안 챕터는 아직 없음)
 - JavaScript 함수 표현식(const f = function () { }), 화살표 함수와 콜백 함수 더 쓰기 (2026-12-03 수업)
@@ -111,6 +115,11 @@
 - React 리스트 그리기(데이터를 배열로 분리하고 map으로 컴포넌트 여러 개 만들기, key) (2026-12-08 수업)
 - React hook(useState로 화면 바꾸기, useEffect가 실행되는 때와 의존성 배열) (2026-12-08 수업)
 - React 부모가 정의한 함수를 props로 넘겨 자식 컴포넌트에서 부르기(onClick, 이벤트 처리) (2026-12-08 수업)
+- React filter로 검색·분류 필터링(filter, includes, 조건 여러 개 합치기) (2026-12-09 수업)
+- React useEffect와 localStorage로 데이터 저장하고 불러오기 (2026-12-09 수업)
+- 파이썬 웹서버로 api/menus.json 만들고 useEffect에서 fetch와 async/await로 불러오기 (2026-12-09 수업)
+- Vite proxy로 CORS 풀기(가볍게, 자세한 것은 백엔드에서) (2026-12-09 수업)
+- try/catch/finally로 loading과 error state 만들기(useEffect 안에서는 async 함수 안에 try/catch를 둬야 오류가 잡혀요) (2026-12-09 수업)
 
 ## 아직 안 배운 것 (배우는 챕터)
 - flex와 grid (미정)
