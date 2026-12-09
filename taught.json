@@ -90,5 +90,25 @@
   {
     "name": "React 부모가 정의한 함수를 props로 넘겨 자식 컴포넌트에서 부르기(onClick, 이벤트 처리)",
     "date": "2026-12-08"
+  },
+  {
+    "name": "React filter로 검색·분류 필터링(filter, includes, 조건 여러 개 합치기)",
+    "date": "2026-12-09"
+  },
+  {
+    "name": "React useEffect와 localStorage로 데이터 저장하고 불러오기",
+    "date": "2026-12-09"
+  },
+  {
+    "name": "파이썬 웹서버로 api/menus.json 만들고 useEffect에서 fetch와 async/await로 불러오기",
+    "date": "2026-12-09"
+  },
+  {
+    "name": "Vite proxy로 CORS 풀기(가볍게, 자세한 것은 백엔드에서)",
+    "date": "2026-12-09"
+  },
+  {
+    "name": "try/catch/finally로 loading과 error state 만들기(useEffect 안에서는 async 함수 안에 try/catch를 둬야 오류가 잡혀요)",
+    "date": "2026-12-09"
   }
 ]

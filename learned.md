@@ -130,7 +130,6 @@
 - SQL 인덱스와 실행 계획 (미정)
 - git rebase 고급 사용 (미정)
 - GitHub Actions (미정)
-- React에서 서버 데이터 불러오기(useEffect와 fetch) (미정)
 - React 라우팅과 전역 상태(Context 등) (미정)
 
 이 목록에 없는 문법과 도구는 아직 안 배운 것으로 봐요.
