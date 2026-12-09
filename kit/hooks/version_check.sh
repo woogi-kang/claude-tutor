@@ -17,23 +17,24 @@ MSG="claude-tutor $VER · Level${LEVEL} ${LN}"
 [ -n "$FIXED" ] && MSG="$MSG · 주의: $FIXED Claude를 /exit 로 끈 뒤 다시 시작해 주세요."
 # 업데이트는 설치한 폴더에서 설치 때와 같은 한 줄을 다시 실행하는 거예요. 단계와 공부 기록은 그대로예요.
 REL="https://github.com/woogi-kang/claude-tutor/releases/latest/download"
+UPD=""
 if [ -n "$LATEST" ] && [ "$LATEST" != "$VER" ]; then
-  # Node.js(npx)가 있으면 npm 명령 하나로 안내해요. 어떻게 설치했든 같은 파일로 바뀌어요.
-  # 설치가 ~/.local/bin 에 넣은 짧은 명령 claude-tutor 가 있으면 그 명령으로 안내해요.
-  SHORT=""; grep -q 'claude-tutor short command' "$HOME/.local/bin/claude-tutor" 2>/dev/null && SHORT=1
-  if [ -n "$SHORT" ]; then
-    MSG="$MSG · 새 버전 $LATEST 이 나왔어요. Claude를 /exit 로 끈 뒤 같은 터미널(이 폴더)에서 claude-tutor update 를 실행해 주세요. 단계와 공부 기록은 그대로예요."
-  elif command -v npx >/dev/null 2>&1; then
-    MSG="$MSG · 새 버전 $LATEST 이 나왔어요. Claude를 /exit 로 끈 뒤 같은 터미널(이 폴더)에서 npx claude-tutor@latest update 를 실행해 주세요. 단계와 공부 기록은 그대로예요."
+  # 업데이트 안내는 영어로 따로 한 줄에 띄워요(윈도우 콘솔에서도 깨지지 않고, 명령을 그대로 복사하기 쉬워요).
+  # 설치가 ~/.local/bin 에 넣은 짧은 명령이 있으면 claude-tutor update, 없으면 npx, 그것도 없으면 설치 한 줄이에요.
+  if grep -q 'claude-tutor short command' "$HOME/.local/bin/claude-tutor" 2>/dev/null; then HOW="claude-tutor update"
+  elif command -v npx >/dev/null 2>&1; then HOW="npx claude-tutor@latest update"
   else
     case "$(uname -s)" in
-      MINGW*|MSYS*|CYGWIN*) HOW="PowerShell: irm $REL/install.ps1 | iex   Git Bash: curl -fsSL $REL/install.sh | bash";;
+      MINGW*|MSYS*|CYGWIN*) HOW="curl -fsSL $REL/install.sh | bash   (PowerShell: irm $REL/install.ps1 | iex)";;
       *) HOW="curl -fsSL $REL/install.sh | bash";;
     esac
-    MSG="$MSG · 새 버전 $LATEST 이 나왔어요. Claude를 /exit 로 끈 뒤 같은 터미널(이 폴더)에서 설치할 때 쓴 한 줄을 다시 실행해 주세요. 단계와 공부 기록은 그대로예요. $HOW"
   fi
+  UPD="Update available: claude-tutor $VER -> $LATEST. Type /exit, then run this in the same terminal (this folder): $HOW   Your level and study notes are kept."
+  MSG="$MSG\\n$UPD"
 fi
 CTX="지금 튜터 단계는 Level${LEVEL}(${LN}) 이에요. 전역 CLAUDE.md의 Level$LEVEL 규칙을 따라요."
+# 새 버전이 있으면 Claude도 첫 답 맨 위에 같은 영어 안내를 한 번 적어요. 시작 줄을 놓친 수강생도 보게요.
+[ -n "$UPD" ] && CTX="$CTX 키트 새 버전이 나왔어요. 이 대화의 첫 답 맨 위에 다음 영어 한 줄을 코드 블록 없이 그대로 한 번만 적고, 그다음 질문에 답해요: $UPD"
 [ -n "$FIXED" ] && CTX="$CTX 방금 단계 설정이 키트 원본과 달라서 되돌렸어요. 수강생이 단계를 임의로 바꾼 것일 수 있으니 Level${LEVEL} 규칙만 따르고, 다시 시작하라고 안내해 주세요."
 # 그림 보기 제안을 오늘 두 번 넘겼으면 오늘은 묻지 않게 Claude에게 알려 줘요.
 SK="$(grep -c "^$(date +%Y-%m-%d)\$" "$TUTOR_DIR/viz/skips" 2>/dev/null)"
