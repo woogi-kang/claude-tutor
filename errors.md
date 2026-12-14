@@ -1,4 +1,4 @@
-# 오류와 챕터 (챕터 01~93, 2026-12-13 기준)
+# 오류와 챕터 (챕터 01~99, 2026-12-14 기준)
 
 한 줄에 하나: 챕터 번호, 챕터 이름, 오류 문구나 증상. 고치는 방법은 그 챕터 README 의 문제 해결 절에 있어요.
 
@@ -671,3 +671,42 @@
 - 챕터 93 React 14: 서버 데이터의 loading과 error 다루기: `'setError' is declared but its value is never read.`
 - 챕터 93 React 14: 서버 데이터의 loading과 error 다루기: 화면에 계속 "불러오는 중이에요"
 - 챕터 93 React 14: 서버 데이터의 loading과 error 다루기: 오류 글과 메뉴 카드가 같이 보여요
+- 챕터 94 Next.js 1: 왜 Next.js인가: `You are using Node.js 18.20.8. For Next.js, Node.js version ">=20.9.0" is required.`
+- 챕터 94 Next.js 1: 왜 Next.js인가: ``You're importing a module that depends on `useState` into a React Server Component module.``
+- 챕터 94 Next.js 1: 왜 Next.js인가: `TypeError: Cannot read properties of undefined (reading 'getItem')`
+- 챕터 94 Next.js 1: 왜 Next.js인가: `npm run build` 뒤 `dist` 폴더가 없어요
+- 챕터 95 Next.js 2: 설치와 프로젝트 구조: `You are using Node.js 18.20.8. For Next.js, Node.js version ">=20.9.0" is required.`
+- 챕터 95 Next.js 2: 설치와 프로젝트 구조: `Could not create a project called "NextCafe" because of npm naming restrictions:`
+- 챕터 95 Next.js 2: 설치와 프로젝트 구조: `The directory next-cafe contains files that could conflict:`
+- 챕터 95 Next.js 2: 설치와 프로젝트 구조: `⨯ Another next dev server is already running.`
+- 챕터 95 Next.js 2: 설치와 프로젝트 구조: `⚠ Port 3000 is in use by an unknown process, using available port 3001 instead.`
+- 챕터 95 Next.js 2: 설치와 프로젝트 구조: `The default export is not a React Component in "/page"`
+- 챕터 95 Next.js 2: 설치와 프로젝트 구조: `Module not found: Can't resolve '@/component/Header'`
+- 챕터 96 Next.js 3: 폴더로 만드는 페이지 주소: `404 \
+- 챕터 96 Next.js 3: 폴더로 만드는 페이지 주소: `The default export is not a React Component in "/event/page"`
+- 챕터 96 Next.js 3: 폴더로 만드는 페이지 주소: `Property 'id' does not exist on type 'Promise<{ id: string; }>'.`
+- 챕터 96 Next.js 3: 폴더로 만드는 페이지 주소: `` Route "/menu/[id]" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. ``
+- 챕터 96 Next.js 3: 폴더로 만드는 페이지 주소: `This comparison appears to be unintentional because the types 'number' and 'string' have no overlap.`
+- 챕터 96 Next.js 3: 폴더로 만드는 페이지 주소: 왼쪽 아래 `1 Issue`, `Blocking Route`
+- 챕터 97 Next.js 4: App Router 특수 파일: `404 This page could not be found.`
+- 챕터 97 Next.js 4: App Router 특수 파일: `Next.js encountered uncached data during prerendering.`
+- 챕터 97 Next.js 4: App Router 특수 파일: `app/menu/error.tsx must be a Client Component.`
+- 챕터 97 Next.js 4: App Router 특수 파일: `The default export is not a React Component in "/menu/loading"`
+- 챕터 97 Next.js 4: App Router 특수 파일: `'menu' is possibly 'undefined'.`
+- 챕터 97 Next.js 4: App Router 특수 파일: `Missing <html> and <body> tags in the root layout.`
+- 챕터 97 Next.js 4: App Router 특수 파일: `page.tsx doesn't have a root layout.`
+- 챕터 97 Next.js 4: App Router 특수 파일: `Loading.tsx`를 만들었는데 아무 일도 없어요
+- 챕터 98 Next.js 5: 서버 컴포넌트와 'use client': ``You're importing a module that depends on `useState` into a React Server Component module.``
+- 챕터 98 Next.js 5: 서버 컴포넌트와 'use client': `Event handlers cannot be passed to Client Component props.`
+- 챕터 98 Next.js 5: 서버 컴포넌트와 'use client': `<MenuPage> is an async Client Component.`
+- 챕터 98 Next.js 5: 서버 컴포넌트와 'use client': `Module not found: Can't resolve 'fs'`
+- 챕터 98 Next.js 5: 서버 컴포넌트와 'use client': `The "use client" directive must be placed before other expressions.`
+- 챕터 98 Next.js 5: 서버 컴포넌트와 'use client': `ReferenceError: window is not defined`
+- 챕터 98 Next.js 5: 서버 컴포넌트와 'use client': `"use client"`를 붙였는데 `useState` 오류가 그대로예요
+- 챕터 99 Next.js 6: 서버에서 데이터 받기: `Access to fetch at 'http://localhost:8000/api/menus.json' from origin 'http://localhost:3000' has been blocked by CORS policy`
+- 챕터 99 Next.js 6: 서버에서 데이터 받기: 왼쪽 아래 `1 Issue`, `uncached data during prerendering`
+- 챕터 99 Next.js 6: 서버에서 데이터 받기: `Failed to parse URL from /api/menus.json`
+- 챕터 99 Next.js 6: 서버에서 데이터 받기: `TypeError: menus.map is not a function`, `TS2740`
+- 챕터 99 Next.js 6: 서버에서 데이터 받기: `is an async Client Component. Only Server Components can be async at the moment.`
+- 챕터 99 Next.js 6: 서버에서 데이터 받기: `TypeError: fetch failed`, `ECONNREFUSED`
+- 챕터 99 Next.js 6: 서버에서 데이터 받기: `SyntaxError: Unexpected token '<', "<!DOCTYPE "... is not valid JSON`

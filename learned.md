@@ -1,4 +1,4 @@
-# 배운 범위 (챕터 01~93, 2026-12-14 기준)
+# 배운 범위 (챕터 01~99, 2026-12-14 기준)
 
 챕터 번호를 말할 때는 줄 맨 앞 '챕터 N'의 숫자를 그대로 써요.
 
@@ -90,6 +90,12 @@
 - 챕터 91 React 12: useEffect와 localStorage로 장바구니 지키기 (React): localStorage.setItem("cart", 글자) localStorage.getItem("cart") JSON.stringify(cart) JSON.parse(saved) useEffect(() => { ... }, [cart]); useState(() => { ... })
 - 챕터 92 React 13: 서버에서 메뉴 불러오기 (React): uv run python -m http.server 8000 const res = await fetch("/api/menus.json"); const data = await res.json(); useEffect(() => { loadMenus(); }, []); server: { proxy: { "/api": "http://localhost:8000" } }
 - 챕터 93 React 14: 서버 데이터의 loading과 error 다루기 (React): useState(true) useState<string | null>(null) if (!res.ok) { throw new Error(...) } } finally { setLoading(false); } useEffect(..., [tryCount])
+- 챕터 94 Next.js 1: 왜 Next.js인가 (Next.js): node -v npm run dev npm run build npm start Ctrl+U
+- 챕터 95 Next.js 2: 설치와 프로젝트 구조 (Next.js): npx create-next-app@latest next-cafe npm run dev npm run build npm start npm run lint
+- 챕터 96 Next.js 3: 폴더로 만드는 페이지 주소 (Next.js): mkdir -p app/about app/about/page.tsx import Link from "next/link" app/menu/[id]/page.tsx const { id } = await params;
+- 챕터 97 Next.js 4: App Router 특수 파일 (Next.js): page.tsx layout.tsx loading.tsx "use client" retry() notFound()
+- 챕터 98 Next.js 5: 서버 컴포넌트와 'use client' (Next.js): "use client"; npm run dev Ctrl+U <QtyButton price={price} /> <Fold><Notice /></Fold>
+- 챕터 99 Next.js 6: 서버에서 데이터 받기 (Next.js): export default async function MenuPage() await fetch("http://localhost:8000/api/menus.json") if (!res.ok) { throw new Error(...) } export async function GET() Response.json(menus)
 
 ## 수업에서 배운 것 (교안 챕터는 아직 없음)
 - JavaScript 함수 표현식(const f = function () { }), 화살표 함수와 콜백 함수 더 쓰기 (2026-12-03 수업)
