@@ -110,5 +110,29 @@
   {
     "name": "try/catch/finally로 loading과 error state 만들기(useEffect 안에서는 async 함수 안에 try/catch를 둬야 오류가 잡혀요)",
     "date": "2026-12-09"
+  },
+  {
+    "name": "Next.js를 쓰는 이유(Vite 앱과 비교, 서버에서 그리기와 하이드레이션, 라이브러리와 프레임워크)",
+    "date": "2026-12-14"
+  },
+  {
+    "name": "create-next-app으로 Next.js 프로젝트 만들기와 폴더 구조(app, layout.tsx, page.tsx, next.config.ts), npm run dev는 localhost:3000",
+    "date": "2026-12-14"
+  },
+  {
+    "name": "App Router 파일 기반 라우팅(app 폴더의 폴더가 곧 주소, 폴더마다 page.tsx)",
+    "date": "2026-12-14"
+  },
+  {
+    "name": "App Router 특수 파일 page, layout, loading, error, not-found가 하는 일과 쓰는 까닭",
+    "date": "2026-12-14"
+  },
+  {
+    "name": "서버 컴포넌트와 'use client'(useState, onClick, localStorage는 브라우저용 컴포넌트에서)",
+    "date": "2026-12-14"
+  },
+  {
+    "name": "Next.js 서버 컴포넌트에서 데이터 받기(async 컴포넌트와 fetch)와 Route Handler(app/api/.../route.ts) 맛보기",
+    "date": "2026-12-14"
   }
 ]

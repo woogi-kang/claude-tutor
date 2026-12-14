@@ -1,4 +1,4 @@
-# 배운 범위 (챕터 01~93, 2026-12-09 기준)
+# 배운 범위 (챕터 01~93, 2026-12-14 기준)
 
 챕터 번호를 말할 때는 줄 맨 앞 '챕터 N'의 숫자를 그대로 써요.
 
@@ -120,6 +120,12 @@
 - 파이썬 웹서버로 api/menus.json 만들고 useEffect에서 fetch와 async/await로 불러오기 (2026-12-09 수업)
 - Vite proxy로 CORS 풀기(가볍게, 자세한 것은 백엔드에서) (2026-12-09 수업)
 - try/catch/finally로 loading과 error state 만들기(useEffect 안에서는 async 함수 안에 try/catch를 둬야 오류가 잡혀요) (2026-12-09 수업)
+- Next.js를 쓰는 이유(Vite 앱과 비교, 서버에서 그리기와 하이드레이션, 라이브러리와 프레임워크) (2026-12-14 수업)
+- create-next-app으로 Next.js 프로젝트 만들기와 폴더 구조(app, layout.tsx, page.tsx, next.config.ts), npm run dev는 localhost:3000 (2026-12-14 수업)
+- App Router 파일 기반 라우팅(app 폴더의 폴더가 곧 주소, 폴더마다 page.tsx) (2026-12-14 수업)
+- App Router 특수 파일 page, layout, loading, error, not-found가 하는 일과 쓰는 까닭 (2026-12-14 수업)
+- 서버 컴포넌트와 'use client'(useState, onClick, localStorage는 브라우저용 컴포넌트에서) (2026-12-14 수업)
+- Next.js 서버 컴포넌트에서 데이터 받기(async 컴포넌트와 fetch)와 Route Handler(app/api/.../route.ts) 맛보기 (2026-12-14 수업)
 
 ## 아직 안 배운 것 (배우는 챕터)
 - flex와 grid (미정)
@@ -139,6 +145,6 @@
 - SQL 인덱스와 실행 계획 (미정)
 - git rebase 고급 사용 (미정)
 - GitHub Actions (미정)
-- React 라우팅과 전역 상태(Context 등) (미정)
+- React Router 라이브러리와 전역 상태(Context 등) (미정)
 
 이 목록에 없는 문법과 도구는 아직 안 배운 것으로 봐요.
