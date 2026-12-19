@@ -1,4 +1,4 @@
-# 배운 범위 (챕터 01~99, 2026-12-14 기준)
+# 배운 범위 (챕터 01~103, 2026-12-19 기준)
 
 챕터 번호를 말할 때는 줄 맨 앞 '챕터 N'의 숫자를 그대로 써요.
 
@@ -96,6 +96,10 @@
 - 챕터 97 Next.js 4: App Router 특수 파일 (Next.js): page.tsx layout.tsx loading.tsx "use client" retry() notFound()
 - 챕터 98 Next.js 5: 서버 컴포넌트와 'use client' (Next.js): "use client"; npm run dev Ctrl+U <QtyButton price={price} /> <Fold><Notice /></Fold>
 - 챕터 99 Next.js 6: 서버에서 데이터 받기 (Next.js): export default async function MenuPage() await fetch("http://localhost:8000/api/menus.json") if (!res.ok) { throw new Error(...) } export async function GET() Response.json(menus)
+- 챕터 100 Next.js 7: 캐싱과 다시 불러오기 (Next.js): "use cache"; cacheLife("hours"); cacheTag("menus"); revalidateTag("menus", "max"); revalidateTag("menus", { expire: 0 }); revalidatePath("/menu");
+- 챕터 101 Next.js 8: 메타데이터와 SEO (Next.js): export const metadata: Metadata = { title: "메뉴" }; title: { default, template: "%s | 우리 카페" } export async function generateMetadata({ params }) export default async function sitemap() export default function robots() robots: { index: false }
+- 챕터 102 Next.js 9: 이미지, 폰트, 환경 변수 (Next.js): <Image src width height /> images.remotePatterns import { Jua } from "next/font/google" process.env.MENU_API_URL NEXT_PUBLIC_
+- 챕터 103 Next.js 10: 빌드와 배포 (Next.js): npm run build npm start git check-ignore -v .env.local .next node_modules git push origin main
 
 ## 수업에서 배운 것 (교안 챕터는 아직 없음)
 - JavaScript 함수 표현식(const f = function () { }), 화살표 함수와 콜백 함수 더 쓰기 (2026-12-03 수업)
