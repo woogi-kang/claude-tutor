@@ -1,4 +1,4 @@
-# 오류와 챕터 (챕터 01~103, 2026-12-19 기준)
+# 오류와 챕터 (챕터 01~105, 2026-12-21 기준)
 
 한 줄에 하나: 챕터 번호, 챕터 이름, 오류 문구나 증상. 고치는 방법은 그 챕터 README 의 문제 해결 절에 있어요.
 
@@ -50,7 +50,8 @@
 - 챕터 09 uv로 파이썬 시작하기: `bash: uv: command not found` (Mac은 `zsh: command not found: uv`)
 - 챕터 09 uv로 파이썬 시작하기: ``error: No `pyproject.toml` found in current directory or any parent directory``
 - 챕터 09 uv로 파이썬 시작하기: `ModuleNotFoundError: No module named 'fastapi'`
-- 챕터 09 uv로 파이썬 시작하기: `error: Project is already initialized in ...`
+- 챕터 09 uv로 파이썬 시작하기: `error: Failed to spawn: main.py`
+- 챕터 09 uv로 파이썬 시작하기: ``error: Cannot initialize a project in ... because `pyproject.toml` already exists`` (uv 0.11은 `error: Project is already initialized in ...`)
 - 챕터 09 uv로 파이썬 시작하기: 자료에 `pip install 패키지`가 나와요
 - 챕터 09 uv로 파이썬 시작하기: `.python-version` 숫자가 슬라이드와 달라요
 - 챕터 09 uv로 파이썬 시작하기: 노트북에서 ipykernel을 설치하라는 알림이 떠요
@@ -470,6 +471,37 @@
 - 챕터 61 CSS 2: 박스 모델로 여백과 테두리 주기: 테두리가 안 보여요
 - 챕터 61 CSS 2: 박스 모델로 여백과 테두리 주기: `margin: 0 auto`가 안 먹어요
 - 챕터 61 CSS 2: 박스 모델로 여백과 테두리 주기: 규칙을 저장해도 안 바뀌어요
+- 챕터 62 CSS 3: flex로 상자를 가로로 놓기: 규칙을 썼는데 줄이 안 서요
+- 챕터 62 CSS 3: flex로 상자를 가로로 놓기: 메뉴에 점이 겹쳐요
+- 챕터 62 CSS 3: flex로 상자를 가로로 놓기: `align-items: center`인데 위에 붙어요
+- 챕터 62 CSS 3: flex로 상자를 가로로 놓기: `justify-content`가 안 먹어요
+- 챕터 62 CSS 3: flex로 상자를 가로로 놓기: column에서 가로 가운데가 안 돼요
+- 챕터 62 CSS 3: flex로 상자를 가로로 놓기: 카드가 찌그러져요
+- 챕터 62 CSS 3: flex로 상자를 가로로 놓기: 카드 폭이 제각각이에요
+- 챕터 63 CSS 4: grid로 칸을 나눠 배치하기: `display: grid`를 줬는데 그대로예요
+- 챕터 63 CSS 4: grid로 칸을 나눠 배치하기: aside가 옆 칸으로 안 가요
+- 챕터 63 CSS 4: grid로 칸을 나눠 배치하기: areas가 통째로 안 먹어요
+- 챕터 63 CSS 4: grid로 칸을 나눠 배치하기: 맨 아래에 새 칸이 생겨요
+- 챕터 63 CSS 4: grid로 칸을 나눠 배치하기: aside가 길게 늘어나요
+- 챕터 63 CSS 4: grid로 칸을 나눠 배치하기: `span 2`를 줘도 카드가 좁아요
+- 챕터 63 CSS 4: grid로 칸을 나눠 배치하기: 가로 스크롤이 생겨요
+- 챕터 64 CSS 5: 화면 크기 맞추기: 휴대폰에서 페이지가 통째로 작아요
+- 챕터 64 CSS 5: 화면 크기 맞추기: 휴대폰에서 옆으로 밀려요
+- 챕터 64 CSS 5: 화면 크기 맞추기: 넓은 창인데 `@media`가 안 먹어요
+- 챕터 64 CSS 5: 화면 크기 맞추기: 한 `@media`만 통째로 안 켜져요
+- 챕터 64 CSS 5: 화면 크기 맞추기: 좁은 창과 넓은 창이 뒤바뀌어요
+- 챕터 64 CSS 5: 화면 크기 맞추기: 휴대폰에서 칸이 둘로 찌그러져요
+- 챕터 64 CSS 5: 화면 크기 맞추기: 목록 안의 목록 글자가 점점 커져요
+- 챕터 64 CSS 5: 화면 크기 맞추기: 기기 툴바 아이콘이 없어요
+- 챕터 65 CSS 6: CSS 완성과 정리: 이렇게 보이면
+- 챕터 65 CSS 6: CSS 완성과 정리: 고쳤는데 화면이 그대로예요
+- 챕터 65 CSS 6: CSS 완성과 정리: 변수 색이 안 나와요(F12 경고 없음)
+- 챕터 65 CSS 6: CSS 완성과 정리: 변수 색이 안 나와요(F12에 ⚠와 줄)
+- 챕터 65 CSS 6: CSS 완성과 정리: 한 곳에서만 변수가 안 먹어요
+- 챕터 65 CSS 6: CSS 완성과 정리: 마우스를 올려도 그대로예요
+- 챕터 65 CSS 6: CSS 완성과 정리: 뗄 때만 툭 바뀌어요
+- 챕터 65 CSS 6: CSS 완성과 정리: 넓은 화면인데 카드가 한 줄에 하나예요
+- 챕터 65 CSS 6: CSS 완성과 정리: 표 선이 두 겹이에요
 - 챕터 66 JS 1: 자바스크립트 시작과 값: `node: command not found`
 - 챕터 66 JS 1: 자바스크립트 시작과 값: `Error: Cannot find module '/Users/haneul/js-basics/mian.js'`
 - 챕터 66 JS 1: 자바스크립트 시작과 값: 고쳤는데 예전 결과가 나와요
@@ -741,3 +773,25 @@
 - 챕터 103 Next.js 10: 빌드와 배포: 고쳤는데 화면이 그대로(`npm start`)
 - 챕터 103 Next.js 10: 빌드와 배포: 가격을 바꿨는데 그대로(○ 1h)
 - 챕터 103 Next.js 10: 빌드와 배포: 환경 변수를 바꿨는데 그대로
+- 챕터 104 파이썬 보충: 예외 처리, 파일, 타입 힌트: `ValueError: invalid literal for int() with base 10: '두 잔'`
+- 챕터 104 파이썬 보충: 예외 처리, 파일, 타입 힌트: `KeyError: '모카'` (except가 있는데도 멈춤)
+- 챕터 104 파이썬 보충: 예외 처리, 파일, 타입 힌트: `FileNotFoundError: [Errno 2] No such file or directory`
+- 챕터 104 파이썬 보충: 예외 처리, 파일, 타입 힌트: `io.UnsupportedOperation: not writable`
+- 챕터 104 파이썬 보충: 예외 처리, 파일, 타입 힌트: `ValueError: I/O operation on closed file.`
+- 챕터 104 파이썬 보충: 예외 처리, 파일, 타입 힌트: `TypeError: write() argument must be str, not int`
+- 챕터 104 파이썬 보충: 예외 처리, 파일, 타입 힌트: `json.decoder.JSONDecodeError: Illegal trailing comma ...`
+- 챕터 104 파이썬 보충: 예외 처리, 파일, 타입 힌트: `json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes`
+- 챕터 104 파이썬 보충: 예외 처리, 파일, 타입 힌트: `TypeError: string indices must be integers, not 'str'`
+- 챕터 104 파이썬 보충: 예외 처리, 파일, 타입 힌트: 파일 내용이 사라졌어요 (오류 없음)
+- 챕터 104 파이썬 보충: 예외 처리, 파일, 타입 힌트: 엉뚱한 안내만 찍혀요
+- 챕터 105 HTTP와 REST 기초: `curl: (7) Failed to connect to localhost port 8000`
+- 챕터 105 HTTP와 REST 기초: `zsh: no matches found: localhost:8000/menus?maxPrice=5000`
+- 챕터 105 HTTP와 REST 기초: `415 Unsupported Media Type`
+- 챕터 105 HTTP와 REST 기초: `{"error": "본문이 JSON 형식이 아니에요"}` (400)
+- 챕터 105 HTTP와 REST 기초: `{"error": "qty는 1 이상의 숫자예요"}` (400)
+- 챕터 105 HTTP와 REST 기초: `405 Method Not Allowed`
+- 챕터 105 HTTP와 REST 기초: `404 Not Found`
+- 챕터 105 HTTP와 REST 기초: `501 Unsupported method`
+- 챕터 105 HTTP와 REST 기초: `TypeError: fetch failed`
+- 챕터 105 HTTP와 REST 기초: 오류 없이 `404 false`가 찍혀요
+- 챕터 105 HTTP와 REST 기초: PowerShell에서 `-X`나 `-d`를 못 알아들어요

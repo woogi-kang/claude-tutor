@@ -1,4 +1,4 @@
-# 배운 범위 (챕터 01~103, 2026-12-19 기준)
+# 배운 범위 (챕터 01~105, 2026-12-21 기준)
 
 챕터 번호를 말할 때는 줄 맨 앞 '챕터 N'의 숫자를 그대로 써요.
 
@@ -11,7 +11,7 @@
 - 챕터 06 팀 레포에서 같이 작업하고 충돌 풀기 (Git): Collaborator 초대, pull, 충돌 해결, PR
 - 챕터 07 커밋 전 변경 취소하기와 잠깐 보관하기 (Git): restore restore --staged stash stash pop
 - 챕터 08 갈라진 기록 합치는 방법 비교하기 (Git): merge --no-ff rebase merge --squash pull 설정
-- 챕터 09 uv로 파이썬 시작하기 (파이썬): uv init uv run uv add uv remove uv sync
+- 챕터 09 uv로 파이썬 시작하기 (파이썬): uv init --no-package uv run uv add uv remove uv sync
 - 챕터 10 VS Code에서 Jupyter 노트북 쓰기 (파이썬): Shift+Enter, 마크다운 셀, Restart, type()
 - 챕터 11 터미널에서 GitHub 다루기 (gh) (GitHub): gh auth login gh repo create gh repo clone gh pr create
 - 챕터 12 파이썬 기초 1 (변수, 타입, 연산) (파이썬): = type() // % and
@@ -64,6 +64,10 @@
 - 챕터 59 HTML 6: 의미 있는 태그로 페이지 완성하기 (웹): <header> <nav> <main> <section> <article> <aside> <footer> id="contact"
 - 챕터 60 CSS 1: 글자와 색 (웹): <link rel="stylesheet"> color font-size font-weight font-family text-align background-color
 - 챕터 61 CSS 2: 박스 모델로 여백과 테두리 주기 (웹): padding: 24px; margin: 0 auto; border: 2px solid #c9ced8; border-radius: 12px; max-width: 720px; box-sizing: border-box;
+- 챕터 62 CSS 3: flex로 상자를 가로로 놓기 (웹): display: flex; gap: 24px; justify-content: space-between; align-items: center; flex-wrap: wrap; flex: 1;
+- 챕터 63 CSS 4: grid로 칸을 나눠 배치하기 (웹): display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; grid-column: span 2; grid-template-areas grid-area: header; align-self: start;
+- 챕터 64 CSS 5: 화면 크기 맞추기 (웹): <meta name="viewport" ...> @media (width >= 600px) { } max-width: 100%; font-size: 1.25rem; min-height: 50vh; Ctrl+Shift+M
+- 챕터 65 CSS 6: CSS 완성과 정리 (웹): :root { --main: #2459c9; } color: var(--main); nav a:hover { } transition: background-color 0.2s; border-collapse: collapse;
 - 챕터 66 JS 1: 자바스크립트 시작과 값 (웹): node -v node main.js console.log(값); const let typeof ${변수} .length .includes()
 - 챕터 67 JS 2: 연산과 조건 (웹): += Number() === && || ! if (조건) { } else if 조건 ? A : B switch break
 - 챕터 68 JS 3: 반복문 (for, while, break, continue) (웹): for (let i = 0; i < 5; i++) { } while (조건) { } break; continue;
@@ -100,6 +104,8 @@
 - 챕터 101 Next.js 8: 메타데이터와 SEO (Next.js): export const metadata: Metadata = { title: "메뉴" }; title: { default, template: "%s | 우리 카페" } export async function generateMetadata({ params }) export default async function sitemap() export default function robots() robots: { index: false }
 - 챕터 102 Next.js 9: 이미지, 폰트, 환경 변수 (Next.js): <Image src width height /> images.remotePatterns import { Jua } from "next/font/google" process.env.MENU_API_URL NEXT_PUBLIC_
 - 챕터 103 Next.js 10: 빌드와 배포 (Next.js): npm run build npm start git check-ignore -v .env.local .next node_modules git push origin main
+- 챕터 104 파이썬 보충: 예외 처리, 파일, 타입 힌트 (파이썬): uv init --no-package cafe-orders except FileNotFoundError: with open("orders.json", encoding="utf-8") as f: json.dump(data, f, ensure_ascii=False, indent=2) def total(price: int, qty: int) -> int:
+- 챕터 105 HTTP와 REST 기초 (백엔드): curl -i 주소 curl -X POST -H "Content-Type: application/json" -d '{...}' 주소 curl -v 주소
 
 ## 수업에서 배운 것 (교안 챕터는 아직 없음)
 - JavaScript 함수 표현식(const f = function () { }), 화살표 함수와 콜백 함수 더 쓰기 (2026-12-03 수업)
