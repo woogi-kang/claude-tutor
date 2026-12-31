@@ -203,7 +203,7 @@ Windows PowerShell에서는 내려받은 키트 폴더에서 아래처럼 실행
 .\install.ps1 -Project C:\tutor-test
 ```
 
-npm 패키지로도 같은 일을 합니다. 실행한 폴더가 아닌 곳에 설치하려면 `--project`를 붙입니다.
+npm 패키지로도 같은 일을 하도록 만들어 두었지만, 지금은 안내하지 않습니다. 수강생은 설치 한 줄을 씁니다. 실행한 폴더가 아닌 곳에 설치하려면 `--project`를 붙입니다.
 
 ```bash
 npx claude-tutor@latest init --project ~/tutor-test
@@ -220,7 +220,7 @@ bash install.sh
 
 ## 짧은 명령 claude-tutor
 
-설치 한 줄(`curl`, `irm`, `npx` 모두)은 묻지 않고 `~/.local/bin/claude-tutor`를 만듭니다. 수업 폴더나 그 아래 폴더에서 `claude-tutor update`, `claude-tutor level 2 코드`처럼 씁니다. 이 명령은 지금 폴더에서 위로 올라가며 `.claude/tutor/VERSION`이 있는 수업 폴더를 찾아 그 폴더의 키트 명령을 실행합니다. `update`는 최신 릴리스의 `install.sh`를 받아 실행하므로 명령 파일도 함께 새것이 됩니다.
+설치 한 줄(`curl`, `irm`)은 묻지 않고 `~/.local/bin/claude-tutor`를 만듭니다. 수업 폴더나 그 아래 폴더에서 `claude-tutor update`, `claude-tutor level 2 코드`처럼 씁니다. 이 명령은 지금 폴더에서 위로 올라가며 `.claude/tutor/VERSION`이 있는 수업 폴더를 찾아 그 폴더의 키트 명령을 실행합니다. `update`는 최신 릴리스의 `install.sh`를 받아 실행하므로 명령 파일도 함께 새것이 됩니다.
 
 | 항목 | 내용 |
 | --- | --- |
@@ -232,6 +232,8 @@ bash install.sh
 | 끄기 | 환경 변수 `CLAUDE_TUTOR_NO_COMMAND=1`이면 만들지 않습니다(셸 파일 비교 시험용) |
 
 ## npm 명령
+
+지금은 안내하지 않는 방법입니다. 수강생은 설치 한 줄과 `claude-tutor` 명령을 씁니다.
 
 `npx claude-tutor` 명령은 Node.js로 동작하는 얇은 껍데기입니다. 패키지 안에 키트 파일과 `install.sh`가 그대로 들어 있고, 실제 설치는 `curl` 한 줄과 같은 `install.sh`가 합니다. 그래서 어느 방법으로 설치했든 같은 파일이 생기고, 서로 다른 방법으로 업데이트해도 됩니다.
 
@@ -268,10 +270,11 @@ bash install.sh
     ├── bin/claude-tutor 터미널 명령
     ├── hooks/           요청을 거르는 스크립트
     ├── levels/          Level1~3 설정
-    ├── learned.md       배운 범위
+    ├── learned.md       배운 범위 (같은 내용이 CLAUDE.md 맨 아래에도 들어감)
     ├── errors.md        오류와 챕터 찾기표 (/error 가 사용)
     ├── memory/          공부 기록: 오답노트, 복습 노트, 학습 기록
     ├── linked           하위 폴더에 복사한 settings.json 목록 (지울 때 함께 지움)
+    ├── linked-skills    학습 명령을 복사한 폴더 목록 (지울 때 함께 지움)
     ├── viz-player.html  브라우저 그림 화면 틀
     ├── viz/             Claude가 만든 브라우저 그림 (최근 30개, 넘긴 날짜 skips)
     └── backup/          설치 전 원래 파일
@@ -285,7 +288,7 @@ flowchart LR
     G -->|"대신 만들어 달라는 요청"| B["세 줄 양식 안내"]
     G -->|"질문, 설명 요청, 내 코드 첨부"| C["Claude"]
     R["튜터 규칙<br/>CLAUDE.md"] -.-> C
-    L["배운 범위<br/>learned.md"] -.-> C
+    L["배운 범위<br/>CLAUDE.md 맨 아래"] -.-> C
     C -->|"명령 실행"| P{"권한과 명령 검사<br/>settings.json, bash_guard"}
     P -->|"읽기, 실행"| OK["허용"]
     P -->|"파일 고치기, 커밋, 푸시"| NO["거부"]
@@ -295,7 +298,7 @@ flowchart LR
 | 장치 | 파일 | 하는 일 |
 | --- | --- | --- |
 | 튜터 규칙 | `CLAUDE.md`, 말투 `tutor` | 정답 대신 힌트를 주고, 배운 범위 안에서 짧게 설명 |
-| 요청 거르기 | `prompt_gate.sh` | "만들어줘", "고쳐 주세요", "전부 해 줘" 같은 요청에는 세 줄 양식을, "커밋 메시지 써 줘"에는 `/commit-help`를 안내 |
+| 요청 거르기 | `prompt_gate.sh` | "만들어줘", "고쳐 주세요", "전부 해 줘" 같은 요청에는 세 줄 양식을 안내. Level2는 함수 하나처럼 작은 요청은 통과하고, 화면이나 앱을 통째로 맡기는 말과 과제를 대신 풀어 달라는 말만 걸러 냄. "커밋 메시지 써 줘"에는 `/commit-help`를 안내 |
 | 권한 | `settings.json`, `bash_guard.sh` | 단계에 따라 파일 수정을 막고, 커밋과 푸시는 모든 단계에서 막음 |
 
 ### 질문을 보내면
@@ -332,9 +335,11 @@ flowchart TD
 
 ### 하위 폴더
 
-Claude Code는 `settings.json`(hook, 차단 규칙, 상태줄, 기본 모델)을 시작한 폴더에서만 읽고 위쪽 폴더에서는 찾지 않습니다. `CLAUDE.md`와 스킬은 위쪽 폴더에서도 읽습니다. 그래서 수업 폴더 아래의 `01_frontend`, `02_backend` 같은 폴더에서 켜면 말투와 스킬은 되지만 요청 걸러내기와 차단 규칙이 빠집니다.
+Claude Code는 `settings.json`(hook, 차단 규칙, 상태줄, 기본 모델)을 시작한 폴더에서만 읽고 위쪽 폴더에서는 찾지 않습니다. `CLAUDE.md`는 위쪽 폴더에서도 모두 읽고, 스킬은 Git 저장소 맨 위까지만 찾습니다. 그래서 수업 폴더 아래의 `01_frontend`, `02_backend` 같은 폴더에서 켜면 말투와 스킬은 되지만 요청 걸러내기와 차단 규칙이 빠지고, `uv init`이나 `git clone`으로 따로 저장소가 된 폴더에서는 학습 명령까지 빠집니다.
 
-- 설치할 때 수업 폴더 아래 두 단계까지(숨김 폴더, `node_modules`, `venv` 제외)에 현재 단계의 `settings.json`을 복사하고 `.claude/.gitignore`를 둡니다. hook 경로는 수업 폴더의 키트를 가리키므로 키트 파일은 한 벌만 있습니다.
+- 설치할 때 수업 폴더 아래 두 단계까지(숨김 폴더, `node_modules`, `venv` 제외)에 현재 단계의 `settings.json`을 복사하고 `.claude/.gitignore`를 둡니다. hook 경로는 수업 폴더의 키트를 가리키므로 hook과 기록은 한 벌만 있습니다.
+- 따로 Git 저장소인 폴더에는 학습 명령(`skills/`)도 복사하고, 저장소 바로 아래 폴더(`frontend`, `backend` 등)까지 설정을 복사합니다. 같은 이름의 스킬이 이미 있으면 그대로 둡니다. 복사한 스킬은 폴더마다 `.gitignore`가 있어 커밋되지 않습니다.
+- `claude-tutor link`는 실행한 폴더를 깊이와 상관없이 연결합니다.
 - 학생이 이미 자기 `.claude/settings.json`을 둔 폴더는 건드리지 않습니다.
 - `/level`로 단계를 바꾸면 복사본도 함께 바뀌고, 키트를 지우면 복사본과 빈 `.claude` 폴더도 지웁니다.
 
@@ -344,7 +349,8 @@ Claude Code는 `settings.json`(hook, 차단 규칙, 상태줄, 기본 모델)을
 - Claude를 시작할 때마다 단계 파일, 서명, `settings.json`을 검사합니다. `level` 파일에 숫자만 적거나 서명을 지우면 Level1로 되돌리고 시작 줄에 이유를 띄웁니다. `settings.json`만 바꾼 경우는 그 단계의 원본으로 복구합니다(이전 파일은 `tutor/backup`).
 - 한계: 수강생이 자기 컴퓨터에서 키트 파일을 직접 읽고 서명 규칙을 따라 만들면 올릴 수 있습니다. 실수와 Claude를 통한 변경을 막는 장치이고, 완전한 잠금은 아닙니다.
 - 수업 폴더나 연결된 폴더에서 `claude`를 켤 때마다 시작 hook이 새 하위 폴더를 조용히 연결합니다.
-- 연결되지 않은 새 폴더에서 바로 켜면 시작 안내(`지금 튜터 단계는 ...`)가 없습니다. 위쪽 `CLAUDE.md`는 읽히므로 Claude가 첫 답에서 `claude-tutor link`를 실행하고 `/exit` 후 다시 켜라고 안내합니다. 세 단계 아래 폴더도 같은 방법입니다.
+- 연결되지 않은 새 폴더에서 바로 켜면 시작 안내(`지금 튜터 단계는 ...`)가 없습니다. 위쪽 `CLAUDE.md`는 읽히므로 Claude가 첫 답에서 `claude-tutor link`를 실행하고 `/exit` 후 다시 켜라고 안내합니다. 세 단계보다 깊은 폴더도 같은 방법입니다.
+- 켤 때 학습 명령을 새로 넣은 폴더라면 시작 줄에 `/exit` 후 다시 켜라는 안내가 나옵니다. 이미 켜진 Claude는 방금 넣은 스킬을 읽지 못하기 때문입니다.
 
 ### 그림 설명
 

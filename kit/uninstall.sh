@@ -12,12 +12,25 @@ if [ "$YES" -ne 1 ]; then
   case "$ans" in y|Y) ;; *) echo "Cancelled."; exit 0;; esac
 fi
 
+# Remove the kit skills copied into subfolders that are their own Git repository (listed in tutor/linked-skills).
+# Only folders whose .gitignore starts with our mark are ours; a team's own skill of the same name stays.
+if [ -f "$TUTOR_DIR/linked-skills" ]; then
+  while IFS= read -r d; do
+    [ -d "$d" ] || continue
+    for s in hint review explain why quiz commit-help level error wrapup; do
+      case "$(head -1 "$d/$s/.gitignore" 2>/dev/null)" in '# claude-tutor'*) rm -rf "${d:?}/$s";; esac
+    done
+    rmdir "$d" 2>/dev/null
+  done < "$TUTOR_DIR/linked-skills"
+  rm -f "$TUTOR_DIR/linked-skills"
+fi
+
 # Remove the settings.json copies placed in subfolders (they are listed in tutor/linked).
 if [ -f "$TUTOR_DIR/linked" ]; then
   while IFS= read -r f; do
     [ -f "$f" ] || continue
     d="$(dirname "$f")"; rm -f "$f"
-    [ -f "$d/.gitignore" ] && [ "$(cat "$d/.gitignore")" = '*' ] && rm -f "$d/.gitignore"
+    [ -f "$d/.gitignore" ] && case "$(cat "$d/.gitignore")" in '*'|'# claude-tutor'*) rm -f "$d/.gitignore";; esac
     rmdir "$d" 2>/dev/null
   done < "$TUTOR_DIR/linked"
   rm -f "$TUTOR_DIR/linked"

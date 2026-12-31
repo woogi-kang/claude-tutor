@@ -61,7 +61,7 @@ cmd_status() {
 cmd_check() {
   local L v latest ok=1 tmp
   L="$(cur_level)"; v="$(cur_ver)"; latest="$(cat "$TUTOR_DIR/LATEST" 2>/dev/null)"
-  if [ -n "$latest" ] && [ "$latest" != "$v" ]; then echo "키트 버전   $v (최신 $latest, 이 폴더에서 claude-tutor update 를 실행해 주세요. 짧은 명령이 없으면 npx claude-tutor@latest update)"; else echo "키트 버전   $v"; fi
+  if [ -n "$latest" ] && [ "$latest" != "$v" ]; then echo "키트 버전   $v (최신 $latest, 이 폴더에서 claude-tutor update 를 실행해 주세요. 짧은 명령이 없으면 설치할 때 쓴 한 줄을 다시 실행해 주세요)"; else echo "키트 버전   $v"; fi
   echo "현재 단계   Level$L $(lvname "$L")"
   if cmp -s "$CLAUDE_HOME/settings.json" "$TUTOR_DIR/levels/level-$L.json"; then
     echo "settings    키트 원본과 같아요"
@@ -319,36 +319,121 @@ cmd_viz() {
 }
 
 # ---- 하위 폴더 연결 ----
-# Claude Code 는 settings.json 을 위쪽 폴더에서 찾아 주지 않아요. 수업 폴더 아래 폴더(01_frontend 등)에서
+# Claude Code 는 settings.json 을 시작한 폴더에서만 읽어요. 수업 폴더 아래 폴더(01_frontend 등)에서
 # claude 를 켜면 hook, 차단 규칙, 상태줄이 빠져요. 그래서 하위 폴더에 같은 settings.json 을 복사해 둬요.
-# 복사한 파일 목록은 tutor/linked 에 적고, 단계를 바꾸거나 지울 때 같이 고쳐요.
+# 스킬은 위쪽 폴더에서도 읽지만 Git 저장소 맨 위까지만 올라가요. uv init 이나 clone 으로 따로 저장소가 된
+# 폴더에서는 학습 명령이 안 보여서, 그런 폴더에는 스킬도 복사해요.
+# 복사한 settings.json 목록은 tutor/linked, 스킬을 넣은 폴더 목록은 tutor/linked-skills 에 적고,
+# 업데이트하거나 단계를 바꾸거나 지울 때 같이 고쳐요.
 LINKED="$TUTOR_DIR/linked"
+LINKED_SKILLS="$TUTOR_DIR/linked-skills"
+KIT_SKILLS="hint review explain why quiz commit-help level error wrapup"
+SKILL_MARK="# claude-tutor"   # 복사한 스킬 폴더의 .gitignore 첫 줄. 뒤에 버전을 붙여요.
+NL='
+'
 link_refresh() {
   [ -f "$LINKED" ] || return 0
   local f
   while IFS= read -r f; do [ -f "$f" ] && cp "$CLAUDE_HOME/settings.json" "$f"; done < "$LINKED"
 }
+# 한 폴더의 .claude 에 키트 스킬을 넣어요. 같은 이름의 스킬이 이미 있고 키트가 넣은 게 아니면 건드리지 않아요.
+link_skills() {  # $1 = 폴더
+  local dst="$1/.claude/skills" s line want
+  want="$SKILL_MARK $(cur_ver)"
+  for s in $KIT_SKILLS; do
+    [ -d "$CLAUDE_HOME/skills/$s" ] || continue
+    if [ -e "$dst/$s" ]; then
+      line=""; { IFS= read -r line < "$dst/$s/.gitignore"; } 2>/dev/null
+      case "$line" in "$SKILL_MARK"*) ;; *) continue;; esac
+      [ "$FRESH" = 0 ] && [ "$line" = "$want" ] && continue
+      rm -rf "${dst:?}/$s"
+    fi
+    mkdir -p "$dst" 2>/dev/null && cp -R "$CLAUDE_HOME/skills/$s" "$dst/$s" 2>/dev/null || continue
+    printf '%s\n*\n' "$want" > "$dst/$s/.gitignore"
+    NEWSKILLS=$((NEWSKILLS+1))
+  done
+  [ -d "$dst" ] || return 0
+  grep -qxF "$dst" "$LINKED_SKILLS" 2>/dev/null || echo "$dst" >> "$LINKED_SKILLS"
+}
+# 지금 있는 폴더가 수업 폴더 아래면 수업 폴더 기준 경로를 출력해요. 숨김 폴더와 node_modules 안은 빼요.
+link_here() {  # $1 = 수업 폴더
+  local top here rel
+  top="$(cd "$1" 2>/dev/null && pwd -P)" && here="$(pwd -P)" || return 0
+  case "$here/" in "$top/"?*) rel="${here#"$top"/}";; *) return 0;; esac
+  case "/$rel/" in */.*|*/node_modules/*|*/__pycache__/*|*/venv/*) return 0;; esac
+  printf '%s' "$1/$rel"
+}
+link_find() {  # $1 = 폴더, $2 = 깊이
+  find "$1" -mindepth 1 -maxdepth "$2" \( -name '.*' -o -name node_modules -o -name __pycache__ -o -name venv \) -prune -o -type d -print 2>/dev/null
+}
 cmd_link() {
-  local quiet=0 proj root n=0 skip=0 d t cur
-  [ "${1:-}" = "--quiet" ] && quiet=1
+  local quiet=0 start=0 first proj here="" repo="" up n=0 skip=0 d t list more known same ref sum size f
+  FRESH=0; NEWSKILLS=0
+  while [ $# -gt 0 ]; do case "$1" in --quiet) quiet=1;; --start) start=1;; --fresh) FRESH=1;; esac; shift; done
   proj="$(cat "$TUTOR_DIR/project" 2>/dev/null)"
-  [ -n "$proj" ] || { [ "$quiet" = 1 ] && echo 0 || echo "이 설치는 수업 폴더 설치가 아니라서 하위 폴더 연결이 필요 없어요."; return 0; }
+  [ -n "$proj" ] || { [ "$start" = 1 ] && return 0; [ "$quiet" = 1 ] && echo 0 || echo "이 설치는 수업 폴더 설치가 아니라서 하위 폴더 연결이 필요 없어요."; return 0; }
   touch "$LINKED"
+  # 1. 수업 폴더 아래 두 단계까지. 두 번째 단계가 Git 저장소면 그 바로 아래 폴더(frontend, backend 등)도 넣어요.
+  list="$(link_find "$proj" 2)"; more=""
+  while IFS= read -r d; do
+    [ -n "$d" ] && [ -e "$d/.git" ] || continue
+    up="${d#"$proj"/}"
+    case "$up" in */*) more="$more$NL$(link_find "$d" 1)";; esac
+  done <<EOF2
+$list
+EOF2
+  # 2. 지금 있는 폴더는 깊이와 상관없이 넣어요. Git 저장소 안이면 저장소 맨 위와 그 바로 아래 폴더도 넣어요.
+  here="$(link_here "$proj")"
+  if [ -n "$here" ]; then
+    up="$here"
+    while [ "$up" != "$proj" ] && [ -n "$up" ]; do
+      [ -e "$up/.git" ] && { repo="$up"; break; }
+      up="${up%/*}"
+    done
+    more="$more$NL$here"
+    [ -n "$repo" ] && more="$more$NL$repo$NL$(link_find "$repo" 1)"
+  fi
+  list="$(printf '%s\n%s\n' "$list" "$more" | awk 'NF && !seen[$0]++')"
+  # 3. 이미 같은 설정이 들어 있는 폴더는 한 번에 골라내요. 켤 때마다 도는 일이라 폴더마다 명령을 부르지 않게 해요.
+  known="$NL$(cat "$LINKED")$NL"; same="$NL"
+  ref="$(cksum < "$CLAUDE_HOME/settings.json" | awk '{print $1, $2}')"
+  while read -r sum size f; do
+    [ "$sum $size" = "$ref" ] && same="$same$f$NL"
+  done <<EOF2
+$(printf '%s\n' "$list" | sed 's|$|/.claude/settings.json|' | tr '\n' '\0' | xargs -0 cksum 2>/dev/null)
+EOF2
   while IFS= read -r d; do
     [ -n "$d" ] || continue
     t="$d/.claude/settings.json"
-    if [ -f "$t" ] && ! grep -qxF "$t" "$LINKED" && ! cmp -s "$t" "$CLAUDE_HOME/settings.json"; then skip=$((skip+1)); continue; fi
-    mkdir -p "$d/.claude" 2>/dev/null && cp "$CLAUDE_HOME/settings.json" "$t" 2>/dev/null || continue
-    [ -e "$d/.claude/.gitignore" ] || echo '*' > "$d/.claude/.gitignore"
-    grep -qxF "$t" "$LINKED" || echo "$t" >> "$LINKED"
+    case "$same" in
+      *"$NL$t$NL"*) ;;
+      *)
+        if [ -f "$t" ]; then case "$known" in *"$NL$t$NL"*) ;; *) skip=$((skip+1)); continue;; esac; fi
+        # .claude 가 이미 있던 폴더(팀 저장소 등)에서는 키트가 넣은 파일만 Git 에서 빼요.
+        if [ ! -e "$d/.claude/.gitignore" ]; then
+          if [ -d "$d/.claude" ]; then f="$SKILL_MARK$NL.gitignore${NL}settings.json"; else f='*'; fi
+        else f=""; fi
+        mkdir -p "$d/.claude" 2>/dev/null && cp "$CLAUDE_HOME/settings.json" "$t" 2>/dev/null || continue
+        [ -n "$f" ] && printf '%s\n' "$f" > "$d/.claude/.gitignore";;
+    esac
+    case "$known" in *"$NL$t$NL"*) ;; *) echo "$t" >> "$LINKED";; esac
+    if [ -e "$d/.git" ]; then
+      first=0; [ "$d" = "$repo" ] && [ ! -e "$d/.claude/skills" ] && first=1
+      link_skills "$d"
+      # 시작 hook 이 부를 때: 이번에 켠 Claude 는 방금 넣은 스킬을 못 읽어서 다시 켜라고 알려야 해요.
+      [ "$start" = 1 ] && [ "$first" = 1 ] && [ "$NEWSKILLS" -gt 0 ] && echo new
+    fi
     n=$((n+1))
   done <<EOF2
-$(find "$proj" -mindepth 1 -maxdepth 2 \( -name '.*' -o -name node_modules -o -name __pycache__ -o -name venv \) -prune -o -type d -print 2>/dev/null)
+$list
 EOF2
+  [ "$start" = 1 ] && return 0
   if [ "$quiet" = 1 ]; then echo "$n"; return 0; fi
   echo "하위 폴더 ${n}곳에 튜터 설정을 연결했어요."
+  [ "$NEWSKILLS" -gt 0 ] && echo "따로 Git 저장소인 폴더에는 학습 명령도 넣었어요."
   [ "$skip" -gt 0 ] && echo "이미 자기 settings.json 이 있는 ${skip}곳은 건드리지 않았어요."
-  echo "새 폴더를 만들었다면 수업 폴더에서 다시 실행해 주세요: bash .claude/tutor/bin/claude-tutor link"
+  [ -n "$here" ] && echo "지금 폴더에서 켜 둔 Claude는 /exit 로 끄고 다시 켜 주세요."
+  echo "새 폴더를 만들었다면 그 폴더로 이동해서 다시 실행해 주세요: claude-tutor link"
 }
 cmd_uninstall() { bash "$TUTOR_DIR/uninstall.sh" "$@"; }
 
@@ -360,9 +445,9 @@ claude-tutor 명령
   level [N]          단계 보기, 바꾸기 (올리기는 --code 코드)
   focus 분           그 시간 동안 AI에게 질문을 못 보내요
   notes              오답노트, 복습 노트 보기 (--clear 지우기)
-  link               01_frontend 같은 하위 폴더에서도 튜터가 켜지게 설정 복사
+  link               하위 폴더와 지금 폴더에서도 튜터가 켜지게 설정 복사
   viz                Claude가 만든 그림 설명을 브라우저로 띄워요 (Claude가 써요)
-  update             최신 버전으로 업데이트 (npx claude-tutor@latest update 와 같아요)
+  update             최신 버전으로 업데이트 (설치할 때 쓴 한 줄을 다시 실행해도 같아요)
   uninstall          원래 설정으로 되돌리고 지우기
 EOF
 }

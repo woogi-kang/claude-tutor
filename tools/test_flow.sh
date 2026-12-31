@@ -61,7 +61,7 @@ t "기본 모델 sonnet" eq "$(json_get "$PR/.claude/settings.json" model)" sonn
 t "settings 경로는 ~/practice 모양(HOME 의 띄어쓰기와 상관없음)" grep -q '"bash ~/practice/.claude/tutor/bin/statusline.sh"' "$PR/.claude/settings.json"
 t "hook 경로는 \$HOME/practice 모양" grep -qF 'bash \"$HOME/practice/.claude/tutor/hooks/prompt_gate.sh\"' "$PR/.claude/settings.json"
 t "스킬이 ~/practice 명령을 불러요" grep -q 'bash ~/practice/.claude/tutor/bin/claude-tutor memo' "$PR/.claude/skills/wrapup/SKILL.md"
-t "CLAUDE.md 가 폴더 learned.md 를 불러요" grep -q '@~/practice/.claude/tutor/learned.md' "$PR/.claude/CLAUDE.md"
+t "CLAUDE.md 안에 배운 범위" grep -q '^# 배운 범위' "$PR/.claude/CLAUDE.md"
 t "learned.md 깔림" test -s "$PR/.claude/tutor/learned.md"
 t "설정 파일에 ~/.claude 경로 없음" no grep -rlE '(~|\$HOME)/\.claude' "$PR/.claude/settings.json" "$PR/.claude/CLAUDE.md" "$PR/.claude/skills" "$PR/.claude/tutor/hooks" "$PR/.claude/tutor/bin"
 # settings.json 의 명령을 Claude Code 처럼 bash -c 로 돌려요.
@@ -101,12 +101,9 @@ mkdir -p "$W/rel2" && tar xzf "$W/src2/dist/claude-tutor.tar.gz" -C "$W/rel2"
 echo "0.1.1" > "$W/LATEST"
 VC="$(TUTOR_LATEST_URL="$(fileurl "$W/LATEST")" bash -c "$SSC" < /dev/null)"
 t "옛 버전이면 시작 줄에 업데이트 안내" bash -c "printf '%s' \"\$1\" | grep -q -- '-> 0.1.1'" _ "$VC"
-# npx 가 있으면 npm 명령, 없으면 설치 한 줄을 안내해요.
-if command -v npx >/dev/null 2>&1; then
-  t "업데이트 안내에 npx 명령" bash -c "printf '%s' \"\$1\" | grep -q 'npx claude-tutor@latest update'" _ "$VC"
-else
-  t "업데이트 안내에 설치 한 줄" bash -c "printf '%s' \"\$1\" | grep -q 'releases/latest/download/install.sh | bash'" _ "$VC"
-fi
+# 짧은 명령이 없는 설치에는 설치 한 줄을 안내해요. npx 는 안내하지 않아요.
+t "업데이트 안내에 설치 한 줄" bash -c "printf '%s' \"\$1\" | grep -q 'releases/latest/download/install.sh | bash'" _ "$VC"
+t "업데이트 안내에 npx 없음" no bash -c "printf '%s' \"\$1\" | grep -q npx" _ "$VC"
 t "업데이트 안내에 claude-tutor update 없음" no bash -c "printf '%s' \"\$1\" | grep -q 'claude-tutor update'" _ "$VC"
 json_str_ok "$VC" >/dev/null 2>&1; t "시작 줄은 올바른 JSON" json_str_ok "$VC"
 OUT="$(inst "$PR" "$W/rel2/claude-tutor" --yes 2>&1)"

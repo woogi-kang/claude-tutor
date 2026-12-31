@@ -200,7 +200,8 @@ cp "$SRC/kit/uninstall.sh" "$TUTOR_DIR/uninstall.sh"
 cp "$SRC/kit/command.sh" "$TUTOR_DIR/command.sh" 2>/dev/null
 cp "$SRC/kit/viz/player.html" "$TUTOR_DIR/viz-player.html"
 cp "$SRC/install.sh" "$TUTOR_DIR/install.sh" 2>/dev/null
-cp "$SRC/kit/CLAUDE.md" "$CLAUDE_HOME/CLAUDE.md"
+# The learned scope goes inside CLAUDE.md. As an @import it counts as an outside file in subfolders and needs an approval.
+{ cat "$SRC/kit/CLAUDE.md"; [ -f "$SRC/learned.md" ] && { printf '\n'; cat "$SRC/learned.md"; }; } > "$CLAUDE_HOME/CLAUDE.md"
 cp "$SRC/kit/output-styles/tutor.md" "$CLAUDE_HOME/output-styles/tutor.md"
 for s in $SKILLS; do rm -rf "$CLAUDE_HOME/skills/$s"; cp -R "$SRC/kit/skills/$s" "$CLAUDE_HOME/skills/$s"; done
 [ -n "$PROJECT" ] && [ ! -e "$CLAUDE_HOME/.gitignore" ] && echo '*' > "$CLAUDE_HOME/.gitignore"
@@ -245,9 +246,10 @@ echo "$LEVEL" > "$TUTOR_DIR/level"
 # Check the level signature: a level above 1 that was not set by /level with the class code goes back to Level1.
 bash "$TUTOR_DIR/bin/claude-tutor" verify >/dev/null 2>&1 || true
 # Folder install: claude only reads settings.json from the folder it starts in, so copy it into subfolders too.
+# Subfolders that are their own Git repository also get the skills (claude stops looking for them at the repository root).
 if [ -n "$PROJECT" ]; then
-  NSUB="$(bash "$TUTOR_DIR/bin/claude-tutor" link --quiet 2>/dev/null)"
-  [ "${NSUB:-0}" -gt 0 ] 2>/dev/null && say "  Also set up $NSUB subfolder(s) so claude works there too. New subfolders: run  bash .claude/tutor/bin/claude-tutor link"
+  NSUB="$(bash "$TUTOR_DIR/bin/claude-tutor" link --quiet --fresh 2>/dev/null)"
+  [ "${NSUB:-0}" -gt 0 ] 2>/dev/null && say "  Also set up $NSUB subfolder(s) so claude works there too. New subfolders: go into the folder and run  claude-tutor link"
 fi
 
 # 7. Folder install: the short command claude-tutor in ~/.local/bin (shared by all class folders).

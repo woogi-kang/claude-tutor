@@ -1,111 +1,111 @@
-# 배운 범위 (챕터 01~105, 2026-12-21 기준)
+# 배운 범위 (챕터 01~105, 2026-12-31 기준)
 
 챕터 번호를 말할 때는 줄 맨 앞 '챕터 N'의 숫자를 그대로 써요.
 
 ## 배운 것
-- 챕터 01 터미널 기초 (터미널): pwd ls cd mkdir rm
-- 챕터 02 Git 기본 흐름 (Git): add commit push pull clone
-- 챕터 03 Git 브랜치와 협업 (Git): branch checkout merge reset Pull Request
-- 챕터 04 Git diff로 확인하기 (Git): diff diff --staged show .gitignore
-- 챕터 05 VS Code Git Graph로 기록 보기 (Git): Git Graph 확장, HEAD, origin/main
-- 챕터 06 팀 레포에서 같이 작업하고 충돌 풀기 (Git): Collaborator 초대, pull, 충돌 해결, PR
-- 챕터 07 커밋 전 변경 취소하기와 잠깐 보관하기 (Git): restore restore --staged stash stash pop
-- 챕터 08 갈라진 기록 합치는 방법 비교하기 (Git): merge --no-ff rebase merge --squash pull 설정
-- 챕터 09 uv로 파이썬 시작하기 (파이썬): uv init --no-package uv run uv add uv remove uv sync
-- 챕터 10 VS Code에서 Jupyter 노트북 쓰기 (파이썬): Shift+Enter, 마크다운 셀, Restart, type()
-- 챕터 11 터미널에서 GitHub 다루기 (gh) (GitHub): gh auth login gh repo create gh repo clone gh pr create
-- 챕터 12 파이썬 기초 1 (변수, 타입, 연산) (파이썬): = type() // % and
-- 챕터 13 파이썬 기초 2 (문자열, 리스트, for) (파이썬): word[0:2] f-string [ ] append for
-- 챕터 14 파이썬 기초 3 (in, 2차원 리스트) (파이썬): in not in scores[1][2] len(scores[0])
-- 챕터 15 파이썬 기초 4 (딕셔너리) (파이썬): {키: 값} menu["latte"] get del items()
-- 챕터 16 파이썬 기초 5 (집합) (파이썬): set() add discard \| & -
-- 챕터 17 제어문 1 (조건문 if) (파이썬): if elif else and not in
-- 챕터 18 제어문 2 (반복 제어 while, break) (파이썬): range() enumerate() while break continue
-- 챕터 19 함수 1 (정의, 매개변수, return) (파이썬): def 이름() 매개변수 return None
-- 챕터 20 함수 2 (기본값, 지역 변수와 전역 변수) (파이썬): size="M" 키워드 인자 지역 변수 global x = f(x)
-- 챕터 21 함수 3 (lambda, map, filter) (파이썬): lambda x: x + 10 map filter list(map(...))
-- 챕터 22 정렬과 sorted, max, min 제대로 쓰기 (파이썬): sorted(key=) sort() reverse=True max(d, key=d.get) default=
-- 챕터 23 리스트 컴프리헨션 (파이썬): [x for x in xs] if if else {k: v for ...} {x for ...}
-- 챕터 24 클래스 1 (붕어빵 틀과 붕어빵) (파이썬): class Bread: __init__ self.flavor def intro(self):
-- 챕터 25 클래스 2 (`__str__`과 `__repr__`) (파이썬): __str__ __repr__ str() repr() sorted(key=lambda b: b.price)
-- 챕터 26 클래스 3 (상속과 클래스 변수) (파이썬): Bread.shop class Dog(Animal): super().__init__() isinstance()
-- 챕터 27 클래스 4 (캡슐화) (파이썬): self._stamps self.__password get_password() @property @password.setter
-- 챕터 28 미니 프로젝트: 장바구니 (들여쓰기, items, 모듈) (파이썬): for p, q in d.items(): import product from product import Product import coupon as cp if __name__ == "__main__":
-- 챕터 29 Docker 1 (컨테이너 실행하기) (Docker): docker pull nginx docker run -d --name web -p 8080:80 nginx docker ps -a docker stop web docker rm web
-- 챕터 30 Docker 2 (컨테이너 안에 들어가기, 볼륨, compose) (Docker): docker exec -it web bash -v cafe-html:/usr/share/nginx/html -v ./site:/usr/share/nginx/html docker volume ls docker compose up -d
-- 챕터 31 nginx 기초 (웹 서버와 리버스 프록시) (Docker): curl localhost/menu/ location / { root ...; } proxy_pass http://menu/; docker exec cafe-web-1 nginx -t docker exec cafe-web-1 nginx -s reload
-- 챕터 32 데이터베이스 기초 (표, 타입, 기본 키, SQL 맛보기) (데이터베이스): CREATE DATABASE cafe; CREATE TABLE orders (...); INSERT INTO orders VALUES (...); SELECT * FROM orders WHERE id = 2; USE cafe; / \c cafe
-- 챕터 33 Docker 3 (MySQL 컨테이너) (Docker): docker run -e MYSQL_ROOT_PASSWORD=… mysql:8.4 docker exec -it db mysql -u root -p CREATE DATABASE CREATE TABLE -v cafe-data:/var/lib/mysql
-- 챕터 34 Docker 4 (PostgreSQL 컨테이너로 데이터베이스 쓰기) (Docker): docker run -e POSTGRES_PASSWORD=... postgres:18 docker exec -it pg psql -U postgres \l \c \dt -v pg-data:/var/lib/postgresql
-- 챕터 35 Docker 5 (명령어 한눈에 보기) (Docker): docker cp shop_demo.sql my-pg:/tmp/ docker exec -i my-pg psql -U postgres < shop_demo.sql docker logs -f --tail 3 my-pg docker volume inspect pgdata docker compose config
-- 챕터 36 SQL 1 (골라 보기, 고치기, 자료형) (데이터베이스): WHERE price >= 50000 ORDER BY price DESC LIMIT 3 UPDATE product SET price = 32000 WHERE id = 9 DELETE FROM product WHERE id = 8 RETURNING *
-- 챕터 37 SQL 2 (제약 조건으로 표 설계하기) (데이터베이스): NOT NULL CHECK (price > 0) GENERATED ALWAYS AS IDENTITY REFERENCES member (id) ON DELETE CASCADE ALTER TABLE ... ADD CONSTRAINT
-- 챕터 38 SQL 3 (조건 조합과 CASE) (데이터베이스): WHERE a AND (b OR c) CASE WHEN ... THEN ... ELSE ... END AS ORDER BY fee DESC, course_name NULLS LAST
-- 챕터 39 SQL 4 (집계 함수와 GROUP BY) (데이터베이스): COUNT(*) SUM(pay_amount) ROUND(AVG(fee), 2) GROUP BY enroll_month HAVING COUNT(*) >= 18
-- 챕터 40 SQL 5 (UNION과 JOIN으로 결과 합치기) (데이터베이스): UNION ALL UNION FROM enrollments e JOIN members m ON e.member_id = m.member_id LEFT JOIN ... WHERE ... IS NULL
-- 챕터 41 SQL 6 (서브쿼리) (데이터베이스): WHERE fee > (SELECT AVG(fee) FROM courses) WHERE member_id IN (SELECT ...) FROM (SELECT ... GROUP BY ...) AS paid (SELECT COUNT(*) FROM members) AS 전체
-- 챕터 42 SQL 7 (다른 표를 보고 넣고, 고치고, 지우기) (데이터베이스): INSERT INTO 표 (...) SELECT ... CAST(값 AS DATE) ALTER TABLE ... ADD COLUMN WHERE NOT EXISTS (SELECT 1 ...) TRUNCATE DROP TABLE
-- 챕터 43 SQL 8 (트랜잭션) (데이터베이스): BEGIN; COMMIT; ROLLBACK; DELETE ... RETURNING ...; shop_demo=*#
-- 챕터 44 파이썬에서 PostgreSQL 쓰기 (psycopg) (데이터베이스): uv add "psycopg[binary]" with psycopg.connect(DSN) as conn: conn.execute(SQL).fetchall() row_factory=dict_row conn.execute("... = %s", (값,))
-- 챕터 45 NumPy와 pandas 맛보기 (파이썬): uv add numpy pandas np.array(리스트) spend[(조건1) & (조건2)] sort_values(by=..., ascending=False) groupby("열")["값"].sum()
-- 챕터 46 데이터 정리하기 (타이타닉 전처리) (파이썬): df.isnull().sum() fillna(값) mode()[0] quantile(0.75) duplicated()
-- 챕터 47 그래프 그리기와 연습 데이터 만들기 (파이썬): plt.subplots() ax.plot() plt.scatter() corr() np.random.default_rng(42) to_csv(index=False)
-- 챕터 48 첫 머신러닝 모델 (선형 회귀) (파이썬): uv add scikit-learn model.fit(X, y) model.predict(표) mean_absolute_error(y, y_pred) r2_score(y, y_pred)
-- 챕터 49 경사 하강법 (조금씩 고쳐 가며 직선 찾기) (파이썬): SGDRegressor(loss="squared_error", learning_rate="constant", eta0=0.01) sgd.partial_fit(X, y) history_df["mse"]
-- 챕터 50 다중 선형 회귀와 ML 기초 정리 (파이썬): sns.scatterplot(ax=axes[0]) df.corr() sns.heatmap(annot=True, vmin=-1, vmax=1) X = df[["a", "b", "c"]] model.coef_
-- 챕터 51 처음 보는 데이터로 채점하기 (나누기와 스케일링) (파이썬): train_test_split(X, y, test_size=0.3, random_state=42) scaler.fit_transform(X_train) scaler.transform(X_test)
-- 챕터 52 사진으로 사람 맞히기 (얼굴 데이터와 KNN) (파이썬): fetch_olivetti_faces(data_home="./datasets") plt.imshow(사진, cmap="gray", vmin=0, vmax=1) KNeighborsClassifier(n_neighbors=5) model.score(X_test, y_test)
-- 챕터 53 합격할 확률 구하기 (로지스틱 회귀) (파이썬): y = df["score"] >= 60 train_test_split(..., stratify=y) LogisticRegression(max_iter=1000) model.predict_proba(X)[:, 1]
-- 챕터 54 웹 페이지의 뼈대 (HTML 1) (웹): <!doctype html> <meta charset="UTF-8" /> <h1>김하늘</h1> ! + Tab F5 F12
-- 챕터 55 HTML 2: 글자 태그 (웹): <h1> <p> <br /> <strong> <blockquote> <code> &lt; &nbsp;
-- 챕터 56 HTML 3: 링크와 이미지 (웹): <a href="about.html"> href="../index.html" target="_blank" <img src="images/me.png" alt="..." width="200" /> href="index.html#contact"
-- 챕터 57 HTML 4: 목록과 표 (웹): <ul> <ol> <li> <table> <tr> <th> <td> colspan rowspan
-- 챕터 58 HTML 5: 입력 폼 (웹): <form action="thanks.html"> <input type="text" name="nickname" /> <label for="email"> required
-- 챕터 59 HTML 6: 의미 있는 태그로 페이지 완성하기 (웹): <header> <nav> <main> <section> <article> <aside> <footer> id="contact"
-- 챕터 60 CSS 1: 글자와 색 (웹): <link rel="stylesheet"> color font-size font-weight font-family text-align background-color
-- 챕터 61 CSS 2: 박스 모델로 여백과 테두리 주기 (웹): padding: 24px; margin: 0 auto; border: 2px solid #c9ced8; border-radius: 12px; max-width: 720px; box-sizing: border-box;
-- 챕터 62 CSS 3: flex로 상자를 가로로 놓기 (웹): display: flex; gap: 24px; justify-content: space-between; align-items: center; flex-wrap: wrap; flex: 1;
-- 챕터 63 CSS 4: grid로 칸을 나눠 배치하기 (웹): display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; grid-column: span 2; grid-template-areas grid-area: header; align-self: start;
-- 챕터 64 CSS 5: 화면 크기 맞추기 (웹): <meta name="viewport" ...> @media (width >= 600px) { } max-width: 100%; font-size: 1.25rem; min-height: 50vh; Ctrl+Shift+M
-- 챕터 65 CSS 6: CSS 완성과 정리 (웹): :root { --main: #2459c9; } color: var(--main); nav a:hover { } transition: background-color 0.2s; border-collapse: collapse;
-- 챕터 66 JS 1: 자바스크립트 시작과 값 (웹): node -v node main.js console.log(값); const let typeof ${변수} .length .includes()
-- 챕터 67 JS 2: 연산과 조건 (웹): += Number() === && || ! if (조건) { } else if 조건 ? A : B switch break
-- 챕터 68 JS 3: 반복문 (for, while, break, continue) (웹): for (let i = 0; i < 5; i++) { } while (조건) { } break; continue;
-- 챕터 69 JS 4: 함수 (웹): function total(price, qty) { } return qty = 1 (price, qty) => price * qty setTimeout(sayDone, 2000)
-- 챕터 70 JS 5: 배열과 객체로 값 묶어 쓰기 (웹): menus[0] menus.length menus.push("녹차") menus.includes("라떼") prices.map((p) => p + 500) prices.filter((p) => p >= 5000) latte.price Object.entries(latte) console.table(cart)
-- 챕터 71 JS 6: 배열 다루기 2 (자르기, 정렬, 합치기, 풀어 쓰기) (웹): menus.slice(1, 3) menus.splice(1, 2) prices.sort((a, b) => a - b) cart.find((m) => m.price >= 5000) prices.reduce((s, p) => s + p, 0) [...a, ...b] const [x, y] = xs;
-- 챕터 72 JS 7: JSON으로 데이터 저장하고 주고받기 (웹): JSON.stringify(latte) JSON.stringify(latte, null, 2) JSON.parse(text) fs.writeFileSync("menu.json", text) fs.readFileSync("menu.json", "utf8")
-- 챕터 74 JS 9: DOM으로 화면 바꾸기 (웹): document.querySelector("#today") today.textContent = "오늘의 메뉴: 모카"; li.classList.add("soldout"); document.createElement("li") menuList.append(li);
-- 챕터 75 JS 10: 이벤트로 버튼에 반응하기 (웹): button.addEventListener("click", () => { }) event.target input.value form.addEventListener("submit", (event) => { }) event.preventDefault()
-- 챕터 76 JS 11: 예외 처리 (try, catch, finally, throw) (웹): try { } catch (error) { } error.message finally { } throw new Error("설명")
-- 챕터 77 JS 12: 펼치기 2와 값이 없을 때 (?., ??) (웹): { ...base, ...custom } function total(...prices) m.address?.city m.phone ?? "미등록"
-- 챕터 78 JS 13: 동기와 비동기, 기다리는 일을 순서대로 (웹): new Promise((resolve, reject) => ...) bell.then(...).catch(...).finally(...) async function order() { } await makeCoffee("라떼") await Promise.all([a, b])
-- 챕터 80 React 1: nvm과 npm, Node 버전 고르고 패키지 받기 (React): nvm install 26 nvm use 26 nvm alias default 26 npm init npm install dayjs npm start npm run
-- 챕터 81 React 2: Vite로 React 프로젝트 만들기 (React): npm create vite@latest my-cafe -- --template react-ts npm install npm run dev npm run lint
-- 챕터 82 React 3: 프로젝트 구조 읽기 (React): npm run dev npm run build createRoot(document.getElementById('root')!).render(<App />) export default App
-- 챕터 83 React 4: TypeScript 기초, 실행하기 전에 오류 잡기 (React): npm install -D typescript npx tsc --noEmit main.ts node main.ts type Menu = { name: string; price: number };
-- 챕터 84 React 5: Tailwind CSS로 꾸미기 (React): npm install tailwindcss @tailwindcss/vite @import "tailwindcss"; className="p-6 rounded-2xl" hover:bg-amber-100
-- 챕터 85 React 6: 컴포넌트 만들고 나누기 (React): function OrderButton() { return (...); } <OrderButton /> export default OrderButton; import OrderButton from "./OrderButton"; import { Footer } from "./components/Footer";
-- 챕터 86 React 7: props로 값 넘기기 (React): <MenuCard name="라떼" price={5000} /> type MenuCardProps = { name: string; price: number }; function MenuCard({ name, price }: MenuCardProps) size = "M" children: ReactNode
-- 챕터 87 React 8: map으로 컴포넌트 여러 개 그리기 (React): import { menus } from "../data/menu"; {menus.map((m) => <MenuCard key={m.id} />)} menus.filter((m) => !m.soldOut) {soldOut && <span>품절</span>}
-- 챕터 88 React 9: useState와 useEffect (React): const [count, setCount] = useState(0); setCount(count + 1) setCount((prev) => prev + 1) setCart([...cart, menu]) value={keyword} onChange={(e) => setKeyword(e.target.value)} useEffect(() => { ... }, [keyword]); return () => clearInterval(id);
-- 챕터 89 React 10: 부모 함수를 자식에서 부르기 (React): onAdd={handleAdd} onAdd: (id: number) => void; onClick={onAdd} onClick={() => onAdd(id)}
-- 챕터 90 React 11: filter로 메뉴 걸러 보여 주기 (React): menus.filter((m) => 조건) m.name.includes(keyword.trim()) return matchName && matchCategory && matchSold; shown.length shown.map((m) => ...)
-- 챕터 91 React 12: useEffect와 localStorage로 장바구니 지키기 (React): localStorage.setItem("cart", 글자) localStorage.getItem("cart") JSON.stringify(cart) JSON.parse(saved) useEffect(() => { ... }, [cart]); useState(() => { ... })
-- 챕터 92 React 13: 서버에서 메뉴 불러오기 (React): uv run python -m http.server 8000 const res = await fetch("/api/menus.json"); const data = await res.json(); useEffect(() => { loadMenus(); }, []); server: { proxy: { "/api": "http://localhost:8000" } }
-- 챕터 93 React 14: 서버 데이터의 loading과 error 다루기 (React): useState(true) useState<string | null>(null) if (!res.ok) { throw new Error(...) } } finally { setLoading(false); } useEffect(..., [tryCount])
-- 챕터 94 Next.js 1: 왜 Next.js인가 (Next.js): node -v npm run dev npm run build npm start Ctrl+U
-- 챕터 95 Next.js 2: 설치와 프로젝트 구조 (Next.js): npx create-next-app@latest next-cafe npm run dev npm run build npm start npm run lint
-- 챕터 96 Next.js 3: 폴더로 만드는 페이지 주소 (Next.js): mkdir -p app/about app/about/page.tsx import Link from "next/link" app/menu/[id]/page.tsx const { id } = await params;
-- 챕터 97 Next.js 4: App Router 특수 파일 (Next.js): page.tsx layout.tsx loading.tsx "use client" retry() notFound()
-- 챕터 98 Next.js 5: 서버 컴포넌트와 'use client' (Next.js): "use client"; npm run dev Ctrl+U <QtyButton price={price} /> <Fold><Notice /></Fold>
-- 챕터 99 Next.js 6: 서버에서 데이터 받기 (Next.js): export default async function MenuPage() await fetch("http://localhost:8000/api/menus.json") if (!res.ok) { throw new Error(...) } export async function GET() Response.json(menus)
-- 챕터 100 Next.js 7: 캐싱과 다시 불러오기 (Next.js): "use cache"; cacheLife("hours"); cacheTag("menus"); revalidateTag("menus", "max"); revalidateTag("menus", { expire: 0 }); revalidatePath("/menu");
-- 챕터 101 Next.js 8: 메타데이터와 SEO (Next.js): export const metadata: Metadata = { title: "메뉴" }; title: { default, template: "%s | 우리 카페" } export async function generateMetadata({ params }) export default async function sitemap() export default function robots() robots: { index: false }
-- 챕터 102 Next.js 9: 이미지, 폰트, 환경 변수 (Next.js): <Image src width height /> images.remotePatterns import { Jua } from "next/font/google" process.env.MENU_API_URL NEXT_PUBLIC_
-- 챕터 103 Next.js 10: 빌드와 배포 (Next.js): npm run build npm start git check-ignore -v .env.local .next node_modules git push origin main
-- 챕터 104 파이썬 보충: 예외 처리, 파일, 타입 힌트 (파이썬): uv init --no-package cafe-orders except FileNotFoundError: with open("orders.json", encoding="utf-8") as f: json.dump(data, f, ensure_ascii=False, indent=2) def total(price: int, qty: int) -> int:
-- 챕터 105 HTTP와 REST 기초 (백엔드): curl -i 주소 curl -X POST -H "Content-Type: application/json" -d '{...}' 주소 curl -v 주소
+- 챕터 01 터미널 기초 (터미널): `pwd ls cd mkdir rm`
+- 챕터 02 Git 기본 흐름 (Git): `add commit push pull clone`
+- 챕터 03 Git 브랜치와 협업 (Git): `branch checkout merge reset Pull Request`
+- 챕터 04 Git diff로 확인하기 (Git): `diff diff --staged show .gitignore`
+- 챕터 05 VS Code Git Graph로 기록 보기 (Git): `Git Graph 확장, HEAD, origin/main`
+- 챕터 06 팀 레포에서 같이 작업하고 충돌 풀기 (Git): `Collaborator 초대, pull, 충돌 해결, PR`
+- 챕터 07 커밋 전 변경 취소하기와 잠깐 보관하기 (Git): `restore restore --staged stash stash pop`
+- 챕터 08 갈라진 기록 합치는 방법 비교하기 (Git): `merge --no-ff rebase merge --squash pull 설정`
+- 챕터 09 uv로 파이썬 시작하기 (파이썬): `uv init --no-package uv run uv add uv remove uv sync`
+- 챕터 10 VS Code에서 Jupyter 노트북 쓰기 (파이썬): `Shift+Enter, 마크다운 셀, Restart, type()`
+- 챕터 11 터미널에서 GitHub 다루기 (gh) (GitHub): `gh auth login gh repo create gh repo clone gh pr create`
+- 챕터 12 파이썬 기초 1 (변수, 타입, 연산) (파이썬): `= type() // % and`
+- 챕터 13 파이썬 기초 2 (문자열, 리스트, for) (파이썬): `word[0:2] f-string [ ] append for`
+- 챕터 14 파이썬 기초 3 (in, 2차원 리스트) (파이썬): `in not in scores[1][2] len(scores[0])`
+- 챕터 15 파이썬 기초 4 (딕셔너리) (파이썬): `{키: 값} menu["latte"] get del items()`
+- 챕터 16 파이썬 기초 5 (집합) (파이썬): `set() add discard \| & -`
+- 챕터 17 제어문 1 (조건문 if) (파이썬): `if elif else and not in`
+- 챕터 18 제어문 2 (반복 제어 while, break) (파이썬): `range() enumerate() while break continue`
+- 챕터 19 함수 1 (정의, 매개변수, return) (파이썬): `def 이름() 매개변수 return None`
+- 챕터 20 함수 2 (기본값, 지역 변수와 전역 변수) (파이썬): `size="M" 키워드 인자 지역 변수 global x = f(x)`
+- 챕터 21 함수 3 (lambda, map, filter) (파이썬): `lambda x: x + 10 map filter list(map(...))`
+- 챕터 22 정렬과 sorted, max, min 제대로 쓰기 (파이썬): `sorted(key=) sort() reverse=True max(d, key=d.get) default=`
+- 챕터 23 리스트 컴프리헨션 (파이썬): `[x for x in xs] if if else {k: v for ...} {x for ...}`
+- 챕터 24 클래스 1 (붕어빵 틀과 붕어빵) (파이썬): `class Bread: __init__ self.flavor def intro(self):`
+- 챕터 25 클래스 2 (`__str__`과 `__repr__`) (파이썬): `__str__ __repr__ str() repr() sorted(key=lambda b: b.price)`
+- 챕터 26 클래스 3 (상속과 클래스 변수) (파이썬): `Bread.shop class Dog(Animal): super().__init__() isinstance()`
+- 챕터 27 클래스 4 (캡슐화) (파이썬): `self._stamps self.__password get_password() @property @password.setter`
+- 챕터 28 미니 프로젝트: 장바구니 (들여쓰기, items, 모듈) (파이썬): `for p, q in d.items(): import product from product import Product import coupon as cp if __name__ == "__main__":`
+- 챕터 29 Docker 1 (컨테이너 실행하기) (Docker): `docker pull nginx docker run -d --name web -p 8080:80 nginx docker ps -a docker stop web docker rm web`
+- 챕터 30 Docker 2 (컨테이너 안에 들어가기, 볼륨, compose) (Docker): `docker exec -it web bash -v cafe-html:/usr/share/nginx/html -v ./site:/usr/share/nginx/html docker volume ls docker compose up -d`
+- 챕터 31 nginx 기초 (웹 서버와 리버스 프록시) (Docker): `curl localhost/menu/ location / { root ...; } proxy_pass http://menu/; docker exec cafe-web-1 nginx -t docker exec cafe-web-1 nginx -s reload`
+- 챕터 32 데이터베이스 기초 (표, 타입, 기본 키, SQL 맛보기) (데이터베이스): `CREATE DATABASE cafe; CREATE TABLE orders (...); INSERT INTO orders VALUES (...); SELECT * FROM orders WHERE id = 2; USE cafe; / \c cafe`
+- 챕터 33 Docker 3 (MySQL 컨테이너) (Docker): `docker run -e MYSQL_ROOT_PASSWORD=… mysql:8.4 docker exec -it db mysql -u root -p CREATE DATABASE CREATE TABLE -v cafe-data:/var/lib/mysql`
+- 챕터 34 Docker 4 (PostgreSQL 컨테이너로 데이터베이스 쓰기) (Docker): `docker run -e POSTGRES_PASSWORD=... postgres:18 docker exec -it pg psql -U postgres \l \c \dt -v pg-data:/var/lib/postgresql`
+- 챕터 35 Docker 5 (명령어 한눈에 보기) (Docker): `docker cp shop_demo.sql my-pg:/tmp/ docker exec -i my-pg psql -U postgres < shop_demo.sql docker logs -f --tail 3 my-pg docker volume inspect pgdata docker compose config`
+- 챕터 36 SQL 1 (골라 보기, 고치기, 자료형) (데이터베이스): `WHERE price >= 50000 ORDER BY price DESC LIMIT 3 UPDATE product SET price = 32000 WHERE id = 9 DELETE FROM product WHERE id = 8 RETURNING *`
+- 챕터 37 SQL 2 (제약 조건으로 표 설계하기) (데이터베이스): `NOT NULL CHECK (price > 0) GENERATED ALWAYS AS IDENTITY REFERENCES member (id) ON DELETE CASCADE ALTER TABLE ... ADD CONSTRAINT`
+- 챕터 38 SQL 3 (조건 조합과 CASE) (데이터베이스): `WHERE a AND (b OR c) CASE WHEN ... THEN ... ELSE ... END AS ORDER BY fee DESC, course_name NULLS LAST`
+- 챕터 39 SQL 4 (집계 함수와 GROUP BY) (데이터베이스): `COUNT(*) SUM(pay_amount) ROUND(AVG(fee), 2) GROUP BY enroll_month HAVING COUNT(*) >= 18`
+- 챕터 40 SQL 5 (UNION과 JOIN으로 결과 합치기) (데이터베이스): `UNION ALL UNION FROM enrollments e JOIN members m ON e.member_id = m.member_id LEFT JOIN ... WHERE ... IS NULL`
+- 챕터 41 SQL 6 (서브쿼리) (데이터베이스): `WHERE fee > (SELECT AVG(fee) FROM courses) WHERE member_id IN (SELECT ...) FROM (SELECT ... GROUP BY ...) AS paid (SELECT COUNT(*) FROM members) AS 전체`
+- 챕터 42 SQL 7 (다른 표를 보고 넣고, 고치고, 지우기) (데이터베이스): `INSERT INTO 표 (...) SELECT ... CAST(값 AS DATE) ALTER TABLE ... ADD COLUMN WHERE NOT EXISTS (SELECT 1 ...) TRUNCATE DROP TABLE`
+- 챕터 43 SQL 8 (트랜잭션) (데이터베이스): `BEGIN; COMMIT; ROLLBACK; DELETE ... RETURNING ...; shop_demo=*#`
+- 챕터 44 파이썬에서 PostgreSQL 쓰기 (psycopg) (데이터베이스): `uv add "psycopg[binary]" with psycopg.connect(DSN) as conn: conn.execute(SQL).fetchall() row_factory=dict_row conn.execute("... = %s", (값,))`
+- 챕터 45 NumPy와 pandas 맛보기 (파이썬): `uv add numpy pandas np.array(리스트) spend[(조건1) & (조건2)] sort_values(by=..., ascending=False) groupby("열")["값"].sum()`
+- 챕터 46 데이터 정리하기 (타이타닉 전처리) (파이썬): `df.isnull().sum() fillna(값) mode()[0] quantile(0.75) duplicated()`
+- 챕터 47 그래프 그리기와 연습 데이터 만들기 (파이썬): `plt.subplots() ax.plot() plt.scatter() corr() np.random.default_rng(42) to_csv(index=False)`
+- 챕터 48 첫 머신러닝 모델 (선형 회귀) (파이썬): `uv add scikit-learn model.fit(X, y) model.predict(표) mean_absolute_error(y, y_pred) r2_score(y, y_pred)`
+- 챕터 49 경사 하강법 (조금씩 고쳐 가며 직선 찾기) (파이썬): `SGDRegressor(loss="squared_error", learning_rate="constant", eta0=0.01) sgd.partial_fit(X, y) history_df["mse"]`
+- 챕터 50 다중 선형 회귀와 ML 기초 정리 (파이썬): `sns.scatterplot(ax=axes[0]) df.corr() sns.heatmap(annot=True, vmin=-1, vmax=1) X = df[["a", "b", "c"]] model.coef_`
+- 챕터 51 처음 보는 데이터로 채점하기 (나누기와 스케일링) (파이썬): `train_test_split(X, y, test_size=0.3, random_state=42) scaler.fit_transform(X_train) scaler.transform(X_test)`
+- 챕터 52 사진으로 사람 맞히기 (얼굴 데이터와 KNN) (파이썬): `fetch_olivetti_faces(data_home="./datasets") plt.imshow(사진, cmap="gray", vmin=0, vmax=1) KNeighborsClassifier(n_neighbors=5) model.score(X_test, y_test)`
+- 챕터 53 합격할 확률 구하기 (로지스틱 회귀) (파이썬): `y = df["score"] >= 60 train_test_split(..., stratify=y) LogisticRegression(max_iter=1000) model.predict_proba(X)[:, 1]`
+- 챕터 54 웹 페이지의 뼈대 (HTML 1) (웹): `<!doctype html> <meta charset="UTF-8" /> <h1>김하늘</h1> ! + Tab F5 F12`
+- 챕터 55 HTML 2: 글자 태그 (웹): `<h1> <p> <br /> <strong> <blockquote> <code> &lt; &nbsp;`
+- 챕터 56 HTML 3: 링크와 이미지 (웹): `<a href="about.html"> href="../index.html" target="_blank" <img src="images/me.png" alt="..." width="200" /> href="index.html#contact"`
+- 챕터 57 HTML 4: 목록과 표 (웹): `<ul> <ol> <li> <table> <tr> <th> <td> colspan rowspan`
+- 챕터 58 HTML 5: 입력 폼 (웹): `<form action="thanks.html"> <input type="text" name="nickname" /> <label for="email"> required`
+- 챕터 59 HTML 6: 의미 있는 태그로 페이지 완성하기 (웹): `<header> <nav> <main> <section> <article> <aside> <footer> id="contact"`
+- 챕터 60 CSS 1: 글자와 색 (웹): `<link rel="stylesheet"> color font-size font-weight font-family text-align background-color`
+- 챕터 61 CSS 2: 박스 모델로 여백과 테두리 주기 (웹): `padding: 24px; margin: 0 auto; border: 2px solid #c9ced8; border-radius: 12px; max-width: 720px; box-sizing: border-box;`
+- 챕터 62 CSS 3: flex로 상자를 가로로 놓기 (웹): `display: flex; gap: 24px; justify-content: space-between; align-items: center; flex-wrap: wrap; flex: 1;`
+- 챕터 63 CSS 4: grid로 칸을 나눠 배치하기 (웹): `display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; grid-column: span 2; grid-template-areas grid-area: header; align-self: start;`
+- 챕터 64 CSS 5: 화면 크기 맞추기 (웹): `<meta name="viewport" ...> @media (width >= 600px) { } max-width: 100%; font-size: 1.25rem; min-height: 50vh; Ctrl+Shift+M`
+- 챕터 65 CSS 6: CSS 완성과 정리 (웹): `:root { --main: #2459c9; } color: var(--main); nav a:hover { } transition: background-color 0.2s; border-collapse: collapse;`
+- 챕터 66 JS 1: 자바스크립트 시작과 값 (웹): `node -v node main.js console.log(값); const let typeof ${변수} .length .includes()`
+- 챕터 67 JS 2: 연산과 조건 (웹): `+= Number() === && || ! if (조건) { } else if 조건 ? A : B switch break`
+- 챕터 68 JS 3: 반복문 (for, while, break, continue) (웹): `for (let i = 0; i < 5; i++) { } while (조건) { } break; continue;`
+- 챕터 69 JS 4: 함수 (웹): `function total(price, qty) { } return qty = 1 (price, qty) => price * qty setTimeout(sayDone, 2000)`
+- 챕터 70 JS 5: 배열과 객체로 값 묶어 쓰기 (웹): `menus[0] menus.length menus.push("녹차") menus.includes("라떼") prices.map((p) => p + 500) prices.filter((p) => p >= 5000) latte.price Object.entries(latte) console.table(cart)`
+- 챕터 71 JS 6: 배열 다루기 2 (자르기, 정렬, 합치기, 풀어 쓰기) (웹): `menus.slice(1, 3) menus.splice(1, 2) prices.sort((a, b) => a - b) cart.find((m) => m.price >= 5000) prices.reduce((s, p) => s + p, 0) [...a, ...b] const [x, y] = xs;`
+- 챕터 72 JS 7: JSON으로 데이터 저장하고 주고받기 (웹): `JSON.stringify(latte) JSON.stringify(latte, null, 2) JSON.parse(text) fs.writeFileSync("menu.json", text) fs.readFileSync("menu.json", "utf8")`
+- 챕터 74 JS 9: DOM으로 화면 바꾸기 (웹): `document.querySelector("#today") today.textContent = "오늘의 메뉴: 모카"; li.classList.add("soldout"); document.createElement("li") menuList.append(li);`
+- 챕터 75 JS 10: 이벤트로 버튼에 반응하기 (웹): `button.addEventListener("click", () => { }) event.target input.value form.addEventListener("submit", (event) => { }) event.preventDefault()`
+- 챕터 76 JS 11: 예외 처리 (try, catch, finally, throw) (웹): `try { } catch (error) { } error.message finally { } throw new Error("설명")`
+- 챕터 77 JS 12: 펼치기 2와 값이 없을 때 (?., ??) (웹): `{ ...base, ...custom } function total(...prices) m.address?.city m.phone ?? "미등록"`
+- 챕터 78 JS 13: 동기와 비동기, 기다리는 일을 순서대로 (웹): `new Promise((resolve, reject) => ...) bell.then(...).catch(...).finally(...) async function order() { } await makeCoffee("라떼") await Promise.all([a, b])`
+- 챕터 80 React 1: nvm과 npm, Node 버전 고르고 패키지 받기 (React): `nvm install 26 nvm use 26 nvm alias default 26 npm init npm install dayjs npm start npm run`
+- 챕터 81 React 2: Vite로 React 프로젝트 만들기 (React): `npm create vite@latest my-cafe -- --template react-ts npm install npm run dev npm run lint`
+- 챕터 82 React 3: 프로젝트 구조 읽기 (React): `npm run dev npm run build createRoot(document.getElementById('root')!).render(<App />) export default App`
+- 챕터 83 React 4: TypeScript 기초, 실행하기 전에 오류 잡기 (React): `npm install -D typescript npx tsc --noEmit main.ts node main.ts type Menu = { name: string; price: number };`
+- 챕터 84 React 5: Tailwind CSS로 꾸미기 (React): `npm install tailwindcss @tailwindcss/vite @import "tailwindcss"; className="p-6 rounded-2xl" hover:bg-amber-100`
+- 챕터 85 React 6: 컴포넌트 만들고 나누기 (React): `function OrderButton() { return (...); } <OrderButton /> export default OrderButton; import OrderButton from "./OrderButton"; import { Footer } from "./components/Footer";`
+- 챕터 86 React 7: props로 값 넘기기 (React): `<MenuCard name="라떼" price={5000} /> type MenuCardProps = { name: string; price: number }; function MenuCard({ name, price }: MenuCardProps) size = "M" children: ReactNode`
+- 챕터 87 React 8: map으로 컴포넌트 여러 개 그리기 (React): `import { menus } from "../data/menu"; {menus.map((m) => <MenuCard key={m.id} />)} menus.filter((m) => !m.soldOut) {soldOut && <span>품절</span>}`
+- 챕터 88 React 9: useState와 useEffect (React): `const [count, setCount] = useState(0); setCount(count + 1) setCount((prev) => prev + 1) setCart([...cart, menu]) value={keyword} onChange={(e) => setKeyword(e.target.value)} useEffect(() => { ... }, [keyword]); return () => clearInterval(id);`
+- 챕터 89 React 10: 부모 함수를 자식에서 부르기 (React): `onAdd={handleAdd} onAdd: (id: number) => void; onClick={onAdd} onClick={() => onAdd(id)}`
+- 챕터 90 React 11: filter로 메뉴 걸러 보여 주기 (React): `menus.filter((m) => 조건) m.name.includes(keyword.trim()) return matchName && matchCategory && matchSold; shown.length shown.map((m) => ...)`
+- 챕터 91 React 12: useEffect와 localStorage로 장바구니 지키기 (React): `localStorage.setItem("cart", 글자) localStorage.getItem("cart") JSON.stringify(cart) JSON.parse(saved) useEffect(() => { ... }, [cart]); useState(() => { ... })`
+- 챕터 92 React 13: 서버에서 메뉴 불러오기 (React): `uv run python -m http.server 8000 const res = await fetch("/api/menus.json"); const data = await res.json(); useEffect(() => { loadMenus(); }, []); server: { proxy: { "/api": "http://localhost:8000" } }`
+- 챕터 93 React 14: 서버 데이터의 loading과 error 다루기 (React): `useState(true) useState<string | null>(null) if (!res.ok) { throw new Error(...) } } finally { setLoading(false); } useEffect(..., [tryCount])`
+- 챕터 94 Next.js 1: 왜 Next.js인가 (Next.js): `node -v npm run dev npm run build npm start Ctrl+U`
+- 챕터 95 Next.js 2: 설치와 프로젝트 구조 (Next.js): `npx create-next-app@latest next-cafe npm run dev npm run build npm start npm run lint`
+- 챕터 96 Next.js 3: 폴더로 만드는 페이지 주소 (Next.js): `mkdir -p app/about app/about/page.tsx import Link from "next/link" app/menu/[id]/page.tsx const { id } = await params;`
+- 챕터 97 Next.js 4: App Router 특수 파일 (Next.js): `page.tsx layout.tsx loading.tsx "use client" retry() notFound()`
+- 챕터 98 Next.js 5: 서버 컴포넌트와 'use client' (Next.js): `"use client"; npm run dev Ctrl+U <QtyButton price={price} /> <Fold><Notice /></Fold>`
+- 챕터 99 Next.js 6: 서버에서 데이터 받기 (Next.js): `export default async function MenuPage() await fetch("http://localhost:8000/api/menus.json") if (!res.ok) { throw new Error(...) } export async function GET() Response.json(menus)`
+- 챕터 100 Next.js 7: 캐싱과 다시 불러오기 (Next.js): `"use cache"; cacheLife("hours"); cacheTag("menus"); revalidateTag("menus", "max"); revalidateTag("menus", { expire: 0 }); revalidatePath("/menu");`
+- 챕터 101 Next.js 8: 메타데이터와 SEO (Next.js): `export const metadata: Metadata = { title: "메뉴" }; title: { default, template: "%s | 우리 카페" } export async function generateMetadata({ params }) export default async function sitemap() export default function robots() robots: { index: false }`
+- 챕터 102 Next.js 9: 이미지, 폰트, 환경 변수 (Next.js): `<Image src width height /> images.remotePatterns import { Jua } from "next/font/google" process.env.MENU_API_URL NEXT_PUBLIC_`
+- 챕터 103 Next.js 10: 빌드와 배포 (Next.js): `npm run build npm start git check-ignore -v .env.local .next node_modules git push origin main`
+- 챕터 104 파이썬 보충: 예외 처리, 파일, 타입 힌트 (파이썬): `uv init --no-package cafe-orders except FileNotFoundError: with open("orders.json", encoding="utf-8") as f: json.dump(data, f, ensure_ascii=False, indent=2) def total(price: int, qty: int) -> int:`
+- 챕터 105 HTTP와 REST 기초 (백엔드): `curl -i 주소 curl -X POST -H "Content-Type: application/json" -d '{...}' 주소 curl -v 주소`
 
 ## 수업에서 배운 것 (교안 챕터는 아직 없음)
 - JavaScript 함수 표현식(const f = function () { }), 화살표 함수와 콜백 함수 더 쓰기 (2026-12-03 수업)
@@ -142,13 +142,15 @@
 - App Router 특수 파일 page, layout, loading, error, not-found가 하는 일과 쓰는 까닭 (2026-12-14 수업)
 - 서버 컴포넌트와 'use client'(useState, onClick, localStorage는 브라우저용 컴포넌트에서) (2026-12-14 수업)
 - Next.js 서버 컴포넌트에서 데이터 받기(async 컴포넌트와 fetch)와 Route Handler(app/api/.../route.ts) 맛보기 (2026-12-14 수업)
+- FastAPI 프로젝트 시작하기(uv init --no-package로 새로 만들고 uv add로 fastapi 넣기, 서버 켜기) (2026-12-30 수업)
+- FastAPI router로 GET API 만들기, 주소에서 값 받기(path) (2026-12-30 수업)
+- Pydantic으로 모델 정의하기, enum, 함수에 -> 모델을 적어 응답 모양 정하기 (2026-12-30 수업)
+- FastAPI HTTPException으로 오류 응답 보내기 (2026-12-30 수업)
+- FastAPI 코드를 models, routers 폴더로 나누기 (2026-12-30 수업)
+- FastAPI GET, POST, PATCH, DELETE API 만들고 내 컴퓨터에서 시험하기 (2026-12-31 수업)
 
 ## 아직 안 배운 것 (배우는 챕터)
-- flex와 grid (미정)
-- 반응형 화면(미디어 쿼리) (미정)
 - JavaScript 클래스(class, constructor, new)와 this 자세히(콜백 안의 this 등) (미정)
-- 파이썬 try/except 예외 처리 (미정)
-- 파이썬 타입 힌트 (미정)
 - 제너레이터와 yield (미정)
 - 파이썬 async와 await (미정)
 - dataclass, classmethod, staticmethod (미정)
@@ -156,7 +158,7 @@
 - 재귀 함수 (미정)
 - Dockerfile과 docker build (미정)
 - 서비스 여러 개인 compose의 네트워크와 .env (미정)
-- FastAPI로 서버 켜기(uvicorn) (미정)
+- FastAPI에서 데이터베이스 연결하기(Supabase, psycopg) (미정)
 - ORM(SQLAlchemy 등) (미정)
 - SQL 인덱스와 실행 계획 (미정)
 - git rebase 고급 사용 (미정)

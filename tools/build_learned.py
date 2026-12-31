@@ -33,11 +33,12 @@ def main():
     chapters = [c for c in load(a.curriculum)["chapters"] if c["dir"].split("-")[0].isdigit() and int(c["dir"].split("-")[0]) <= upto]
     not_yet = json.loads((ROOT / "not_yet.json").read_text(encoding="utf-8"))
 
+    # 이 목록은 설치할 때 CLAUDE.md 맨 아래에 그대로 붙어요. 명령을 백틱으로 감싸야 @import 같은 글자를 파일 불러오기로 읽지 않아요.
     lines = [f"# 배운 범위 (챕터 01~{upto:02d}, {date.today().isoformat()} 기준)", "", "챕터 번호를 말할 때는 줄 맨 앞 '챕터 N'의 숫자를 그대로 써요.", "", "## 배운 것"]
     for c in chapters:
         num = c["dir"].split("-")[0]
         cmds = re.sub(r"\s+", " ", c.get("commands", "")).replace("`", "").strip()
-        lines.append(f"- 챕터 {num} {c['title']} ({c['track']}): {cmds}" if cmds else f"- 챕터 {num} {c['title']} ({c['track']})")
+        lines.append(f"- 챕터 {num} {c['title']} ({c['track']}): `{cmds}`" if cmds else f"- 챕터 {num} {c['title']} ({c['track']})")
     taught_path = ROOT / "taught.json"
     taught = json.loads(taught_path.read_text(encoding="utf-8")) if taught_path.exists() else []
     if taught:
