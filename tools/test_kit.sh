@@ -190,6 +190,8 @@ t "제거 뒤 PATH 줄 없음" no grep -q 'claude-tutor begin' "$HOME/.bashrc"
 bash "$W/src/install.sh" --global --yes >/dev/null 2>&1
 cp "$HOME/.claude/settings.json" "$W/global-settings.json"; cp "$HOME/.bashrc" "$W/global-bashrc"
 PJ="$W/proj-scope"; mkdir -p "$PJ/.claude"; echo '{"mine":1}' > "$PJ/.claude/settings.json"; echo keep > "$PJ/a.txt"
+mkdir -p "$PJ/05_uv/.git" "$PJ/06_team/repo/.git" "$PJ/06_team/repo/backend/app" "$PJ/06_team/repo/.claude/skills/review" "$PJ/06_team/repo/.claude/skills/ours" "$PJ/07_a/b/c/d"
+echo "팀 리뷰" > "$PJ/06_team/repo/.claude/skills/review/SKILL.md"; echo "팀 스킬" > "$PJ/06_team/repo/.claude/skills/ours/SKILL.md"
 mkdir -p "$PJ/01_front" "$PJ/02_back/api" "$PJ/.hid" "$PJ/03_own/.claude"; echo '{"own":1}' > "$PJ/03_own/.claude/settings.json"
 bash "$W/src/install.sh" --yes --project "$PJ" >/dev/null 2>&1
 PT="$PJ/.claude/tutor"
@@ -197,7 +199,8 @@ t "폴더: settings 가 폴더 level-1" cmp -s "$PJ/.claude/settings.json" "$PT/
 t "폴더: hook 경로가 폴더를 가리킴" grep -q "$PT/hooks/prompt_gate.sh" "$PJ/.claude/settings.json"
 t "폴더: settings 에 ~/.claude 경로 없음" no grep -q -E '(HOME|~)/\.claude' "$PJ/.claude/settings.json"
 t "폴더: /level 스킬이 폴더 명령을 부름" grep -q "$PT/bin/claude-tutor" "$PJ/.claude/skills/level/SKILL.md"
-t "폴더: CLAUDE.md 가 폴더 learned.md 를 불러옴" grep -q "@$PT/learned.md" "$PJ/.claude/CLAUDE.md"
+t "폴더: CLAUDE.md 안에 배운 범위가 통째로 들어 있음" bash -c 'tail -n "$(wc -l < "$1" | tr -d " ")" "$2" | cmp -s - "$1"' _ "$PT/learned.md" "$PJ/.claude/CLAUDE.md"
+t "폴더: CLAUDE.md 에 파일 불러오기(@) 없음" no perl -ne 's/`[^`]*`//g; if (/(^|\s)@\S/) { print; $f=1 } END { exit($f ? 0 : 1) }' "$PJ/.claude/CLAUDE.md"
 t "폴더: 전역 settings 그대로" cmp -s "$HOME/.claude/settings.json" "$W/global-settings.json"
 t "폴더: 셸 설정 그대로" cmp -s "$HOME/.bashrc" "$W/global-bashrc"
 t "폴더: check 통과" bash "$PT/bin/claude-tutor" check
@@ -218,6 +221,40 @@ t "하위: .gitignore 로 커밋되지 않음" eq "$(cat "$PJ/01_front/.claude/.
 t "하위: 단계가 바뀌면 복사본도 바뀜" cmp -s "$PJ/02_back/api/.claude/settings.json" "$PJ/.claude/settings.json"
 mkdir -p "$PJ/04_new"; bash "$PT/bin/claude-tutor" link >/dev/null
 t "하위: link 로 새 폴더 추가" test -f "$PJ/04_new/.claude/settings.json"
+# 따로 Git 저장소인 하위 폴더: 스킬은 저장소 맨 위까지만 찾아서, 저장소마다 스킬도 복사해요.
+nskill() { ls "$1/.claude/skills" 2>/dev/null | wc -l | tr -d ' '; }
+t "저장소: 하위 저장소에 스킬 9개" eq "$(nskill "$PJ/05_uv")" 9
+t "저장소: 스킬이 수업 폴더 기록 명령을 부름" grep -q "bash $PT/bin/claude-tutor memo" "$PJ/05_uv/.claude/skills/wrapup/SKILL.md"
+t "저장소: 저장소가 아닌 하위 폴더에는 스킬을 넣지 않음" no test -e "$PJ/01_front/.claude/skills"
+t "저장소: 팀이 만든 같은 이름 스킬은 그대로" eq "$(cat "$PJ/06_team/repo/.claude/skills/review/SKILL.md")" "팀 리뷰"
+t "저장소: 팀 저장소에 나머지 스킬" eq "$(nskill "$PJ/06_team/repo")" 10
+t "저장소: 바로 아래 backend 에도 설정" cmp -s "$PJ/06_team/repo/backend/.claude/settings.json" "$PJ/.claude/settings.json"
+t "저장소: 단계가 바뀌면 backend 설정도 바뀜" grep -q '"Edit(\*\*)"' "$PJ/06_team/repo/backend/.claude/settings.json"
+rm -rf "$PJ/06_team/repo/.git"; ( cd "$PJ/06_team/repo" && git init -q . )
+GS="$(cd "$PJ/06_team/repo" && git status --porcelain -uall 2>/dev/null)"
+t "저장소: 키트가 넣은 파일은 Git 에 안 보이고 팀 스킬은 보임" eq "$GS" "$(printf '?? .claude/skills/ours/SKILL.md\n?? .claude/skills/review/SKILL.md')"
+mkdir -p "$PJ/04_new/.git"
+SS="$(cd "$PJ/04_new" && TUTOR_LATEST_URL=http://127.0.0.1:9/x bash "$PT/hooks/version_check.sh" < /dev/null)"
+t "저장소: 켰을 때 스킬을 막 넣었으면 다시 켜라고 알려 줌" bash -c 'printf "%s" "$1" | grep -q "학습 명령을 넣었어요"' _ "$SS"
+t "저장소: 그 시작 줄도 올바른 JSON" json_str_ok "$SS"
+SS="$(cd "$PJ/04_new" && TUTOR_LATEST_URL=http://127.0.0.1:9/x bash "$PT/hooks/version_check.sh" < /dev/null)"
+t "저장소: 다시 켜면 그 안내 없음" no bash -c 'printf "%s" "$1" | grep -q "학습 명령을 넣었어요"' _ "$SS"
+t "저장소: 나중에 저장소가 되면 다음 연결 때 스킬이 들어감" eq "$(nskill "$PJ/04_new")" 9
+echo "옛 내용" > "$PJ/05_uv/.claude/skills/hint/SKILL.md"; printf '# claude-tutor 0.0.1\n*\n' > "$PJ/05_uv/.claude/skills/hint/.gitignore"
+bash "$PT/bin/claude-tutor" link --quiet >/dev/null
+t "저장소: 옛 버전 스킬은 새것으로" cmp -s "$PJ/05_uv/.claude/skills/hint/SKILL.md" "$PJ/.claude/skills/hint/SKILL.md"
+# 깊은 폴더: 자동 연결은 두 단계까지이고, link 는 실행한 폴더를 깊이와 상관없이 연결해요.
+t "깊은 폴더: 자동으로는 연결하지 않음" no test -e "$PJ/07_a/b/c/d/.claude"
+( cd "$PJ/07_a/b/c/d" && bash "$PT/bin/claude-tutor" link >/dev/null )
+t "깊은 폴더: 그 안에서 link 하면 연결" cmp -s "$PJ/07_a/b/c/d/.claude/settings.json" "$PJ/.claude/settings.json"
+mkdir -p "$PJ/08_x/y/team/.git" "$PJ/08_x/y/team/backend/app" "$PJ/08_x/y/team/frontend"
+( cd "$PJ/08_x/y/team/backend/app" && bash "$PT/bin/claude-tutor" link >/dev/null )
+t "깊은 저장소: 실행한 폴더, 저장소 맨 위, frontend 모두 연결" bash -c 'test -f "$1/backend/app/.claude/settings.json" && test -f "$1/.claude/settings.json" && test -f "$1/frontend/.claude/settings.json"' _ "$PJ/08_x/y/team"
+t "깊은 저장소: 스킬은 저장소 맨 위에만" eq "$(nskill "$PJ/08_x/y/team"):$(nskill "$PJ/08_x/y/team/backend/app")" 9:0
+( cd "$PJ/.hid" && bash "$PT/bin/claude-tutor" link >/dev/null ); t "숨김 폴더 안에서는 연결하지 않음" no test -e "$PJ/.hid/.claude"
+( cd "$W" && bash "$PT/bin/claude-tutor" link >/dev/null ); t "수업 폴더 밖에서는 그 폴더를 건드리지 않음" no test -e "$W/.claude"
+LN="$(wc -l < "$PT/linked")"; bash "$PT/bin/claude-tutor" link --quiet >/dev/null
+t "다시 연결해도 목록이 늘지 않음" eq "$(wc -l < "$PT/linked"):$(sort "$PT/linked" | uniq -d | wc -l | tr -d ' ')" "$LN:0"
 t "폴더: 띄어 쓴 경로는 거부" no bash "$W/src/install.sh" --yes --project "$W/a b"
 bash "$PT/uninstall.sh" --yes >/dev/null 2>&1
 t "폴더 제거: 원래 settings 복원" grep -q '"mine":1' "$PJ/.claude/settings.json"
@@ -225,6 +262,8 @@ t "폴더 제거: tutor 폴더 없음" no test -d "$PT"
 t "폴더 제거: 다른 파일은 그대로" eq "$(cat $PJ/a.txt)" keep
 t "하위 제거: 복사본과 빈 .claude 폴더 없음" no bash -c 'test -e "$1/01_front/.claude" || test -e "$1/02_back/api/.claude" || test -e "$1/04_new/.claude"' _ "$PJ"
 t "하위 제거: 학생이 쓰던 settings 는 그대로" eq "$(cat "$PJ/03_own/.claude/settings.json")" '{"own":1}'
+t "저장소 제거: 넣은 스킬과 빈 .claude 없음" no bash -c 'test -e "$1/05_uv/.claude" || test -e "$1/04_new/.claude" || test -e "$1/08_x/y/team/.claude" || test -e "$1/07_a/b/c/d/.claude"' _ "$PJ"
+t "저장소 제거: 팀 스킬 두 개만 남음" eq "$(cd "$PJ/06_team/repo/.claude" && find . -type f | sort | tr '\n' ' ')" "./skills/ours/SKILL.md ./skills/review/SKILL.md "
 t "폴더 제거: .gitignore 도 지움" no test -e "$PJ/.claude/.gitignore"
 t "폴더 제거: 기록은 폴더 안 claude-tutor-notes 로 남김" bash -c 'grep -q "폴더 기록" "$1"/claude-tutor-notes-*/recap/*.md' _ "$PJ"
 t "폴더 제거: 홈에는 기록 폴더를 만들지 않음" no bash -c 'ls -d "$1"/claude-tutor-notes-* 2>/dev/null | grep -q .' _ "$HOME"

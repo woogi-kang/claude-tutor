@@ -98,7 +98,8 @@ done
 # 4. 단계 바꾸기, 제거
 t "Level2 올리기" bash "$CT" level 2 --code PLAT2
 t "Level2 에서 settings 명령 hook: 통째로 막음" eq "$(run "$(hookcmd UserPromptSubmit)" '{"prompt":"과제 통째로 만들어줘"}')" 2
-t "Level2 에서 settings 명령 hook: 만들어줘 통과" eq "$(run "$(hookcmd UserPromptSubmit)" '{"prompt":"로그인 화면 만들어줘"}')" 0
+t "Level2 에서 settings 명령 hook: 함수 하나는 통과" eq "$(run "$(hookcmd UserPromptSubmit)" '{"prompt":"로그인 함수 만들어줘"}')" 0
+t "Level2 에서 settings 명령 hook: 화면을 맡기는 말은 막음" eq "$(run "$(hookcmd UserPromptSubmit)" '{"prompt":"로그인 화면 만들어줘"}')" 2
 t "Level1 내리기" bash "$CT" level 1
 bash "$CT" uninstall --yes >/dev/null 2>&1
 AFTER="$(snap)"

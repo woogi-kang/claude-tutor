@@ -9,7 +9,8 @@
 | `kit/levels/` | `level-1.json`~`level-3.json`. `tools/gen_levels.py`가 만들어요 |
 | `kit/skills/` | 학습 명령 7가지와 `/level`. 기록은 `claude-tutor memo`로만 남겨요 |
 | `kit/bin/` | `claude-tutor` 명령, 상태줄 |
-| `learned.md` | 배운 범위. `tools/build_learned.py`가 만들어요 |
+| `learned.md` | 배운 범위. `tools/build_learned.py`가 만들어요. 설치할 때 `CLAUDE.md` 맨 아래에 그대로 붙어요 |
+| `taught.json` | 교안 챕터와 따로 수업에서 배운 것. 한 줄에 `name`과 `date`를 적어요. 여기에 넣은 주제가 `not_yet.json`에 있으면 거기서 빼요 |
 | `errors.md` | 오류와 챕터 찾기표. 교안 챕터 README의 "문제 해결" 표 첫 칸에서 `tools/build_errors.py`가 만들어요. 고치는 방법은 넣지 않아요 |
 | `progress.json` | `chapter`(진도), `seen`(교안에서 마지막으로 본 챕터), `auto_release`(새 챕터가 오면 릴리스까지 할지) |
 | `not_yet.json` | 아직 안 배운 것 목록 |
@@ -40,7 +41,7 @@
 | 단계 정책 바꾸기 | `tools/gen_levels.py`를 고치고 `python3 tools/gen_levels.py` |
 | 올리기 코드 바꾸기 | `bash tools/set_gate.sh 2 코드`. 레포에는 해시만 남아요. 코드는 레포 밖에 적어 둬요(`GATE_CODES.txt`는 `.gitignore`에 있어요) |
 | 진도 맞추기 | 저절로 돼요(아래 "진도와 릴리스 자동화"). 손으로 맞출 때는 Actions > sync > Run workflow에 챕터 번호를 적어요 |
-| 막는 단어 다듬기 | `kit/hooks/prompt_gate.sh`의 `PAT`, `EN`을 고치고 `tools/test_kit.sh`에 문장을 더해요 |
+| 막는 단어 다듬기 | `kit/hooks/prompt_gate.sh`의 `PAT`, `EN`을 고치고 `tools/probe_cases.txt`에 문장을 더해요 |
 | 시험 | `bash tools/test_kit.sh`(설치와 hook, `--live`를 붙이면 `claude -p`로 실제 차단까지), `bash tools/probe_hooks.sh`(우회 시도, 입력은 `tools/probe_cases.txt`), `bash tools/test_flow.sh`(릴리스 압축으로 설치, 업데이트, 제거까지), `bash tools/test_platform.sh`(띄어 쓴 한글 HOME, settings 명령 그대로 실행, 상태줄 기준 파일). 맥, 윈도우, 리눅스에서 도는 `test.yml`이 모두 통과해야 해요. 기준은 [TESTING.md](TESTING.md) |
 
 ## 진도와 릴리스 자동화
@@ -52,7 +53,7 @@
 1. 교안 main의 `curriculum.json`에서 가장 큰 챕터 번호를 읽어요.
 2. 그 번호가 `progress.json`의 `seen`보다 크면 `chapter`와 `seen`을 올리고 `learned.md`를 다시 만들어 main에 커밋해요.
 3. `auto_release`가 `true`면 patch 자리를 하나 올린 태그(`v0.1.0` 다음은 `v0.1.1`)를 달고 `release.yml`을 불러요.
-4. `release.yml`이 압축 파일, 체크섬, 설치 스크립트, `LATEST`(버전 한 줄)를 릴리스에 붙여요. 수강생 키트는 `releases/latest/download/LATEST`를 읽어 새 버전을 알아요. 수강생은 다음에 Claude를 켤 때 새 버전 안내를 보고, 설치한 폴더에서 `npx claude-tutor@latest update`(Node.js가 없으면 설치 한 줄)를 실행해요. 안내 줄에 그 명령이 나와요.
+4. `release.yml`이 압축 파일, 체크섬, 설치 스크립트, `LATEST`(버전 한 줄)를 릴리스에 붙여요. 수강생 키트는 `releases/latest/download/LATEST`를 읽어 새 버전을 알아요. 수강생은 다음에 Claude를 켤 때 새 버전 안내를 보고, 설치한 폴더에서 `claude-tutor update`(짧은 명령이 없으면 설치 한 줄)를 실행해요. `npx`는 안내하지 않아요. 안내 줄에 그 명령이 나와요.
 5. 같은 `release.yml`의 `npm` 작업이 같은 번호로 npm에 `claude-tutor`를 올려요. `tools/release.sh`가 `VERSION`과 `package.json`의 버전을 함께 맞추고, `tools/test_npm.sh`를 통과해야 올려요. 이미 npm에 있는 번호면 건너뛰어요.
 
 | 상황 | 하는 법 |
